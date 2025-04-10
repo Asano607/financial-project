@@ -22,4 +22,30 @@ export class Annotate extends React.Component<AnnotateProps> {
         const {
             xAccessor,
             xScale,
- 
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        const { className, usingProps, with: Annotation, when } = this.props;
+
+        const data = (plotData as unknown[]).filter(when);
+
+        return (
+            <g className={className}>
+                {data.map((d, idx) => {
+                    return (
+                        <Annotation
+                            key={idx}
+                            {...usingProps}
+                            xScale={xScale}
+                            yScale={yScale}
+                            xAccessor={xAccessor}
+                            plotData={plotData}
+                            datum={d}
+                        />
+                    );
+                })}
+            </g>
+        );
+    };
+}
