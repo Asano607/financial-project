@@ -24,4 +24,37 @@ export interface BarAnnotationProps {
     readonly text?: string;
     readonly textAnchor?: string;
     readonly fontFamily?: string;
-    readonly fontSize?: 
+    readonly fontSize?: number;
+    readonly textOpacity?: number;
+    readonly textFill?: string;
+    readonly textRotate?: number;
+    readonly textXOffset?: number;
+    readonly textYOffset?: number;
+    readonly textIcon?: string;
+    readonly textIconFontSize?: number;
+    readonly textIconOpacity?: number;
+    readonly textIconFill?: string;
+    readonly textIconRotate?: number;
+    readonly textIconXOffset?: number;
+    readonly textIconYOffset?: number;
+    readonly textIconAnchor?: string;
+    readonly tooltip?: string | ((datum: any) => string);
+    readonly x?:
+        | number
+        | (({
+              xScale,
+              xAccessor,
+              datum,
+              plotData,
+          }: {
+              xScale: ScaleContinuousNumeric<number, number>;
+              xAccessor: (datum: any) => any;
+              datum: any;
+              plotData: any[];
+          }) => number);
+    readonly y?:
+        | number
+        | (({
+              yScale,
+              datum,
+             
