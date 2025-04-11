@@ -57,4 +57,39 @@ export interface BarAnnotationProps {
         | (({
               yScale,
               datum,
-             
+              plotData,
+          }: {
+              yScale: ScaleContinuousNumeric<number, number>;
+              datum: any;
+              plotData: any[];
+          }) => number);
+}
+
+export class BarAnnotation extends React.Component<BarAnnotationProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-bar-annotation",
+        opacity: 1,
+        fill: "#000000",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 10,
+        textAnchor: "middle",
+        textFill: "#000000",
+        textOpacity: 1,
+        textIconFill: "#000000",
+        textIconFontSize: 10,
+        x: ({
+            xScale,
+            xAccessor,
+            datum,
+        }: {
+            xScale: ScaleContinuousNumeric<number, number>;
+            xAccessor: any;
+            datum: any;
+        }) => xScale(xAccessor(datum)),
+    };
+
+    public render() {
+        const {
+            className,
+            stroke,
+         
