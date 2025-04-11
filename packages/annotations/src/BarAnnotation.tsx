@@ -92,4 +92,38 @@ export class BarAnnotation extends React.Component<BarAnnotationProps> {
         const {
             className,
             stroke,
-         
+            opacity,
+            xAccessor,
+            xScale,
+            yScale,
+            path,
+            text,
+            textXOffset,
+            textYOffset,
+            textAnchor,
+            fontFamily,
+            fontSize,
+            textFill,
+            textOpacity,
+            textRotate,
+            textIcon,
+            textIconFontSize,
+            textIconFill,
+            textIconOpacity,
+            textIconRotate,
+            textIconXOffset,
+            textIconYOffset,
+        } = this.props;
+
+        const { x, y, fill, tooltip } = this.helper(this.props, xAccessor, xScale, yScale);
+
+        return (
+            <g className={className} onClick={this.onClick}>
+                {tooltip !== undefined ? <title>{tooltip}</title> : null}
+                {text !== undefined ? (
+                    <text
+                        x={x}
+                        y={y}
+                        dx={textXOffset}
+                        dy={textYOffset}
+             
