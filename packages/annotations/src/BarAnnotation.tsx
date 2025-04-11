@@ -148,4 +148,34 @@ export class BarAnnotation extends React.Component<BarAnnotationProps> {
                         transform={textIconRotate != undefined ? `rotate(${textIconRotate}, ${x}, ${y})` : undefined}
                         textAnchor={textAnchor}
                     >
-   
+                        {textIcon}
+                    </text>
+                ) : null}
+                {path !== undefined ? <path d={path({ x, y })} stroke={stroke} fill={fill} opacity={opacity} /> : null}
+            </g>
+        );
+    }
+
+    private readonly onClick = (e: React.MouseEvent) => {
+        const { onClick, xScale, yScale, datum } = this.props;
+        if (onClick !== undefined) {
+            onClick(e, { xScale, yScale, datum });
+        }
+    };
+
+    private readonly helper = (props: BarAnnotationProps, xAccessor: any, xScale: any, yScale: any) => {
+        const { x, y, datum, fill, tooltip, plotData } = props;
+
+        const xFunc = functor(x);
+        const yFunc = functor(y);
+
+        const [xPos, yPos] = [xFunc({ xScale, xAccessor, datum, plotData }), yFunc({ yScale, datum, plotData })];
+
+        return {
+            x: xPos,
+            y: yPos,
+            fill: functor(fill)(datum),
+            tooltip: functor(tooltip)(datum),
+        };
+    };
+}
