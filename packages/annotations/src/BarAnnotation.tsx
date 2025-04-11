@@ -126,4 +126,26 @@ export class BarAnnotation extends React.Component<BarAnnotationProps> {
                         y={y}
                         dx={textXOffset}
                         dy={textYOffset}
-             
+                        fontFamily={fontFamily}
+                        fontSize={fontSize}
+                        fill={textFill}
+                        opacity={textOpacity}
+                        transform={textRotate != undefined ? `rotate(${textRotate}, ${x}, ${y})` : undefined}
+                        textAnchor={textAnchor}
+                    >
+                        {text}
+                    </text>
+                ) : null}
+                {textIcon !== undefined ? (
+                    <text
+                        x={x}
+                        y={y}
+                        dx={textIconXOffset}
+                        dy={textIconYOffset}
+                        fontSize={textIconFontSize}
+                        fill={textIconFill}
+                        opacity={textIconOpacity}
+                        transform={textIconRotate != undefined ? `rotate(${textIconRotate}, ${x}, ${y})` : undefined}
+                        textAnchor={textAnchor}
+                    >
+   
