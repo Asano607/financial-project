@@ -43,4 +43,32 @@ export class Label extends React.Component<LabelProps> {
     private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
         ctx.save();
 
-        const { textAlign = "center", fontFamily, fontSize, fontWeight, rotate } = thi
+        const { textAlign = "center", fontFamily, fontSize, fontWeight, rotate } = this.props;
+
+        const { canvasOriginX, canvasOriginY, margin, ratio } = this.context;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(ratio, ratio);
+
+        if (canvasOriginX !== undefined) {
+            ctx.translate(canvasOriginX, canvasOriginY);
+        } else {
+            ctx.translate(margin.left + 0.5 * ratio, margin.top + 0.5 * ratio);
+        }
+
+        const { xScale, chartConfig, xAccessor } = moreProps;
+
+        const yScale = Array.isArray(chartConfig) || !chartConfig ? undefined : chartConfig.yScale;
+
+        const { xPos, yPos, fillStyle, text } = this.helper(moreProps, xAccessor, xScale, yScale);
+
+        ctx.save();
+        ctx.translate(xPos, yPos);
+        if (rotate !== undefined) {
+            const radians = (rotate / 180) * Math.PI;
+
+            ctx.rotate(radians);
+        }
+
+        if (fontFamily !== undefined) {
+            ctx.font = `${fontWeight} ${fontSize}px ${fontFamily
