@@ -71,4 +71,40 @@ export class Label extends React.Component<LabelProps> {
         }
 
         if (fontFamily !== undefined) {
-            ctx.font = `${fontWeight} ${fontSize}px ${fontFamily
+            ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+        }
+        if (fillStyle !== undefined) {
+            ctx.fillStyle = fillStyle;
+        }
+        if (textAlign !== undefined) {
+            ctx.textAlign = textAlign;
+        }
+
+        ctx.beginPath();
+        ctx.fillText(text, 0, 0);
+        ctx.restore();
+    };
+
+    private readonly helper = (
+        moreProps: any,
+        xAccessor: any,
+        xScale: ScaleContinuousNumeric<number, number>,
+        yScale: ScaleContinuousNumeric<number, number>,
+    ) => {
+        const { x, y, datum, fillStyle, text } = this.props;
+
+        const { plotData } = moreProps;
+
+        const xFunc = functor(x);
+        const yFunc = functor(y);
+
+        const [xPos, yPos] = [xFunc({ xScale, xAccessor, datum, plotData }), yFunc({ yScale, datum, plotData })];
+
+        return {
+            xPos,
+            yPos,
+            text: functor(text)(datum),
+            fillStyle: functor(fillStyle)(datum),
+        };
+    };
+}
