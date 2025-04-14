@@ -140,4 +140,35 @@ export class Axis extends React.Component<AxisProps> {
         }
 
         if (showGridLines) {
-            tickProps.ticks.forEach((ti
+            tickProps.ticks.forEach((tick) => {
+                drawGridLine(ctx, tick, tickProps, moreProps);
+            });
+        }
+
+        if (showTickLabel) {
+            const { fontFamily, fontSize, fontWeight, textAnchor } = tickProps;
+
+            ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+            if (tickLabelFill !== undefined) {
+                ctx.fillStyle = tickLabelFill;
+            }
+            ctx.textAlign = textAnchor === "middle" ? "center" : (textAnchor as CanvasTextAlign);
+            tickProps.ticks.forEach((tick: any) => {
+                drawEachTickLabel(ctx, tick, tickProps);
+            });
+        }
+
+        if (showDomain) {
+            drawAxisLine(ctx, this.props, range);
+        }
+
+        ctx.restore();
+    };
+}
+
+const tickHelper = (props: AxisProps, scale: ScaleContinuousNumeric<number, number>) => {
+    const {
+        orient,
+        innerTickSize = 4,
+        tickFormat,
+        tickPadding 
