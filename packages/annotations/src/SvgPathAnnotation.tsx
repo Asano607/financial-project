@@ -52,4 +52,30 @@ export interface SvgPathAnnotationProps {
 
 export class SvgPathAnnotation extends React.Component<SvgPathAnnotationProps> {
     public static defaultProps = {
-        c
+        className: "react-financial-charts-svg-path-annotation",
+        opacity: 1,
+        x: ({
+            xScale,
+            xAccessor,
+            datum,
+        }: {
+            xScale: ScaleContinuousNumeric<number, number>;
+            xAccessor: any;
+            datum: any;
+        }) => xScale(xAccessor(datum)),
+    };
+
+    public render() {
+        const { className, datum, stroke, opacity, path, pathWidth, pathHeight } = this.props;
+
+        const { x, y, fill, tooltip } = this.helper();
+
+        return (
+            <g className={className} onClick={this.handleClick}>
+                <title>{tooltip}</title>
+                <path
+                    transform={`translate(${x - pathWidth},${y - pathHeight})`}
+                    d={path(datum)}
+                    stroke={stroke}
+                    fill={fill}
+                    opacity=
