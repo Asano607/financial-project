@@ -22,4 +22,34 @@ export interface SvgPathAnnotationProps {
     readonly stroke?: string;
     readonly tooltip?: string | ((datum: any) => string);
     readonly xAccessor?: (datum: any) => any;
-    readonly x?
+    readonly x?:
+        | number
+        | (({
+              xScale,
+              xAccessor,
+              datum,
+              plotData,
+          }: {
+              xScale: ScaleContinuousNumeric<number, number>;
+              xAccessor: (datum: any) => any;
+              datum: any;
+              plotData: any[];
+          }) => number);
+    readonly xScale?: ScaleContinuousNumeric<number, number>;
+    readonly y?:
+        | number
+        | (({
+              yScale,
+              datum,
+              plotData,
+          }: {
+              yScale: ScaleContinuousNumeric<number, number>;
+              datum: any;
+              plotData: any[];
+          }) => number);
+    readonly yScale?: ScaleContinuousNumeric<number, number>;
+}
+
+export class SvgPathAnnotation extends React.Component<SvgPathAnnotationProps> {
+    public static defaultProps = {
+        c
