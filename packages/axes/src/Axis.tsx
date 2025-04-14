@@ -171,4 +171,33 @@ const tickHelper = (props: AxisProps, scale: ScaleContinuousNumeric<number, numb
         orient,
         innerTickSize = 4,
         tickFormat,
-        tickPadding 
+        tickPadding = 4,
+        tickLabelFill,
+        tickStrokeWidth,
+        tickStrokeDasharray,
+        fontSize = 12,
+        fontFamily,
+        fontWeight,
+        showTicks,
+        showTickLabel,
+        ticks: tickArguments,
+        tickValues: tickValuesProp,
+        tickStrokeStyle,
+        tickInterval,
+        tickIntervalFunction,
+        ...rest
+    } = props;
+
+    let tickValues: number[];
+    if (tickValuesProp !== undefined) {
+        if (typeof tickValuesProp === "function") {
+            tickValues = tickValuesProp(scale.domain());
+        } else {
+            tickValues = tickValuesProp;
+        }
+    } else if (tickInterval !== undefined) {
+        const [min, max] = scale.domain();
+        const baseTickValues = d3Range(min, max, (max - min) / tickInterval);
+
+        tickValues = tickIntervalFunction ? tickIntervalFunction(min, max, tickInterval) : baseTickValues;
+    } else if (scale.ticks !== undefined) {
