@@ -24,4 +24,35 @@ export interface LabelAnnotationProps {
     readonly tooltip?: string | ((datum: any) => string);
     readonly xAccessor?: (datum: any) => any;
     readonly xScale?: ScaleContinuousNumeric<number, number>;
-    readonly x?
+    readonly x?:
+        | number
+        | (({
+              xScale,
+              xAccessor,
+              datum,
+              plotData,
+          }: {
+              xScale: ScaleContinuousNumeric<number, number>;
+              xAccessor: (datum: any) => any;
+              datum: any;
+              plotData: any[];
+          }) => number);
+    readonly yScale?: ScaleContinuousNumeric<number, number>;
+    readonly y?:
+        | number
+        | (({
+              yScale,
+              datum,
+              plotData,
+          }: {
+              yScale: ScaleContinuousNumeric<number, number>;
+              datum: any;
+              plotData: any[];
+          }) => number);
+}
+
+export class LabelAnnotation extends React.Component<LabelAnnotationProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-label-annotation",
+        textAnchor: "middle",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-seri
