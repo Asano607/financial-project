@@ -201,3 +201,34 @@ const tickHelper = (props: AxisProps, scale: ScaleContinuousNumeric<number, numb
 
         tickValues = tickIntervalFunction ? tickIntervalFunction(min, max, tickInterval) : baseTickValues;
     } else if (scale.ticks !== undefined) {
+        tickValues = scale.ticks(tickArguments);
+    } else {
+        tickValues = scale.domain();
+    }
+
+    const format = tickFormat === undefined ? scale.tickFormat(tickArguments) : (d: any) => tickFormat(d) || "";
+
+    const sign = orient === "top" || orient === "left" ? -1 : 1;
+    const tickSpacing = Math.max(innerTickSize, 0) + tickPadding;
+
+    let ticks: Tick[];
+    let dy;
+    // tslint:disable-next-line: variable-name
+    let canvas_dy;
+    let textAnchor;
+
+    if (orient === "bottom" || orient === "top") {
+        dy = sign < 0 ? "0em" : ".71em";
+        canvas_dy = sign < 0 ? 0 : fontSize * 0.71;
+        textAnchor = "middle";
+
+        const y2 = sign * innerTickSize;
+        const labelY = sign * tickSpacing;
+
+        ticks = tickValues.map((d) => {
+            const x = Math.round(scale(d));
+            return {
+                value: d,
+                x1: x,
+                y1: 0,
+            
