@@ -55,4 +55,36 @@ export class LabelAnnotation extends React.Component<LabelAnnotationProps> {
     public static defaultProps = {
         className: "react-financial-charts-label-annotation",
         textAnchor: "middle",
-        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-seri
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 12,
+        fill: "#000000",
+        opacity: 1,
+        rotate: 0,
+        x: ({
+            xScale,
+            xAccessor,
+            datum,
+        }: {
+            xScale: ScaleContinuousNumeric<number, number>;
+            xAccessor: any;
+            datum: any;
+        }) => xScale(xAccessor(datum)),
+    };
+
+    public render() {
+        const { className, textAnchor, fontFamily, fontSize, opacity, rotate } = this.props;
+
+        const { xPos, yPos, fill, text, tooltip } = this.helper();
+
+        return (
+            <g className={className}>
+                <title>{tooltip}</title>
+                <text
+                    x={xPos}
+                    y={yPos}
+                    fontFamily={fontFamily}
+                    fontSize={fontSize}
+                    fill={fill}
+                    opacity={opacity}
+                    transform={`rotate(${rotate}, ${xPos}, ${yPos})`}
+                    onClick={this.handle
