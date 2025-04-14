@@ -27,4 +27,25 @@ interface AxisProps {
     readonly fontSize?: number;
     readonly fontWeight?: number;
     readonly getMouseDelta: (startXY: [number, number], mouseXY: [number, number]) => number;
-    readonly getScale: (
+    readonly getScale: (moreProps: any) => ScaleContinuousNumeric<number, number>;
+    readonly innerTickSize?: number;
+    readonly inverted?: boolean;
+    readonly onContextMenu?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
+    readonly onDoubleClick?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
+    readonly orient?: "top" | "left" | "right" | "bottom";
+    readonly outerTickSize: number;
+    readonly range: number[];
+    readonly showDomain?: boolean;
+    readonly showGridLines?: boolean;
+    readonly showTicks?: boolean;
+    readonly showTickLabel?: boolean;
+    readonly strokeStyle: string;
+    readonly strokeWidth: number;
+    readonly tickFormat?: (data: any) => string;
+    readonly tickPadding?: number;
+    readonly tickSize?: number;
+    readonly ticks?: number;
+    readonly tickLabelFill?: string;
+    readonly tickStrokeStyle?: string;
+    readonly tickStrokeWidth?: number;
+    readonly
