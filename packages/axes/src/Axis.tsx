@@ -48,4 +48,38 @@ interface AxisProps {
     readonly tickLabelFill?: string;
     readonly tickStrokeStyle?: string;
     readonly tickStrokeWidth?: number;
-    readonly
+    readonly tickStrokeDasharray?: strokeDashTypes;
+    readonly tickValues?: number[] | ((domain: number[]) => number[]);
+    readonly tickInterval?: number;
+    readonly tickIntervalFunction?: (min: number, max: number, tickInterval: number) => number[];
+    readonly transform: number[];
+    readonly zoomEnabled?: boolean;
+    readonly zoomCursorClassName?: string;
+}
+
+interface Tick {
+    value: number;
+    x1: number;
+    y1: number;
+    x2: number;
+    y2: number;
+    labelX: number;
+    labelY: number;
+}
+
+export class Axis extends React.Component<AxisProps> {
+    public static defaultProps = {
+        edgeClip: false,
+        zoomEnabled: false,
+        zoomCursorClassName: "",
+    };
+
+    private readonly chartRef = React.createRef<GenericChartComponent>();
+
+    public render() {
+        const {
+            bg,
+            axisZoomCallback,
+            className,
+            zoomCursorClassName,
+            zoomEnable
