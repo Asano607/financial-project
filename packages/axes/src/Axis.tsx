@@ -82,4 +82,33 @@ export class Axis extends React.Component<AxisProps> {
             axisZoomCallback,
             className,
             zoomCursorClassName,
-            zoomEnable
+            zoomEnabled,
+            getScale,
+            inverted,
+            transform,
+            getMouseDelta,
+            edgeClip,
+            onContextMenu,
+            onDoubleClick,
+        } = this.props;
+
+        const zoomCapture = zoomEnabled ? (
+            <AxisZoomCapture
+                bg={bg}
+                getScale={getScale}
+                getMoreProps={this.getMoreProps}
+                getMouseDelta={getMouseDelta}
+                axisZoomCallback={axisZoomCallback}
+                className={className}
+                zoomCursorClassName={zoomCursorClassName}
+                inverted={inverted}
+                onContextMenu={onContextMenu}
+                onDoubleClick={onDoubleClick}
+            />
+        ) : null;
+
+        return (
+            <g transform={`translate(${transform[0]}, ${transform[1]})`}>
+                {zoomCapture}
+                <GenericChartComponent
+                    ref={this
