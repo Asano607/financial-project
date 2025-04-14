@@ -231,4 +231,35 @@ const tickHelper = (props: AxisProps, scale: ScaleContinuousNumeric<number, numb
                 value: d,
                 x1: x,
                 y1: 0,
-            
+                x2: x,
+                y2,
+                labelX: x,
+                labelY,
+            };
+        });
+
+        if (showTicks) {
+            const nodes = ticks.map((d) => ({ id: d.value, value: d.value, fy: d.y2, origX: d.x1 }));
+
+            const simulation = forceSimulation(nodes)
+                .force("x", forceX<any>((d) => d.origX).strength(1))
+                .force("collide", forceCollide(22))
+                .stop();
+
+            for (let i = 0; i < 100; ++i) {
+                simulation.tick();
+            }
+
+            // @ts-ignore
+            ticks = zip(ticks, nodes).map((d) => {
+                const a: any = d[0];
+                const b: any = d[1];
+
+                if (Math.abs(b.x - b.origX) > 0.01) {
+                    return {
+                        ...a,
+                        x2: b.x,
+                        labelX: b.x,
+                    };
+                }
+                
