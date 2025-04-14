@@ -78,4 +78,35 @@ export class SvgPathAnnotation extends React.Component<SvgPathAnnotationProps> {
                     d={path(datum)}
                     stroke={stroke}
                     fill={fill}
-                    opacity=
+                    opacity={opacity}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleClick = (e: React.MouseEvent) => {
+        const { onClick, xScale, yScale, datum } = this.props;
+        if (onClick !== undefined) {
+            onClick(e, { xScale, yScale, datum });
+        }
+    };
+
+    private readonly helper = () => {
+        const { x, y, datum, fill, tooltip, xAccessor, xScale, yScale, plotData } = this.props;
+
+        const xFunc = functor(x);
+        const yFunc = functor(y);
+
+        const [xPos, yPos]: [number, number] = [
+            xFunc({ xScale, xAccessor, datum, plotData }),
+            yFunc({ yScale, datum, plotData }),
+        ];
+
+        return {
+            x: Math.round(xPos),
+            y: Math.round(yPos),
+            fill: functor(fill)(datum),
+            tooltip: functor(tooltip)(datum),
+        };
+    };
+}
