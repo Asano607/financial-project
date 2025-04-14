@@ -111,4 +111,33 @@ export class Axis extends React.Component<AxisProps> {
             <g transform={`translate(${transform[0]}, ${transform[1]})`}>
                 {zoomCapture}
                 <GenericChartComponent
-                    ref={this
+                    ref={this.chartRef}
+                    canvasToDraw={getAxisCanvas}
+                    clip={false}
+                    edgeClip={edgeClip}
+                    canvasDraw={this.drawOnCanvas}
+                    drawOn={["pan"]}
+                />
+            </g>
+        );
+    }
+
+    private readonly getMoreProps = () => {
+        return this.chartRef.current!.getMoreProps();
+    };
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { showDomain, showGridLines, showTickLabel, showTicks, transform, range, getScale, tickLabelFill } =
+            this.props;
+
+        ctx.save();
+        ctx.translate(transform[0], transform[1]);
+
+        const scale = getScale(moreProps);
+        const tickProps = tickHelper(this.props, scale);
+        if (showTicks) {
+            drawTicks(ctx, tickProps);
+        }
+
+        if (showGridLines) {
+            tickProps.ticks.forEach((ti
