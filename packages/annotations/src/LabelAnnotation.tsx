@@ -87,4 +87,39 @@ export class LabelAnnotation extends React.Component<LabelAnnotationProps> {
                     fill={fill}
                     opacity={opacity}
                     transform={`rotate(${rotate}, ${xPos}, ${yPos})`}
-                    onClick={this.handle
+                    onClick={this.handleClick}
+                    textAnchor={textAnchor}
+                >
+                    {text}
+                </text>
+            </g>
+        );
+    }
+
+    private readonly handleClick = (e: React.MouseEvent) => {
+        const { onClick, xScale, yScale, datum } = this.props;
+        if (onClick !== undefined) {
+            onClick(e, { xScale, yScale, datum });
+        }
+    };
+
+    private readonly helper = () => {
+        const { x, y, datum, fill, text, tooltip, xAccessor, xScale, yScale, plotData } = this.props;
+
+        const xFunc = functor(x);
+        const yFunc = functor(y);
+
+        const [xPos, yPos]: [number, number] = [
+            xFunc({ xScale, xAccessor, datum, plotData }),
+            yFunc({ yScale, datum, plotData }),
+        ];
+
+        return {
+            xPos,
+            yPos,
+            text: functor(text)(datum),
+            fill: functor(fill)(datum),
+            tooltip: functor(tooltip)(datum),
+        };
+    };
+}
