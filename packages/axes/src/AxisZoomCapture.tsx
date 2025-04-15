@@ -50,4 +50,36 @@ interface AxisZoomCaptureState {
 export class AxisZoomCapture extends React.Component<AxisZoomCaptureProps, AxisZoomCaptureState> {
     private readonly ref = React.createRef<SVGRectElement>();
     private clicked = false;
-    private dragHappened = f
+    private dragHappened = false;
+
+    public constructor(props: AxisZoomCaptureProps) {
+        super(props);
+
+        this.state = {
+            startPosition: null,
+        };
+    }
+
+    public render() {
+        const { bg, className, zoomCursorClassName } = this.props;
+
+        const cursor =
+            this.state.startPosition !== null ? zoomCursorClassName : "react-financial-charts-default-cursor";
+
+        return (
+            <rect
+                className={`react-financial-charts-enable-interaction ${cursor} ${className}`}
+                ref={this.ref}
+                x={bg.x}
+                y={bg.y}
+                opacity={0}
+                height={bg.h}
+                width={bg.w}
+                onContextMenu={this.handleRightClick}
+                onMouseDown={this.handleDragStartMouse}
+                onTouchStart={this.handleDragStartTouch}
+            />
+        );
+    }
+
+    priv
