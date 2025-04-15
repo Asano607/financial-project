@@ -369,4 +369,39 @@ const drawGridLine = (ctx: CanvasRenderingContext2D, tick: Tick, result: any, mo
             ctx.lineTo(tick.x2, sign * height);
             break;
         default:
- 
+            ctx.moveTo(0, tick.y1);
+            ctx.lineTo(sign * width, tick.y2);
+            break;
+    }
+    ctx.lineWidth = gridLinesStrokeWidth;
+
+    const lineDash = getStrokeDasharrayCanvas(gridLinesStrokeDasharray);
+
+    ctx.setLineDash(lineDash);
+    ctx.stroke();
+};
+
+const drawEachTick = (ctx: CanvasRenderingContext2D, tick: any, result: any) => {
+    const { tickStrokeWidth, tickStrokeDasharray } = result;
+
+    ctx.beginPath();
+
+    ctx.moveTo(tick.x1, tick.y1);
+    ctx.lineTo(tick.x2, tick.y2);
+    ctx.lineWidth = tickStrokeWidth;
+
+    const lineDash = getStrokeDasharrayCanvas(tickStrokeDasharray);
+
+    ctx.setLineDash(lineDash);
+    ctx.stroke();
+};
+
+const drawEachTickLabel = (ctx: CanvasRenderingContext2D, tick: any, result: any) => {
+    const { canvas_dy, format } = result;
+
+    const text = format(tick.value);
+
+    ctx.beginPath();
+
+    ctx.fillText(text, tick.labelX, tick.labelY + canvas_dy);
+};
