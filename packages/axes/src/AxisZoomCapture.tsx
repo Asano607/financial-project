@@ -29,4 +29,25 @@ export interface AxisZoomCaptureProps {
     readonly getScale: (moreProps: any) => ScaleContinuousNumeric<number, number>;
     readonly getMouseDelta: (startXY: [number, number], mouseXY: [number, number]) => number;
     readonly innerTickSize?: number;
-    readonly inverted?: boolea
+    readonly inverted?: boolean;
+    readonly onDoubleClick?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
+    readonly onContextMenu?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
+    readonly outerTickSize?: number;
+    readonly showDomain?: boolean;
+    readonly showTicks?: boolean;
+    readonly tickFormat?: (datum: number) => string;
+    readonly tickPadding?: number;
+    readonly tickSize?: number;
+    readonly ticks?: number;
+    readonly tickValues?: number[];
+    readonly zoomCursorClassName?: string;
+}
+
+interface AxisZoomCaptureState {
+    startPosition: { startScale: ScaleContinuousNumeric<number, number>; startXY: [number, number] } | null;
+}
+
+export class AxisZoomCapture extends React.Component<AxisZoomCaptureProps, AxisZoomCaptureState> {
+    private readonly ref = React.createRef<SVGRectElement>();
+    private clicked = false;
+    private dragHappened = f
