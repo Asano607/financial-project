@@ -336,4 +336,37 @@ const drawAxisLine = (ctx: CanvasRenderingContext2D, props: AxisProps, range: an
 };
 
 const drawTicks = (ctx: CanvasRenderingContext2D, result: any) => {
-  
+    const { ticks, tickStrokeStyle } = result;
+
+    if (tickStrokeStyle !== undefined) {
+        ctx.strokeStyle = tickStrokeStyle;
+        ctx.fillStyle = tickStrokeStyle;
+    }
+
+    ticks.forEach((tick: any) => {
+        drawEachTick(ctx, tick, result);
+    });
+};
+
+const drawGridLine = (ctx: CanvasRenderingContext2D, tick: Tick, result: any, moreProps: any) => {
+    const { orient, gridLinesStrokeWidth, gridLinesStrokeStyle, gridLinesStrokeDasharray } = result;
+
+    const { chartConfig } = moreProps;
+
+    const { height, width } = chartConfig;
+
+    if (gridLinesStrokeStyle !== undefined) {
+        ctx.strokeStyle = gridLinesStrokeStyle;
+    }
+    ctx.beginPath();
+
+    const sign = orient === "top" || orient === "left" ? 1 : -1;
+
+    switch (orient) {
+        case "top":
+        case "bottom":
+            ctx.moveTo(tick.x1, 0);
+            ctx.lineTo(tick.x2, sign * height);
+            break;
+        default:
+ 
