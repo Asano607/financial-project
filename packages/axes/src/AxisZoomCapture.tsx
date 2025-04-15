@@ -111,4 +111,33 @@ export class AxisZoomCapture extends React.Component<AxisZoomCaptureProps, AxisZ
     };
 
     private readonly handleDrag = (e: any) => {
-        const contain
+        const container = this.ref.current;
+        if (container === null) {
+            return;
+        }
+        this.dragHappened = true;
+
+        const { getMouseDelta, inverted = true } = this.props;
+
+        const { startPosition } = this.state;
+        if (startPosition !== null) {
+            const { startScale } = startPosition;
+            const { startXY } = startPosition;
+
+            const mouseXY = pointer(e, container);
+
+            const diff = getMouseDelta(startXY, mouseXY);
+
+            const center = mean(startScale.range());
+            if (center === undefined) {
+                return;
+            }
+
+            const tempRange = startScale
+                .range()
+                .map((d) => (inverted ? d - sign(d - center) * diff : d + sign(d - center) * diff));
+
+            const newDomain = tempRange.map(startScale.invert);
+
+            if (
+                sign(last(st
