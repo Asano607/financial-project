@@ -262,4 +262,46 @@ const tickHelper = (props: AxisProps, scale: ScaleContinuousNumeric<number, numb
                         labelX: b.x,
                     };
                 }
-                
+                return a;
+            });
+        }
+    } else {
+        ticks = tickValues.map((d) => {
+            const y = Math.round(scale(d));
+            const x2 = sign * innerTickSize;
+            const labelX = sign * tickSpacing;
+            return {
+                value: d,
+                x1: 0,
+                y1: y,
+                x2,
+                y2: y,
+                labelX,
+                labelY: y,
+            };
+        });
+
+        dy = ".32em";
+        canvas_dy = fontSize * 0.32;
+        textAnchor = sign < 0 ? "end" : "start";
+    }
+
+    return {
+        orient,
+        ticks,
+        scale,
+        tickStrokeStyle,
+        tickLabelFill: tickLabelFill || tickStrokeStyle,
+        tickStrokeWidth,
+        tickStrokeDasharray,
+        dy,
+        canvas_dy,
+        textAnchor,
+        fontSize,
+        fontFamily,
+        fontWeight,
+        format,
+        showTickLabel,
+        ...rest,
+    };
+};
