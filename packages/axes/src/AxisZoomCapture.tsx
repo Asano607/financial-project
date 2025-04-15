@@ -140,4 +140,29 @@ export class AxisZoomCapture extends React.Component<AxisZoomCaptureProps, AxisZ
             const newDomain = tempRange.map(startScale.invert);
 
             if (
-                sign(last(st
+                sign(last(startScale.range()) - first(startScale.range())) === sign(last(tempRange) - first(tempRange))
+            ) {
+                const { axisZoomCallback } = this.props;
+                if (axisZoomCallback !== undefined) {
+                    axisZoomCallback(newDomain);
+                }
+            }
+        }
+    };
+
+    private readonly handleDragStartTouch = (event: React.TouchEvent<SVGRectElement>) => {
+        const container = this.ref.current;
+        if (container === null) {
+            return;
+        }
+
+        this.dragHappened = false;
+
+        const { getScale, getMoreProps } = this.props;
+        const allProps = getMoreProps();
+        const startScale = getScale(allProps);
+
+        if (event.touches.length === 1 && startScale.invert !== undefined) {
+            select(d3Window(container)).on(TOUCHMOVE, this.handleDrag).on(TOUCHEND, this.handleDragEnd);
+
+        
