@@ -305,3 +305,35 @@ const tickHelper = (props: AxisProps, scale: ScaleContinuousNumeric<number, numb
         ...rest,
     };
 };
+
+const drawAxisLine = (ctx: CanvasRenderingContext2D, props: AxisProps, range: any) => {
+    const { orient, outerTickSize, strokeStyle, strokeWidth } = props;
+
+    const sign = orient === "top" || orient === "left" ? -1 : 1;
+    const xAxis = orient === "bottom" || orient === "top";
+
+    ctx.lineWidth = strokeWidth;
+    ctx.strokeStyle = strokeStyle;
+
+    ctx.beginPath();
+
+    const firstPoint = first(range);
+    const lastPoint = last(range);
+    const tickSize = sign * outerTickSize;
+    if (xAxis) {
+        ctx.moveTo(firstPoint, tickSize);
+        ctx.lineTo(firstPoint, 0);
+        ctx.lineTo(lastPoint, 0);
+        ctx.lineTo(lastPoint, tickSize);
+    } else {
+        ctx.moveTo(tickSize, firstPoint);
+        ctx.lineTo(0, firstPoint);
+        ctx.lineTo(0, lastPoint);
+        ctx.lineTo(tickSize, lastPoint);
+    }
+
+    ctx.stroke();
+};
+
+const drawTicks = (ctx: CanvasRenderingContext2D, result: any) => {
+  
