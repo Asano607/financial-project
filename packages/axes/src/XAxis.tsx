@@ -39,4 +39,28 @@ export interface XAxisProps<T extends number | Date> {
 }
 
 export class XAxis<T extends number | Date> extends React.Component<XAxisProps<T>> {
-    public static defaultProps 
+    public static defaultProps = {
+        axisAt: "bottom",
+        className: "react-financial-charts-x-axis",
+        domainClassName: "react-financial-charts-axis-domain",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 12,
+        fontWeight: 400,
+        getMouseDelta: (startXY: [number, number], mouseXY: [number, number]) => startXY[0] - mouseXY[0],
+        gridLinesStrokeStyle: "#E2E4EC",
+        gridLinesStrokeWidth: 1,
+        orient: "bottom",
+        outerTickSize: 0,
+        innerTickSize: 4,
+        showDomain: true,
+        showGridLines: false,
+        showTicks: true,
+        showTickLabel: true,
+        strokeStyle: "#000000",
+        strokeWidth: 1,
+        tickPadding: 4,
+        tickLabelFill: "#000000",
+        tickStrokeStyle: "#000000",
+        xZoomHeight: 25,
+        zoomEnabled: true,
+        zoomCursorClassName
