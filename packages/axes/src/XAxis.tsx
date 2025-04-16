@@ -15,4 +15,28 @@ export interface XAxisProps<T extends number | Date> {
     readonly gridLinesStrokeDasharray?: strokeDashTypes;
     readonly innerTickSize?: number;
     readonly onContextMenu?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
-    readonly onDoubleClick?: (e: React.MouseEvent, mousePosition: [number, number])
+    readonly onDoubleClick?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
+    readonly orient?: "top" | "bottom";
+    readonly outerTickSize?: number;
+    readonly showDomain?: boolean;
+    readonly showGridLines?: boolean;
+    readonly showTicks?: boolean;
+    readonly showTickLabel?: boolean;
+    readonly strokeStyle?: string;
+    readonly strokeWidth?: number;
+    readonly tickFormat?: (value: T) => string;
+    readonly tickPadding?: number;
+    readonly tickSize?: number;
+    readonly tickLabelFill?: string;
+    readonly ticks?: number;
+    readonly tickStrokeStyle?: string;
+    readonly tickStrokeWidth?: number;
+    readonly tickStrokeDasharray?: strokeDashTypes;
+    readonly tickValues?: number[];
+    readonly xZoomHeight?: number;
+    readonly zoomEnabled?: boolean;
+    readonly zoomCursorClassName?: string;
+}
+
+export class XAxis<T extends number | Date> extends React.Component<XAxisProps<T>> {
+    public static defaultProps 
