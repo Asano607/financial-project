@@ -124,4 +124,41 @@ export class XAxis<T extends number | Date> extends React.Component<XAxisProps<T
                 axisLocation = height / 2;
                 break;
             default:
-  
+                axisLocation = axisAt;
+        }
+
+        const y = orient === "top" ? -xZoomHeight : 0;
+
+        return {
+            transform: [0, axisLocation],
+            range: [0, width],
+            getScale: this.getXScale,
+            bg: { x, y, h, w },
+            ticks: ticks ?? this.getXTicks(width),
+        };
+    };
+
+    private readonly getXTicks = (width: number) => {
+        if (width < 400) {
+            return 2;
+        }
+
+        if (width < 500) {
+            return 6;
+        }
+
+        return 8;
+    };
+
+    private readonly getXScale = (moreProps: any) => {
+        const { xScale: scale, width } = moreProps;
+
+        if (scale.invert) {
+            const trueRange = [0, width];
+            const trueDomain = trueRange.map(scale.invert);
+            return scale.copy().domain(trueDomain).range(trueRange);
+        }
+
+        return scale;
+    };
+}
