@@ -1,0 +1,18 @@
+import { ChartContext, strokeDashTypes } from "@react-financial-charts/core";
+import * as React from "react";
+import { Axis } from "./Axis";
+
+export interface XAxisProps<T extends number | Date> {
+    readonly axisAt?: number | "top" | "bottom" | "middle";
+    readonly className?: string;
+    readonly domainClassName?: string;
+    readonly fontFamily?: string;
+    readonly fontSize?: number;
+    readonly fontWeight?: number;
+    readonly getMouseDelta?: (startXY: [number, number], mouseXY: [number, number]) => number;
+    readonly gridLinesStrokeStyle?: string;
+    readonly gridLinesStrokeWidth?: number;
+    readonly gridLinesStrokeDasharray?: strokeDashTypes;
+    readonly innerTickSize?: number;
+    readonly onContextMenu?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
+    readonly onDoubleClick?: (e: React.MouseEvent, mousePosition: [number, number])
