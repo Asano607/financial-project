@@ -91,4 +91,37 @@ export class XAxis<T extends number | Date> extends React.Component<XAxisProps<T
                 strokeStyle={strokeStyle}
                 strokeWidth={strokeWidth}
                 zoomEnabled={zoomEnabled && showTicks}
- 
+                axisZoomCallback={this.axisZoomCallback}
+            />
+        );
+    }
+
+    private readonly axisZoomCallback = (newXDomain: number[]) => {
+        const { xAxisZoom } = this.context;
+
+        xAxisZoom(newXDomain);
+    };
+
+    private readonly helper = () => {
+        const { axisAt, xZoomHeight = XAxis.defaultProps.xZoomHeight, orient, ticks } = this.props;
+        const {
+            chartConfig: { width, height },
+        } = this.context;
+
+        let axisLocation;
+        const x = 0;
+        const w = width;
+        const h = xZoomHeight;
+
+        switch (axisAt) {
+            case "top":
+                axisLocation = 0;
+                break;
+            case "bottom":
+                axisLocation = height;
+                break;
+            case "middle":
+                axisLocation = height / 2;
+                break;
+            default:
+  
