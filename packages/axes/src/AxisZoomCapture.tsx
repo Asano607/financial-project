@@ -193,4 +193,40 @@ export class AxisZoomCapture extends React.Component<AxisZoomCaptureProps, AxisZ
         if (startScale.invert !== undefined) {
             select(d3Window(container)).on(MOUSEMOVE, this.handleDrag, false).on(MOUSEUP, this.handleDragEnd, false);
 
-            const startXY = mousePosition(event
+            const startXY = mousePosition(event);
+
+            this.setState({
+                startPosition: {
+                    startXY,
+                    startScale,
+                },
+            });
+        }
+    };
+
+    private readonly handleRightClick = (event: React.MouseEvent<SVGRectElement, MouseEvent>) => {
+        event.stopPropagation();
+        event.preventDefault();
+
+        const container = this.ref.current;
+        if (container === null) {
+            return;
+        }
+
+        const { onContextMenu } = this.props;
+        if (onContextMenu === undefined) {
+            return;
+        }
+
+        const defaultRect = container.getBoundingClientRect();
+        const mouseXY = mousePosition(event, defaultRect);
+
+        select(d3Window(container)).on(MOUSEMOVE, null).on(MOUSEUP, null);
+
+        this.setState({
+            startPosition: null,
+        });
+
+        onContextMenu(event, mouseXY);
+    };
+}
