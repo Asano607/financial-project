@@ -63,4 +63,32 @@ export class XAxis<T extends number | Date> extends React.Component<XAxisProps<T
         tickStrokeStyle: "#000000",
         xZoomHeight: 25,
         zoomEnabled: true,
-        zoomCursorClassName
+        zoomCursorClassName: "react-financial-charts-ew-resize-cursor",
+    };
+
+    public static contextType = ChartContext;
+
+    public render() {
+        const {
+            getMouseDelta = XAxis.defaultProps.getMouseDelta,
+            outerTickSize = XAxis.defaultProps.outerTickSize,
+            showTicks,
+            strokeStyle = XAxis.defaultProps.strokeStyle,
+            strokeWidth = XAxis.defaultProps.strokeWidth,
+            zoomEnabled,
+            ...rest
+        } = this.props;
+
+        const { ...moreProps } = this.helper();
+
+        return (
+            <Axis
+                {...rest}
+                {...moreProps}
+                getMouseDelta={getMouseDelta}
+                outerTickSize={outerTickSize}
+                showTicks={showTicks}
+                strokeStyle={strokeStyle}
+                strokeWidth={strokeWidth}
+                zoomEnabled={zoomEnabled && showTicks}
+ 
