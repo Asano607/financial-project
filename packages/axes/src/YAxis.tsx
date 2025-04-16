@@ -16,4 +16,29 @@ export interface YAxisProps {
     readonly innerTickSize?: number;
     readonly onContextMenu?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
     readonly onDoubleClick?: (e: React.MouseEvent, mousePosition: [number, number]) => void;
-    readonly orient?:
+    readonly orient?: "left" | "right";
+    readonly outerTickSize?: number;
+    readonly showDomain?: boolean;
+    readonly showGridLines?: boolean;
+    readonly showTicks?: boolean;
+    readonly showTickLabel?: boolean;
+    readonly strokeStyle?: string;
+    readonly strokeWidth?: number;
+    readonly tickFormat?: (value: number) => string;
+    readonly tickPadding?: number;
+    readonly tickSize?: number;
+    readonly tickLabelFill?: string;
+    readonly ticks?: number;
+    readonly tickStrokeStyle?: string;
+    readonly tickStrokeWidth?: number;
+    readonly tickStrokeDasharray?: strokeDashTypes;
+    readonly tickValues?: number[];
+    readonly yZoomWidth?: number;
+    readonly zoomEnabled?: boolean;
+    readonly zoomCursorClassName?: string;
+}
+
+export class YAxis extends React.Component<YAxisProps> {
+    public static defaultProps = {
+        axisAt: "right",
+        className: "react-financi
