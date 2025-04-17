@@ -94,4 +94,37 @@ export class YAxis extends React.Component<YAxisProps> {
         );
     }
 
-    private readonly axi
+    private readonly axisZoomCallback = (newYDomain: number[]) => {
+        const { chartId, yAxisZoom } = this.context;
+
+        yAxisZoom(chartId, newYDomain);
+    };
+
+    private readonly helper = () => {
+        const { axisAt, ticks, yZoomWidth = YAxis.defaultProps.yZoomWidth, orient } = this.props;
+        const {
+            chartConfig: { width, height },
+        } = this.context;
+
+        let axisLocation;
+        const y = 0;
+        const w = yZoomWidth;
+        const h = height;
+
+        switch (axisAt) {
+            case "left":
+                axisLocation = 0;
+                break;
+            case "right":
+                axisLocation = width;
+                break;
+            case "middle":
+                axisLocation = width / 2;
+                break;
+            default:
+                axisLocation = axisAt;
+        }
+
+        const x = orient === "left" ? -yZoomWidth : 0;
+
+  
