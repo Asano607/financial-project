@@ -41,4 +41,29 @@ export interface YAxisProps {
 export class YAxis extends React.Component<YAxisProps> {
     public static defaultProps = {
         axisAt: "right",
-        className: "react-financi
+        className: "react-financial-charts-y-axis",
+        domainClassName: "react-financial-charts-axis-domain",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 12,
+        fontWeight: 400,
+        getMouseDelta: (startXY: [number, number], mouseXY: [number, number]) => startXY[1] - mouseXY[1],
+        gridLinesStrokeStyle: "#E2E4EC",
+        gridLinesStrokeWidth: 1,
+        innerTickSize: 4,
+        outerTickSize: 0,
+        orient: "right",
+        showDomain: true,
+        showGridLines: false,
+        showTicks: true,
+        showTickLabel: true,
+        strokeStyle: "#000000",
+        strokeWidth: 1,
+        tickPadding: 4,
+        tickLabelFill: "#000000",
+        tickStrokeStyle: "#000000",
+        yZoomWidth: 40,
+        zoomEnabled: true,
+        zoomCursorClassName: "react-financial-charts-ns-resize-cursor",
+    };
+
+    public static 
