@@ -66,4 +66,32 @@ export class YAxis extends React.Component<YAxisProps> {
         zoomCursorClassName: "react-financial-charts-ns-resize-cursor",
     };
 
-    public static 
+    public static contextType = ChartContext;
+
+    public render() {
+        const {
+            getMouseDelta = YAxis.defaultProps.getMouseDelta,
+            outerTickSize = YAxis.defaultProps.outerTickSize,
+            strokeStyle = YAxis.defaultProps.strokeStyle,
+            strokeWidth = YAxis.defaultProps.strokeWidth,
+            ...rest
+        } = this.props;
+
+        const { zoomEnabled, ...moreProps } = this.helper();
+
+        return (
+            <Axis
+                {...rest}
+                {...moreProps}
+                edgeClip
+                getMouseDelta={getMouseDelta}
+                outerTickSize={outerTickSize}
+                strokeStyle={strokeStyle}
+                strokeWidth={strokeWidth}
+                zoomEnabled={this.props.zoomEnabled && zoomEnabled}
+                axisZoomCallback={this.axisZoomCallback}
+            />
+        );
+    }
+
+    private readonly axi
