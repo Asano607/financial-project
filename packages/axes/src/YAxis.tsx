@@ -127,4 +127,35 @@ export class YAxis extends React.Component<YAxisProps> {
 
         const x = orient === "left" ? -yZoomWidth : 0;
 
-  
+        return {
+            transform: [axisLocation, 0],
+            range: [0, height],
+            getScale: this.getYScale,
+            bg: { x, y, h, w },
+            ticks: ticks ?? this.getYTicks(height),
+            zoomEnabled: this.context.chartConfig.yPan,
+        };
+    };
+
+    private readonly getYTicks = (height: number) => {
+        if (height < 300) {
+            return 2;
+        }
+
+        if (height < 500) {
+            return 6;
+        }
+
+        return 8;
+    };
+
+    private readonly getYScale = (moreProps: any) => {
+        const { yScale: scale, flipYScale, height } = moreProps.chartConfig;
+        if (scale.invert) {
+            const trueRange = flipYScale ? [0, height] : [height, 0];
+            const trueDomain = trueRange.map(scale.invert);
+            return scale.copy().domain(trueDomain).range(trueRange);
+        }
+        return scale;
+    };
+}
