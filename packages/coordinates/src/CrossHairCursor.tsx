@@ -23,4 +23,33 @@ export interface CrossHairCursorProps {
 }
 
 export class CrossHairCursor extends React.Component<CrossHairCursorProps> {
-    pu
+    public static defaultProps = {
+        customX: defaultCustomX,
+        snapX: true,
+        strokeStyle: "rgba(55, 71, 79, 0.8)",
+        strokeDasharray: "Dash",
+        strokeWidth: 1,
+    };
+
+    public static contextType = ChartCanvasContext;
+
+    public render() {
+        return (
+            <GenericComponent
+                clip={false}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const lines = this.getLines(this.props, moreProps);
+        if (lines === undefined) {
+            return;
+        }
+
+        const { margin, ratio } = this.context;
+
+        const originX = 0.5 * ratio 
