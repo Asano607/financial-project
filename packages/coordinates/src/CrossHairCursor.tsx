@@ -52,4 +52,31 @@ export class CrossHairCursor extends React.Component<CrossHairCursorProps> {
 
         const { margin, ratio } = this.context;
 
-        const originX = 0.5 * ratio 
+        const originX = 0.5 * ratio + margin.left;
+        const originY = 0.5 * ratio + margin.top;
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(ratio, ratio);
+        ctx.translate(originX, originY);
+
+        lines.forEach((line) => {
+            const dashArray = getStrokeDasharrayCanvas(line.strokeDasharray);
+
+            ctx.strokeStyle = line.strokeStyle;
+            ctx.lineWidth = line.strokeWidth;
+            ctx.setLineDash(dashArray);
+            ctx.beginPath();
+            ctx.moveTo(line.x1, line.y1);
+            ctx.lineTo(line.x2, line.y2);
+            ctx.stroke();
+        });
+
+        ctx.restore();
+    };
+
+    private readonly getLines = (props: CrossHairCursorProps, moreProps: any) => {
+        const { mouseXY, currentItem, show, height, width } = moreProps;
+
+        const {
+            custo
