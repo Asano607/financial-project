@@ -55,4 +55,41 @@ export class CurrentCoordinate extends React.Component<CurrentCoordinateProps> {
         const strokeColor = strokeStyle instanceof Function ? strokeStyle(moreProps.currentItem) : strokeStyle;
         if (strokeColor !== undefined) {
             ctx.strokeStyle = strokeColor;
-    
+        }
+
+        ctx.beginPath();
+        ctx.arc(circle.x, circle.y, r, 0, 2 * Math.PI, false);
+        ctx.fill();
+        if (strokeColor !== undefined) {
+            ctx.stroke();
+        }
+    };
+
+    private readonly getCircle = (moreProps: any) => {
+        const {
+            show,
+            xScale,
+            chartConfig: { yScale },
+            currentItem,
+            xAccessor,
+        } = moreProps;
+
+        if (!show || currentItem === undefined) {
+            return undefined;
+        }
+
+        const { yAccessor } = this.props;
+
+        const xValue = xAccessor(currentItem);
+        const yValue = yAccessor(currentItem);
+
+        if (yValue === undefined) {
+            return undefined;
+        }
+
+        const x = Math.round(xScale(xValue));
+        const y = Math.round(yScale(yValue));
+
+        return { x, y };
+    };
+}
