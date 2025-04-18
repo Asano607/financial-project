@@ -31,4 +31,28 @@ export class CurrentCoordinate extends React.Component<CurrentCoordinateProps> {
 
     public render() {
         return (
-            <Ge
+            <GenericChartComponent
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["mousemove", "pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const circle = this.getCircle(moreProps);
+        if (circle === undefined) {
+            return;
+        }
+
+        const { fillStyle, r, strokeStyle } = this.props;
+
+        const fillColor = fillStyle instanceof Function ? fillStyle(moreProps.currentItem) : fillStyle;
+        if (fillColor !== undefined) {
+            ctx.fillStyle = fillColor;
+        }
+
+        const strokeColor = strokeStyle instanceof Function ? strokeStyle(moreProps.currentItem) : strokeStyle;
+        if (strokeColor !== undefined) {
+            ctx.strokeStyle = strokeColor;
+    
