@@ -79,4 +79,38 @@ export class CrossHairCursor extends React.Component<CrossHairCursorProps> {
         const { mouseXY, currentItem, show, height, width } = moreProps;
 
         const {
-            custo
+            customX = CrossHairCursor.defaultProps.customX,
+            strokeStyle = CrossHairCursor.defaultProps.strokeStyle,
+            strokeDasharray,
+            strokeWidth = CrossHairCursor.defaultProps.strokeWidth,
+        } = props;
+
+        if (!show || currentItem === undefined) {
+            return undefined;
+        }
+
+        const line1 = {
+            x1: 0,
+            x2: width,
+            y1: mouseXY[1] + 0.5,
+            y2: mouseXY[1] + 0.5,
+            strokeStyle,
+            strokeDasharray,
+            strokeWidth,
+        };
+
+        const x = customX(props, moreProps);
+
+        const line2 = {
+            x1: x,
+            x2: x,
+            y1: 0,
+            y2: height,
+            strokeStyle,
+            strokeDasharray,
+            strokeWidth,
+        };
+
+        return [line1, line2];
+    };
+}
