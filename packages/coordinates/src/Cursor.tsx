@@ -24,4 +24,37 @@ export interface CursorProps {
 const defaultCustomSnapX = (props: CursorProps, moreProps: any) => {
     const { xScale, xAccessor, currentItem, mouseXY } = moreProps;
     const { snapX } = props;
-    const x = snapX ? Math.round(xScale(xAccessor(currentItem))) : mo
+    const x = snapX ? Math.round(xScale(xAccessor(currentItem))) : mouseXY[0];
+    return x;
+};
+
+export class Cursor extends React.Component<CursorProps> {
+    public static defaultProps = {
+        strokeStyle: "rgba(55, 71, 79, 0.8)",
+        strokeDasharray: "ShortDash",
+        snapX: true,
+        customX: defaultCustomSnapX,
+        disableYCursor: false,
+        useXCursorShape: false,
+        xCursorShapeStrokeStyle: "rgba(0, 0, 0, 0.5)",
+    };
+
+    public static contextType = ChartCanvasContext;
+
+    public render() {
+        return (
+            <GenericComponent
+                clip={false}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private getXCursorShapeStroke({ currentItem }: any): string | undefined {
+        const { xCursorShapeStrokeStyle } = this.props;
+
+        return xCursorShapeStrokeStyle instanceof Function
+            ? xCursorShapeStrokeStyle(currentItem)
+  
