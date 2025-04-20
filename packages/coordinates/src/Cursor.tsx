@@ -57,4 +57,28 @@ export class Cursor extends React.Component<CursorProps> {
 
         return xCursorShapeStrokeStyle instanceof Function
             ? xCursorShapeStrokeStyle(currentItem)
-  
+            : xCursorShapeStrokeStyle;
+    }
+
+    private getXCursorShapeFill({ currentItem }: any): string | undefined {
+        const { xCursorShapeFillStyle } = this.props;
+
+        return xCursorShapeFillStyle instanceof Function ? xCursorShapeFillStyle(currentItem) : xCursorShapeFillStyle;
+    }
+
+    private getXCursorShape(moreProps: any) {
+        const { height, xScale, currentItem, plotData } = moreProps;
+        const { xAccessor } = moreProps;
+        const xValue = xAccessor(currentItem);
+        const centerX = xScale(xValue);
+        const shapeWidth =
+            Math.abs(xScale(xAccessor(last(plotData))) - xScale(xAccessor(first(plotData)))) / (plotData.length - 1);
+        const xPos = centerX - shapeWidth / 2;
+
+        return { height, xPos, shapeWidth };
+    }
+
+    private getXYCursor(props: CursorProps, moreProps: any) {
+        const { mouseXY, currentItem, show, height, width } = moreProps;
+
+        const { customX = Cursor.defaultPro
