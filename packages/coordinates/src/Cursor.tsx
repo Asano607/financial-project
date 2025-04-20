@@ -81,4 +81,41 @@ export class Cursor extends React.Component<CursorProps> {
     private getXYCursor(props: CursorProps, moreProps: any) {
         const { mouseXY, currentItem, show, height, width } = moreProps;
 
-        const { customX = Cursor.defaultPro
+        const { customX = Cursor.defaultProps.customX, strokeStyle, strokeDasharray, disableYCursor } = props;
+
+        if (!show || currentItem === undefined) {
+            return undefined;
+        }
+
+        const yCursor = {
+            x1: 0,
+            x2: width,
+            y1: mouseXY[1] + 0.5,
+            y2: mouseXY[1] + 0.5,
+            strokeStyle,
+            strokeDasharray,
+            isXCursor: false,
+        };
+
+        const x = customX(props, moreProps);
+
+        const xCursor = {
+            x1: x,
+            x2: x,
+            y1: 0,
+            y2: height,
+            strokeStyle,
+            strokeDasharray,
+            isXCursor: true,
+        };
+
+        return disableYCursor ? [xCursor] : [yCursor, xCursor];
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const cursors = this.getXYCursor(this.props, moreProps);
+        if (cursors === undefined) {
+            return;
+        }
+
+        const { useXCursorShape } =
