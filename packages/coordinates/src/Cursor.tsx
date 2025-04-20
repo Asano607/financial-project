@@ -118,4 +118,28 @@ export class Cursor extends React.Component<CursorProps> {
             return;
         }
 
-        const { useXCursorShape } =
+        const { useXCursorShape } = this.props;
+
+        const { margin, ratio } = this.context;
+
+        const originX = 0.5 * ratio + margin.left;
+        const originY = 0.5 * ratio + margin.top;
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(ratio, ratio);
+        ctx.translate(originX, originY);
+
+        cursors.forEach((line) => {
+            if (useXCursorShape && line.isXCursor) {
+                const { xCursorShapeStrokeDasharray } = this.props;
+                if (xCursorShapeStrokeDasharray !== undefined) {
+                    const xShapeStrokeStyle = this.getXCursorShapeStroke(moreProps);
+                    if (xShapeStrokeStyle !== undefined) {
+                        ctx.strokeStyle = xShapeStrokeStyle;
+                    }
+                    ctx.setLineDash(getStrokeDasharrayCanvas(xCursorShapeStrokeDasharray));
+                }
+
+                ctx.beginPath();
+                const xShapeFillStyle = this.getXCursorShapeFill(morePr
