@@ -185,4 +185,24 @@ export class EdgeCoordinate extends React.Component<EdgeCoordinateProps> {
                     ? `M0,0L0,${rectHeight}L${rectWidth},${rectHeight}L${
                           rectWidth + arrowWidth
                       },10L${rectWidth},0L0,0L0,0`
-                    : `M0,${ar
+                    : `M0,${arrowWidth}L${arrowWidth},${rectHeight}L${rectWidth + arrowWidth},${rectHeight}L${
+                          rectWidth + arrowWidth
+                      },0L${arrowWidth},0L0,${arrowWidth}`;
+
+            coordinateBase =
+                edge.orient === "left" || edge.orient === "right" ? (
+                    <g transform={`translate(${edge.coordinateBase.edgeXRect},${edge.coordinateBase.edgeYRect})`}>
+                        <path
+                            d={path}
+                            key={1}
+                            className="react-financial-charts-text-background"
+                            height={rectHeight}
+                            width={rectWidth}
+                            fill={edge.coordinateBase.fill}
+                        />
+                    </g>
+                ) : (
+                    <rect
+                        key={1}
+                        className="react-financial-charts-text-background"
+                        x={edge.coordinateBa
