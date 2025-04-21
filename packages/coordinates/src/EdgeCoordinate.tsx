@@ -24,4 +24,53 @@ const helper = (props: any) => {
         edgeXRect = x1 - rectWidth / 2;
         edgeYRect = orient === "bottom" ? edgeAt : edgeAt - rectHeight;
         edgeXText = x1;
-        edgeYText = orient === "bottom" ? edgeAt + rectHeight / 2 : edgeAt - rectHeight / 
+        edgeYText = orient === "bottom" ? edgeAt + rectHeight / 2 : edgeAt - rectHeight / 2;
+    }
+
+    let coordinateBase;
+    let coordinate;
+    const textAnchor = "middle";
+    if (displayCoordinate !== undefined) {
+        coordinateBase = {
+            edgeXRect,
+            edgeYRect,
+            rectHeight,
+            rectWidth,
+            fill,
+            arrowWidth,
+        };
+        coordinate = {
+            edgeXText,
+            edgeYText,
+            textAnchor,
+            fontFamily,
+            fontSize,
+            textFill,
+            displayCoordinate,
+        };
+    }
+
+    const line = hideLine
+        ? undefined
+        : {
+              stroke: lineStroke,
+              x1,
+              y1,
+              x2,
+              y2,
+          };
+    return {
+        coordinateBase,
+        coordinate,
+        line,
+        orient,
+    };
+};
+
+export interface EdgeCoordinateProps {
+    readonly className?: string;
+    readonly type: "vertical" | "horizontal";
+    readonly coordinate?: any;
+    readonly x1: number;
+    readonly y1: number;
+    r
