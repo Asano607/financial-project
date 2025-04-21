@@ -73,4 +73,33 @@ export interface EdgeCoordinateProps {
     readonly coordinate?: any;
     readonly x1: number;
     readonly y1: number;
-    r
+    readonly x2: number;
+    readonly y2: number;
+    readonly orient?: "bottom" | "top" | "left" | "right";
+    readonly rectWidth?: number;
+    readonly hideLine?: boolean;
+    readonly fill?: string;
+    readonly fontFamily: string;
+    readonly fontSize: number;
+    readonly lineStroke?: string;
+}
+
+export class EdgeCoordinate extends React.Component<EdgeCoordinateProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-edgecoordinate",
+        orient: "left",
+        hideLine: false,
+        fill: "#8a8a8a",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 13,
+        textFill: "#FFFFFF",
+        lineStroke: "rgba(0, 0, 0, 0.3)",
+        arrowWidth: 10,
+    };
+
+    public static drawOnCanvasStatic = (ctx: CanvasRenderingContext2D, props: any) => {
+        props = { ...EdgeCoordinate.defaultProps, ...props };
+
+        const edge = helper(props);
+        if (edge === null) {
+            re
