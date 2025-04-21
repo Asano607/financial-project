@@ -142,4 +142,33 @@ export class Cursor extends React.Component<CursorProps> {
                 }
 
                 ctx.beginPath();
-                const xShapeFillStyle = this.getXCursorShapeFill(morePr
+                const xShapeFillStyle = this.getXCursorShapeFill(moreProps);
+                if (xShapeFillStyle !== undefined) {
+                    ctx.fillStyle = xShapeFillStyle;
+                }
+
+                ctx.beginPath();
+
+                const xShape = this.getXCursorShape(moreProps);
+                xCursorShapeStrokeDasharray === undefined
+                    ? ctx.fillRect(xShape.xPos, 0, xShape.shapeWidth, xShape.height)
+                    : ctx.rect(xShape.xPos, 0, xShape.shapeWidth, xShape.height);
+                ctx.fill();
+            } else {
+                if (line.strokeStyle !== undefined) {
+                    ctx.strokeStyle = line.strokeStyle;
+                }
+
+                const dashArray = getStrokeDasharrayCanvas(line.strokeDasharray);
+                ctx.setLineDash(dashArray);
+                ctx.beginPath();
+                ctx.moveTo(line.x1, line.y1);
+                ctx.lineTo(line.x2, line.y2);
+            }
+
+            ctx.stroke();
+        });
+
+        ctx.restore();
+    };
+}
