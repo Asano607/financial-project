@@ -126,4 +126,34 @@ export class EdgeCoordinate extends React.Component<EdgeCoordinateProps> {
                 ctx.moveTo(x, y);
                 ctx.lineTo(x + rectWidth, y);
                 ctx.lineTo(x + rectWidth + arrowWidth, y + rectHeight / 2);
-                ctx.lineTo(x + rectWidth, y + rectH
+                ctx.lineTo(x + rectWidth, y + rectHeight);
+                ctx.lineTo(x, y + rectHeight);
+                ctx.closePath();
+            } else {
+                ctx.rect(x, y, rectWidth, rectHeight);
+            }
+            ctx.fill();
+
+            ctx.font = `${edge.coordinate.fontSize}px ${edge.coordinate.fontFamily}`;
+            ctx.fillStyle = edge.coordinate.textFill;
+            ctx.textAlign =
+                edge.coordinate.textAnchor === "middle" ? "center" : (edge.coordinate.textAnchor as CanvasTextAlign);
+            ctx.textBaseline = "middle";
+
+            ctx.fillText(edge.coordinate.displayCoordinate, edge.coordinate.edgeXText, edge.coordinate.edgeYText);
+        }
+
+        if (edge.line !== undefined) {
+            ctx.strokeStyle = edge.line.stroke;
+
+            ctx.beginPath();
+            ctx.moveTo(edge.line.x1, edge.line.y1);
+            ctx.lineTo(edge.line.x2, edge.line.y2);
+            ctx.stroke();
+        }
+    };
+
+    public render() {
+        const { className } = this.props;
+
+     
