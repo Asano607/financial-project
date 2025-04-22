@@ -149,4 +149,31 @@ function helper(props: any) {
     };
 }
 
-export function drawOnCanvas(ctx: CanvasRenderingContext2D, pro
+export function drawOnCanvas(ctx: CanvasRenderingContext2D, props: any) {
+    const edge = helper(props);
+
+    if (edge === null) {
+        return;
+    }
+
+    if (edge.coordinate !== undefined && edge.coordinateBase !== undefined) {
+        const { rectWidth, rectHeight, arrowWidth } = edge.coordinateBase;
+
+        ctx.fillStyle = edge.coordinateBase.fill;
+
+        const x = edge.coordinateBase.edgeXRect;
+        const y = edge.coordinateBase.edgeYRect;
+
+        ctx.beginPath();
+
+        if (edge.orient === "right") {
+            ctx.moveTo(x, y + rectHeight / 2);
+            ctx.lineTo(x + arrowWidth, y);
+            ctx.lineTo(x + rectWidth + arrowWidth, y);
+            ctx.lineTo(x + rectWidth + arrowWidth, y + rectHeight);
+            ctx.lineTo(x + arrowWidth, y + rectHeight);
+            ctx.closePath();
+        } else if (edge.orient === "left") {
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + rectWidth, y);
+            ctx.lineTo(x + rectWidth + 
