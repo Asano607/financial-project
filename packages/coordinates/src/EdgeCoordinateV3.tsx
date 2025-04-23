@@ -228,4 +228,30 @@ export const drawOnCanvas = (ctx: CanvasRenderingContext2D, props: any) => {
 
         if (arrowWidth > 0 && edge.orient === "right") {
             x -= arrowWidth;
+            ctx.moveTo(x, y + halfHeight);
+            ctx.lineTo(x + arrowWidth, y);
+            ctx.lineTo(x + rectWidth + arrowWidth, y);
+            ctx.lineTo(x + rectWidth + arrowWidth, y + rectHeight);
+            ctx.lineTo(x + arrowWidth, y + rectHeight);
+            ctx.closePath();
+        } else if (arrowWidth > 0 && edge.orient === "left") {
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + rectWidth, y);
+            ctx.lineTo(x + rectWidth + arrowWidth, y + halfHeight);
+            ctx.lineTo(x + rectWidth, y + rectHeight);
+            ctx.lineTo(x, y + rectHeight);
+            ctx.closePath();
+        } else if (rectRadius) {
+            roundRect(ctx, x - 0.5, y - 0.5, rectWidth, rectHeight, 3);
+        } else {
+            ctx.rect(x - 0.5, y, rectWidth, rectHeight);
+        }
+
+        ctx.fill();
+
+        if (edge.coordinateBase.stroke !== undefined) {
+            ctx.stroke();
+        }
+
+        if (edge.coordinate !== undefined) {
   
