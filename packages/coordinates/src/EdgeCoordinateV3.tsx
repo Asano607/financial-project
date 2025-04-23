@@ -31,4 +31,21 @@ export const renderSVG = (props: any) => {
         const { rectWidth, rectHeight, arrowWidth } = edge.coordinateBase;
 
         const path =
-            edge.
+            edge.orient === "left"
+                ? `M0,0L0,${rectHeight}L${rectWidth},${rectHeight}L${rectWidth + arrowWidth},10L${rectWidth},0L0,0L0,0`
+                : `M0,${arrowWidth}L${arrowWidth},${rectHeight}L${rectWidth + arrowWidth},${rectHeight}L${
+                      rectWidth + arrowWidth
+                  },0L${arrowWidth},0L0,${arrowWidth}`;
+
+        coordinateBase =
+            edge.orient === "left" || edge.orient === "right" ? (
+                <g key={1} transform={`translate(${edge.coordinateBase.edgeXRect},${edge.coordinateBase.edgeYRect})`}>
+                    <path
+                        d={path}
+                        className="react-financial-charts-text-background"
+                        height={rectHeight}
+                        width={rectWidth}
+                        stroke={edge.coordinateBase.stroke}
+                        strokeLinejoin="miter"
+                        strokeWidth={edge.coordinateBase.strokeWidth}
+                   
