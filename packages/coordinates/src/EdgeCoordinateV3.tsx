@@ -199,4 +199,33 @@ export const drawOnCanvas = (ctx: CanvasRenderingContext2D, props: any) => {
     }
 
     if (edge.line !== undefined && isDefined(edge.line)) {
-        con
+        const dashArray = getStrokeDasharrayCanvas(edge.line.strokeDasharray);
+        ctx.setLineDash(dashArray);
+        ctx.strokeStyle = edge.line.stroke;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(edge.line.x1, edge.line.y1);
+        ctx.lineTo(edge.line.x2, edge.line.y2);
+        ctx.stroke();
+    }
+
+    ctx.setLineDash([]);
+
+    if (edge.coordinateBase !== undefined) {
+        const { arrowWidth, rectWidth, rectHeight, rectRadius } = edge.coordinateBase;
+
+        ctx.fillStyle = edge.coordinateBase.fill;
+        if (edge.coordinateBase.stroke !== undefined) {
+            ctx.strokeStyle = edge.coordinateBase.stroke;
+            ctx.lineWidth = edge.coordinateBase.strokeWidth;
+        }
+
+        let x = edge.coordinateBase.edgeXRect;
+        const y = edge.coordinateBase.edgeYRect;
+        const halfHeight = rectHeight / 2;
+
+        ctx.beginPath();
+
+        if (arrowWidth > 0 && edge.orient === "right") {
+            x -= arrowWidth;
+  
