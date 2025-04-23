@@ -48,4 +48,31 @@ export const renderSVG = (props: any) => {
                         stroke={edge.coordinateBase.stroke}
                         strokeLinejoin="miter"
                         strokeWidth={edge.coordinateBase.strokeWidth}
-                   
+                        fill={edge.coordinateBase.fill}
+                    />
+                </g>
+            ) : (
+                <rect
+                    key={1}
+                    className="react-financial-charts-text-background"
+                    x={edge.coordinateBase.edgeXRect}
+                    y={edge.coordinateBase.edgeYRect}
+                    height={rectHeight}
+                    width={rectWidth}
+                    fill={edge.coordinateBase.fill}
+                />
+            );
+
+        coordinate = (
+            <text
+                key={2}
+                x={edge.coordinate.edgeXText}
+                y={edge.coordinate.edgeYText}
+                textAnchor={edge.coordinate.textAnchor}
+                fontFamily={edge.coordinate.fontFamily}
+                fontSize={edge.coordinate.fontSize}
+                dy=".32em"
+                fill={edge.coordinate.textFill}
+            >
+                {edge.coordinate.displayCoordinate}
+            </text>
