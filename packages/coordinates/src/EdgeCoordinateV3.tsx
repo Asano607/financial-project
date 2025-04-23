@@ -76,3 +76,57 @@ export const renderSVG = (props: any) => {
             >
                 {edge.coordinate.displayCoordinate}
             </text>
+        );
+    }
+    return (
+        <g className={className}>
+            {line}
+            {coordinateBase}
+            {coordinate}
+        </g>
+    );
+};
+
+const helper = (props: any) => {
+    const {
+        coordinate: displayCoordinate,
+        show,
+        type,
+        orient,
+        edgeAt,
+        hideLine,
+        lineStrokeDasharray,
+        fill,
+        fontFamily,
+        fontSize,
+        textFill,
+        lineStroke,
+        stroke,
+        strokeWidth,
+        arrowWidth,
+        rectWidth,
+        rectHeight,
+        rectRadius,
+        x1,
+        y1,
+        x2,
+        y2,
+        dx,
+    } = props;
+
+    if (!show) {
+        return null;
+    }
+
+    let coordinateBase;
+    let coordinate;
+    if (displayCoordinate !== undefined) {
+        const textAnchor = "middle";
+
+        let edgeXRect;
+        let edgeYRect;
+        let edgeXText;
+        let edgeYText;
+
+        if (type === "horizontal") {
+            edgeXRect = dx + (orient =
