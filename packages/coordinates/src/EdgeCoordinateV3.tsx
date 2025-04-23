@@ -129,4 +129,31 @@ const helper = (props: any) => {
         let edgeYText;
 
         if (type === "horizontal") {
-            edgeXRect = dx + (orient =
+            edgeXRect = dx + (orient === "right" ? edgeAt + 1 : edgeAt - rectWidth - 1);
+            edgeYRect = y1 - rectHeight / 2 - strokeWidth;
+            edgeXText = dx + (orient === "right" ? edgeAt + rectWidth / 2 : edgeAt - rectWidth / 2);
+            edgeYText = y1;
+        } else {
+            const dy = orient === "bottom" ? strokeWidth - 1 : -strokeWidth + 1;
+            edgeXRect = x1 - rectWidth / 2;
+            edgeYRect = (orient === "bottom" ? edgeAt : edgeAt - rectHeight) + dy;
+            edgeXText = x1;
+            edgeYText = (orient === "bottom" ? edgeAt + rectHeight / 2 : edgeAt - rectHeight / 2) + dy;
+        }
+
+        coordinateBase = {
+            edgeXRect,
+            edgeYRect,
+            rectHeight: rectHeight + strokeWidth,
+            rectWidth,
+            rectRadius,
+            fill,
+            arrowWidth,
+            stroke,
+            strokeWidth,
+        };
+        coordinate = {
+            edgeXText,
+            edgeYText,
+            textAnchor,
+      
