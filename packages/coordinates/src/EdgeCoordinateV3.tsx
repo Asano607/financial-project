@@ -156,4 +156,47 @@ const helper = (props: any) => {
             edgeXText,
             edgeYText,
             textAnchor,
-      
+            fontFamily,
+            fontSize,
+            textFill,
+            displayCoordinate,
+        };
+    }
+
+    const line = hideLine
+        ? undefined
+        : {
+              stroke: lineStroke,
+              strokeDasharray: lineStrokeDasharray,
+              x1,
+              y1,
+              x2,
+              y2,
+          };
+
+    return {
+        coordinateBase,
+        coordinate,
+        line,
+        orient,
+    };
+};
+
+export const drawOnCanvas = (ctx: CanvasRenderingContext2D, props: any) => {
+    const { coordinate, fitToText, fontSize, fontFamily, rectWidth } = props;
+
+    ctx.font = `${fontSize}px ${fontFamily}`;
+    ctx.textBaseline = "middle";
+
+    let width = rectWidth;
+    if (fitToText) {
+        width = Math.round(ctx.measureText(coordinate).width + 10);
+    }
+
+    const edge = helper({ ...props, rectWidth: width });
+    if (edge === null) {
+        return;
+    }
+
+    if (edge.line !== undefined && isDefined(edge.line)) {
+        con
