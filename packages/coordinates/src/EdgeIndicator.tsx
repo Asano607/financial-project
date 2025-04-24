@@ -26,4 +26,32 @@ export interface EdgeIndicatorProps {
     readonly orient?: "left" | "right";
     readonly rectHeight?: number;
     readonly rectWidth?: number;
-    readonly
+    readonly stroke?: string | ((datum: any) => string);
+    readonly textFill?: string | ((datum: any) => string);
+    readonly type?: "horizontal";
+    readonly yAccessor: (data: any) => number | undefined;
+    readonly yAxisPad?: number;
+}
+
+export class EdgeIndicator extends React.Component<EdgeIndicatorProps> {
+    public static defaultProps = {
+        fitToText: false,
+        lineStroke: "#000000",
+        lineOpacity: 1,
+        lineStrokeDasharray: "ShortDot",
+        orient: "right",
+        displayFormat: format(".2f"),
+        edgeAt: "right",
+        yAxisPad: 0,
+        rectHeight: 20,
+        rectWidth: 50,
+        arrowWidth: 0,
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 13,
+        dx: 0,
+        hideLine: false,
+        fill: "#8a8a8a",
+        opacity: 1,
+        stroke: noop,
+        strokeOpacity: 1,
+        strokeW
