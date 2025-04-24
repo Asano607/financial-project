@@ -54,4 +54,40 @@ export class EdgeIndicator extends React.Component<EdgeIndicatorProps> {
         opacity: 1,
         stroke: noop,
         strokeOpacity: 1,
-        strokeW
+        strokeWidth: 1,
+        textFill: "#FFFFFF",
+        type: "horizontal",
+    };
+
+    public render() {
+        return (
+            <GenericChartComponent
+                edgeClip
+                clip={false}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getAxisCanvas}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const edge = this.helper(this.props, moreProps);
+        if (edge === undefined) {
+            return;
+        }
+
+        const props = {
+            ...this.props,
+            ...edge,
+        };
+
+        drawOnCanvas(ctx, props);
+    };
+
+    private readonly helper = (props: EdgeIndicatorProps, moreProps: any) => {
+        const { itemType, yAccessor } = props;
+
+        const { plotData } = moreProps;
+
+        const item = itemType === "first
