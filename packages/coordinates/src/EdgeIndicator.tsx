@@ -125,3 +125,37 @@ export class EdgeIndicator extends React.Component<EdgeIndicatorProps> {
         } = moreProps;
 
         const yValue = yAccessor(item);
+        if (yValue === undefined) {
+            return undefined;
+        }
+
+        const xValue = xAccessor(item);
+
+        const x1 = fullWidth ? 0 : Math.round(xScale(xValue));
+        const y1 = Math.round(yScale(yValue));
+
+        const [left, right] = [0, width];
+        const edgeX = edgeAt === "left" ? left - yAxisPad : right + yAxisPad;
+
+        return {
+            coordinate: displayFormat(yValue),
+            show: true,
+            type: edgeType,
+            orient,
+            edgeAt: edgeX,
+            fill: functor(fill)(item),
+            lineStroke: functor(lineStroke)(item),
+            stroke: functor(stroke)(item),
+            fontFamily,
+            fontSize,
+            textFill: functor(textFill)(item),
+            rectHeight,
+            rectWidth,
+            arrowWidth,
+            x1,
+            y1,
+            x2: right,
+            y2: y1,
+        };
+    };
+}
