@@ -90,4 +90,38 @@ export class EdgeIndicator extends React.Component<EdgeIndicatorProps> {
 
         const { plotData } = moreProps;
 
-        const item = itemType === "first
+        const item = itemType === "first" ? first(plotData, yAccessor) : last(plotData, yAccessor);
+
+        const edge = item !== undefined ? this.getEdge(moreProps, item) : undefined;
+
+        return edge;
+    };
+
+    private readonly getEdge = (moreProps: any, item: any) => {
+        const {
+            fontFamily,
+            fontSize,
+            type: edgeType,
+            displayFormat = EdgeIndicator.defaultProps.displayFormat,
+            edgeAt,
+            yAxisPad = EdgeIndicator.defaultProps.yAxisPad,
+            orient,
+            lineStroke,
+            yAccessor,
+            fill,
+            fullWidth,
+            textFill,
+            rectHeight,
+            rectWidth,
+            arrowWidth,
+            stroke,
+        } = this.props;
+
+        const {
+            xScale,
+            chartConfig: { yScale },
+            xAccessor,
+            width,
+        } = moreProps;
+
+        const yValue = yAccessor(item);
