@@ -23,4 +23,29 @@ export interface MouseCoordinateXProps {
     readonly yAxisPad?: number;
 }
 
-const defaultCustomX = 
+const defaultCustomX = (props: MouseCoordinateXProps, moreProps: any) => {
+    const { xScale, xAccessor, currentItem, mouseXY } = moreProps;
+    const { snapX } = props;
+    const x = snapX ? xScale(xAccessor(currentItem)) : mouseXY[0];
+
+    const { displayXAccessor } = moreProps;
+    const { displayFormat } = props;
+    const coordinate = snapX ? displayFormat(displayXAccessor(currentItem)) : displayFormat(xScale.invert(x));
+    return { x, coordinate };
+};
+
+export class MouseCoordinateX extends React.Component<MouseCoordinateXProps> {
+    public static defaultProps = {
+        at: "bottom",
+        customX: defaultCustomX,
+        fill: "#4C525E",
+        fitToText: true,
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 13,
+        opacity: 1,
+        orient: "bottom",
+        rectWidth: 80,
+        rectHeight: 20,
+        snapX: true,
+        strokeOpacity: 1,
+        strokeWidth: 1,
