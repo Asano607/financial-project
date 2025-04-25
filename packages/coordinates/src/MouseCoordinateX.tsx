@@ -49,3 +49,39 @@ export class MouseCoordinateX extends React.Component<MouseCoordinateXProps> {
         snapX: true,
         strokeOpacity: 1,
         strokeWidth: 1,
+        textFill: "#FFFFFF",
+        yAxisPad: 0,
+    };
+
+    public render() {
+        return (
+            <GenericChartComponent
+                clip={false}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const props = this.helper(this.props, moreProps);
+        if (props === null) {
+            return;
+        }
+
+        drawOnCanvas(ctx, props);
+    };
+
+    private readonly helper = (props: MouseCoordinateXProps, moreProps: any) => {
+        const {
+            show,
+            currentItem,
+            chartConfig: { height },
+        } = moreProps;
+
+        if (isNotDefined(currentItem)) {
+            return null;
+        }
+
+        const { customX, orient, at, rectRadius, rectWidth, rectHeight,
