@@ -40,4 +40,36 @@ export class MouseCoordinateXV2 extends React.Component<MouseCoordinateXV2Props>
             fontWeight: "",
             fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
             fontSize: 13,
-  
+            fill: "rgb(35, 35, 35)",
+        },
+        bg: {
+            fill: "rgb(255, 255, 255)",
+            stroke: "rgb(35, 35, 35)",
+            strokeWidth: 1,
+            padding: {
+                left: 7,
+                right: 7,
+                top: 4,
+                bottom: 4,
+            },
+        },
+        dx: 7,
+        dy: 7,
+    };
+
+    public render() {
+        return (
+            <GenericChartComponent
+                clip={false}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { show, currentItem } = moreProps;
+        const { drawCoordinate } = this.props;
+
+        if (
