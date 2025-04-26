@@ -84,4 +84,44 @@ export class MouseCoordinateX extends React.Component<MouseCoordinateXProps> {
             return null;
         }
 
-        const { customX, orient, at, rectRadius, rectWidth, rectHeight,
+        const { customX, orient, at, rectRadius, rectWidth, rectHeight, stroke, strokeOpacity, strokeWidth } = props;
+        const { fill, opacity, fitToText, fontFamily, fontSize, textFill } = props;
+
+        const edgeAt = at === "bottom" ? height : 0;
+
+        const { x, coordinate } = customX(props, moreProps);
+
+        const type = "vertical";
+        const y1 = 0;
+        const y2 = height;
+        const hideLine = true;
+
+        const coordinateProps = {
+            coordinate,
+            fitToText,
+            show,
+            type,
+            orient,
+            edgeAt,
+            hideLine,
+            fill,
+            opacity,
+            fontFamily,
+            fontSize,
+            textFill,
+            stroke,
+            strokeOpacity,
+            strokeWidth,
+            rectWidth,
+            rectHeight,
+            rectRadius,
+            arrowWidth: 0,
+            x1: x,
+            x2: x,
+            y1,
+            y2,
+        };
+
+        return coordinateProps;
+    };
+}
