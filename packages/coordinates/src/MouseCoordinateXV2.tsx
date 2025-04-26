@@ -72,4 +72,33 @@ export class MouseCoordinateXV2 extends React.Component<MouseCoordinateXV2Props>
         const { show, currentItem } = moreProps;
         const { drawCoordinate } = this.props;
 
-        if (
+        if (show && currentItem != null) {
+            const shape = getXCoordinateInfo(ctx, this.props, moreProps);
+
+            drawCoordinate(ctx, shape, this.props, moreProps);
+        }
+    };
+}
+
+function defaultXPosition(props: MouseCoordinateXV2Props, moreProps: any) {
+    const { currentItem, xAccessor } = moreProps;
+
+    return xAccessor(currentItem);
+}
+
+function getXCoordinateInfo(ctx: CanvasRenderingContext2D, props: MouseCoordinateXV2Props, moreProps: any) {
+    const { at, displayFormat, text, xPosition } = props;
+
+    const xValue = xPosition(props, moreProps);
+
+    const {
+        xScale,
+        chartConfig: { height },
+    } = moreProps;
+
+    ctx.font = `${text.fontStyle} ${text.fontWeight} ${text.fontSize}px ${text.fontFamily}`;
+
+    const t = displayFormat(xValue);
+    const textWidth = ctx.measureText(t).width;
+
+    c
