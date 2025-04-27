@@ -101,4 +101,38 @@ function getXCoordinateInfo(ctx: CanvasRenderingContext2D, props: MouseCoordinat
     const t = displayFormat(xValue);
     const textWidth = ctx.measureText(t).width;
 
-    c
+    const y = at === "bottom" ? height : 0;
+    const x = Math.round(xScale(xValue));
+
+    return {
+        x,
+        y,
+        textWidth,
+        text: t,
+    };
+}
+
+function defaultDrawCoordinate(
+    ctx: CanvasRenderingContext2D,
+    shape: any,
+    props: MouseCoordinateXV2Props,
+    moreProps: any,
+) {
+    const { x, y, textWidth, text } = shape;
+
+    const {
+        orient,
+        dx,
+        dy,
+        bg: { padding, fill, stroke, strokeWidth },
+        text: { fontSize, fill: textFill },
+    } = props;
+
+    ctx.textAlign = "center";
+
+    const sign = orient === "top" ? -1 : 1;
+    const halfWidth = Math.round(textWidth / 2 + padding.right);
+    const height = Math.round(fontSize + padding.top + padding.bottom);
+
+    ctx.strokeStyle = typeof stroke === "function" ? stroke(moreProps, ctx) : stroke;
+    ctx.fillStyle = ty
