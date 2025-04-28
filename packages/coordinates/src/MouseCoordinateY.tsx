@@ -55,4 +55,44 @@ export class MouseCoordinateY extends React.Component<MouseCoordinateYProps> {
 
     private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
         const props = this.helper(this.props, moreProps);
-        if (props ==
+        if (props === undefined) {
+            return;
+        }
+
+        drawOnCanvas(ctx, props);
+    };
+
+    private readonly helper = (props: MouseCoordinateYProps, moreProps: any) => {
+        const {
+            chartConfig: { yScale },
+            chartId,
+            currentItem,
+            currentCharts,
+            mouseXY,
+            show,
+        } = moreProps;
+
+        if (!show) {
+            return undefined;
+        }
+
+        if (isNotDefined(mouseXY)) {
+            return undefined;
+        }
+
+        if (currentCharts.indexOf(chartId) < 0) {
+            return undefined;
+        }
+
+        const { displayFormat, yAccessor } = props;
+
+        if (yAccessor && !currentItem) {
+            return undefined;
+        }
+
+        const y = yAccessor ? yScale(yAccessor(currentItem)) : mouseXY[1];
+
+        const coordinate = displayFormat(yScale.invert(y));
+
+        return getYCoordinate(y, coordinate, props, moreProps);
+    }
