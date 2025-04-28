@@ -95,4 +95,47 @@ export class MouseCoordinateY extends React.Component<MouseCoordinateYProps> {
         const coordinate = displayFormat(yScale.invert(y));
 
         return getYCoordinate(y, coordinate, props, moreProps);
-    }
+    };
+}
+
+export function getYCoordinate(y: number, coordinate: string, props: any, moreProps: any) {
+    const { width } = moreProps;
+
+    const { orient, at, rectWidth, rectHeight, dx, stroke, strokeOpacity, strokeWidth } = props;
+    const { fill, opacity, fitToText, fontFamily, fontSize, textFill, arrowWidth } = props;
+
+    const x1 = 0;
+    const x2 = width;
+    const edgeAt = at === "right" ? width : 0;
+
+    const type = "horizontal";
+    const hideLine = true;
+
+    const coordinateProps = {
+        coordinate,
+        show: true,
+        fitToText,
+        type,
+        orient,
+        edgeAt,
+        hideLine,
+        fill,
+        opacity,
+        fontFamily,
+        fontSize,
+        textFill,
+        stroke,
+        strokeOpacity,
+        strokeWidth,
+        rectWidth,
+        rectHeight,
+        arrowWidth,
+        dx,
+        x1,
+        x2,
+        y1: y,
+        y2: y,
+    };
+
+    return coordinateProps;
+}
