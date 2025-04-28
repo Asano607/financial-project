@@ -135,4 +135,27 @@ function defaultDrawCoordinate(
     const height = Math.round(fontSize + padding.top + padding.bottom);
 
     ctx.strokeStyle = typeof stroke === "function" ? stroke(moreProps, ctx) : stroke;
-    ctx.fillStyle = ty
+    ctx.fillStyle = typeof fill === "function" ? fill(moreProps, ctx) : fill;
+    ctx.lineWidth = typeof strokeWidth === "function" ? strokeWidth(moreProps) : strokeWidth;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx, y + sign * dy);
+    ctx.lineTo(x + halfWidth, y + sign * dy);
+    ctx.lineTo(x + halfWidth, y + sign * (dy + height));
+    ctx.lineTo(x - halfWidth, y + sign * (dy + height));
+    ctx.lineTo(x - halfWidth, y + sign * dy);
+    ctx.lineTo(x - dx, y + sign * dy);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.fillStyle = typeof textFill === "function" ? textFill(moreProps, ctx) : textFill;
+
+    ctx.textBaseline = orient === "top" ? "alphabetic" : "hanging";
+    const pad = orient === "top" ? padding.bottom : padding.top;
+
+    ctx.fillText(text, x, y + sign * (dy + pad + 2));
+}
