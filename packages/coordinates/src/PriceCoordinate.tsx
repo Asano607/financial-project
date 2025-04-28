@@ -21,4 +21,36 @@ interface PriceCoordinateProps {
     readonly strokeDasharray?: strokeDashTypes;
     readonly stroke?: string;
     readonly strokeOpacity?: number;
- 
+    readonly strokeWidth?: number;
+    readonly textFill?: string | ((price: number) => string);
+    readonly yAxisPad?: number;
+}
+
+export class PriceCoordinate extends React.Component<PriceCoordinateProps> {
+    public static defaultProps = {
+        displayFormat: format(".2f"),
+        yAxisPad: 0,
+        rectWidth: 50,
+        rectHeight: 20,
+        orient: "left",
+        at: "left",
+        price: 0,
+        dx: 0,
+        arrowWidth: 0,
+        fill: "#BAB8b8",
+        opacity: 1,
+        lineOpacity: 0.2,
+        lineStroke: "#000000",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 13,
+        textFill: "#FFFFFF",
+        strokeOpacity: 1,
+        strokeWidth: 1,
+        strokeDasharray: "Solid",
+    };
+
+    public render() {
+        return (
+            <GenericChartComponent
+                clip={false}
+                canvasDraw={this.d
