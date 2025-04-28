@@ -23,4 +23,36 @@ export interface MouseCoordinateYProps {
     readonly yAxisPad?: number;
 }
 
-export class MouseCoordinateY extends React.Component<Mouse
+export class MouseCoordinateY extends React.Component<MouseCoordinateYProps> {
+    public static defaultProps = {
+        arrowWidth: 0,
+        at: "right",
+        dx: 0,
+        fill: "#4C525E",
+        fitToText: false,
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 13,
+        opacity: 1,
+        orient: "right",
+        rectWidth: 50,
+        rectHeight: 20,
+        strokeOpacity: 1,
+        strokeWidth: 1,
+        textFill: "#FFFFFF",
+        yAxisPad: 0,
+    };
+
+    public render() {
+        return (
+            <GenericChartComponent
+                clip={false}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const props = this.helper(this.props, moreProps);
+        if (props ==
