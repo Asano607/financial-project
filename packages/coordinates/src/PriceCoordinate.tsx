@@ -79,4 +79,43 @@ export class PriceCoordinate extends React.Component<PriceCoordinateProps> {
 
         const x1 = 0;
         const x2 = width;
-        const edgeAt = at === "right" ? width : 
+        const edgeAt = at === "right" ? width : 0;
+
+        const type = "horizontal";
+
+        const y = yScale(price);
+        const show = price <= upperYValue && price >= lowerYValue;
+
+        const coordinate = displayFormat(yScale.invert(y));
+        const hideLine = false;
+
+        const coordinateProps = {
+            coordinate,
+            show,
+            type,
+            orient,
+            edgeAt,
+            hideLine,
+            lineOpacity,
+            lineStroke,
+            lineStrokeDasharray: strokeDasharray,
+            stroke,
+            strokeOpacity,
+            strokeWidth,
+            fill: functor(fill)(price),
+            textFill: functor(textFill)(price),
+            opacity,
+            fontFamily,
+            fontSize,
+            rectWidth,
+            rectHeight,
+            arrowWidth,
+            dx,
+            x1,
+            x2,
+            y1: y,
+            y2: y,
+        };
+        return coordinateProps;
+    };
+}
