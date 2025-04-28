@@ -53,4 +53,30 @@ export class PriceCoordinate extends React.Component<PriceCoordinateProps> {
         return (
             <GenericChartComponent
                 clip={false}
-                canvasDraw={this.d
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getAxisCanvas}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const props = this.helper(this.props, moreProps);
+
+        drawOnCanvas(ctx, props);
+    };
+
+    private readonly helper = (props: PriceCoordinateProps, moreProps: any) => {
+        const {
+            chartConfig: { yScale },
+            width,
+        } = moreProps;
+        const [lowerYValue, upperYValue] = yScale.domain();
+
+        const { price, stroke, strokeDasharray, strokeOpacity, strokeWidth } = props;
+        const { orient, at, rectWidth, rectHeight, displayFormat, dx } = props;
+        const { fill, opacity, fontFamily, fontSize, textFill, arrowWidth, lineOpacity, lineStroke } = props;
+
+        const x1 = 0;
+        const x2 = width;
+        const edgeAt = at === "right" ? width : 
