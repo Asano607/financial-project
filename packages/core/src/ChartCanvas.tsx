@@ -68,4 +68,30 @@ const getCursorStyle = () => {
     return <style type="text/css">{tooltipStyle}</style>;
 };
 
-export interface 
+export interface ChartCanvasContextType<TXAxis extends number | Date> {
+    width: number;
+    height: number;
+    margin: { top: number; right: number; bottom: number; left: number };
+    chartId: number | string;
+    getCanvasContexts?: () => ICanvasContexts | undefined;
+    xScale: Function;
+    ratio: number;
+    // Not sure if it should be optional
+    xAccessor: (data: any) => TXAxis;
+    displayXAccessor: (data: any) => TXAxis;
+    xAxisZoom?: (newDomain: any) => void;
+    yAxisZoom?: (chartId: string, newDomain: any) => void;
+    redraw: () => void;
+    plotData: any[];
+    fullData: any[];
+    chartConfigs: ChartConfig[];
+    morePropsDecorator?: () => void;
+    generateSubscriptionId?: () => number;
+    getMutableState: () => {};
+    amIOnTop: (id: string | number) => boolean;
+    subscribe: (id: string | number, rest: any) => void;
+    unsubscribe: (id: string | number) => void;
+    setCursorClass: (className: string | null | undefined) => void;
+}
+
+// eslint-disable-next-li
