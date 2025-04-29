@@ -126,4 +126,44 @@ const getDimensions = <TXAxis extends number | Date>(props: ChartCanvasProps<TXA
     };
 };
 
-const getXScaleDirection = (flipXScale?: 
+const getXScaleDirection = (flipXScale?: boolean) => {
+    return flipXScale ? -1 : 1;
+};
+
+const calculateFullData = <TXAxis extends number | Date>(props: ChartCanvasProps<TXAxis>) => {
+    const {
+        data: fullData,
+        plotFull,
+        xScale,
+        clamp,
+        pointsPerPxThreshold,
+        flipXScale,
+        xAccessor,
+        displayXAccessor,
+        minPointsPerPxThreshold,
+    } = props;
+
+    const useWholeData = plotFull !== undefined ? plotFull : xAccessor === identity;
+
+    const { filterData } = evaluator({
+        xScale,
+        useWholeData,
+        clamp,
+        pointsPerPxThreshold,
+        minPointsPerPxThreshold,
+        flipXScale,
+    });
+
+    return {
+        xAccessor,
+        displayXAccessor: displayXAccessor ?? xAccessor,
+        xScale: xScale.copy(),
+        fullData,
+        filterData,
+    };
+};
+
+const resetChart = <TXAxis extends number | Date>(props: ChartCanvasProps<TXAxis>) => {
+    const state = calculateState(props);
+
+    const { xAccessor, displayXAccessor
