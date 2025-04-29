@@ -20,4 +20,32 @@ export interface ChartProps {
     readonly onContextMenu?: (event: React.MouseEvent, moreProps: any) => void;
     readonly onDoubleClick?: (event: React.MouseEvent, moreProps: any) => void;
     readonly origin?: number[] | ((width: number, height: number) => number[]);
-    
+    readonly padding?: number | { top: number; bottom: number };
+    readonly yExtents?: number[] | ((data: any) => number) | ((data: any) => number[]);
+    readonly yExtentsCalculator?: (options: {
+        plotData: any[];
+        xDomain: any;
+        xAccessor: any;
+        displayXAccessor: any;
+        fullData: any[];
+    }) => number[];
+    readonly yPan?: boolean;
+    readonly yPanEnabled?: boolean;
+    readonly yScale?: ScaleContinuousNumeric<number, number>;
+}
+
+export const Chart = React.memo((props: React.PropsWithChildren<ChartProps>) => {
+    const {
+        // flipYScale = false,
+        id = 0,
+        // origin = [0, 0],
+        // padding = 0,
+        // yPan = true,
+        // yPanEnabled = false,
+        // yScale = scaleLinear(),
+        onContextMenu,
+        onDoubleClick,
+    } = props;
+
+    const chartCanvasContextValue = React.useContext(ChartCanvasContext);
+    const { subscribe, un
