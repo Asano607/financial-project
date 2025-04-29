@@ -48,4 +48,31 @@ export const Chart = React.memo((props: React.PropsWithChildren<ChartProps>) => 
     } = props;
 
     const chartCanvasContextValue = React.useContext(ChartCanvasContext);
-    const { subscribe, un
+    const { subscribe, unsubscribe, chartConfigs } = chartCanvasContextValue;
+
+    const listener = React.useCallback(
+        (type: string, moreProps: any, _: any, e: React.MouseEvent) => {
+            switch (type) {
+                case "contextmenu": {
+                    if (onContextMenu === undefined) {
+                        return;
+                    }
+
+                    const { currentCharts } = moreProps;
+                    if (currentCharts.indexOf(id) > -1) {
+                        onContextMenu(e, moreProps);
+                    }
+
+                    break;
+                }
+                case "dblclick": {
+                    if (onDoubleClick === undefined) {
+                        return;
+                    }
+
+                    const { currentCharts } = moreProps;
+                    if (currentCharts.indexOf(id) > -1) {
+                        onDoubleClick(e, moreProps);
+                    }
+
+  
