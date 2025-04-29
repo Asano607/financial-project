@@ -75,4 +75,40 @@ export const Chart = React.memo((props: React.PropsWithChildren<ChartProps>) => 
                         onDoubleClick(e, moreProps);
                     }
 
-  
+                    break;
+                }
+            }
+        },
+        [onContextMenu, onDoubleClick, id],
+    );
+
+    React.useEffect(() => {
+        subscribe(`chart_${id}`, {
+            listener,
+        });
+        return () => unsubscribe(`chart_${id}`);
+    }, [subscribe, unsubscribe, id, listener]);
+
+    const config = chartConfigs.find(({ id }) => id === props.id)!;
+    const contextValue = React.useMemo(() => {
+        return {
+            ...chartCanvasContextValue,
+            chartId: id,
+            chartConfig: config,
+        };
+    }, [id, config, chartCanvasContextValue]);
+
+    const {
+        origin: [x, y],
+    } = config;
+
+    return (
+        <ChartContext.Provider value={contextValue}>
+            <g transform={`translate(${x}, ${y})`} id={`chart_${id}`}>
+                {props.children}
+            </g>
+        </ChartContext.Provider>
+    );
+});
+
+Chart.displayName = "Chart";
