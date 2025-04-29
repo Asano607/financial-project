@@ -21,4 +21,24 @@ export class CanvasContainer extends React.PureComponent<CanvasContainerProps> {
     public getCanvasContexts(): ICanvasContexts {
         return {
             bg: this.bgRef.current?.getContext("2d") ?? undefined,
-            axes: this.axesRef.current?
+            axes: this.axesRef.current?.getContext("2d") ?? undefined,
+            mouseCoord: this.mouseRef.current?.getContext("2d") ?? undefined,
+        };
+    }
+
+    public render() {
+        const { height, ratio, style, width } = this.props;
+
+        const adjustedWidth = width * ratio;
+        const adjustedHeight = height * ratio;
+        const canvasStyle: React.CSSProperties = { position: "absolute", width, height };
+
+        return (
+            <div style={{ ...style, position: "absolute" }}>
+                <canvas ref={this.bgRef} width={adjustedWidth} height={adjustedHeight} style={canvasStyle} />
+                <canvas ref={this.axesRef} width={adjustedWidth} height={adjustedHeight} style={canvasStyle} />
+                <canvas ref={this.mouseRef} width={adjustedWidth} height={adjustedHeight} style={canvasStyle} />
+            </div>
+        );
+    }
+}
