@@ -94,4 +94,36 @@ export interface ChartCanvasContextType<TXAxis extends number | Date> {
     setCursorClass: (className: string | null | undefined) => void;
 }
 
-// eslint-disable-next-li
+// eslint-disable-next-line @typescript-eslint/no-empty-function
+const noop = () => {};
+export const chartCanvasContextDefaultValue: ChartCanvasContextType<number | Date> = {
+    amIOnTop: () => false,
+    chartConfigs: [],
+    chartId: 0,
+    ratio: 0,
+    displayXAccessor: () => 0,
+    fullData: [],
+    getMutableState: () => ({}),
+    height: 0,
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    plotData: [],
+    setCursorClass: noop,
+    subscribe: noop,
+    unsubscribe: noop,
+    redraw: noop,
+    width: 0,
+    xAccessor: () => 0,
+    xScale: noop,
+};
+export const ChartCanvasContext =
+    React.createContext<ChartCanvasContextType<number | Date>>(chartCanvasContextDefaultValue);
+
+const getDimensions = <TXAxis extends number | Date>(props: ChartCanvasProps<TXAxis>) => {
+    const { margin, height, width } = props;
+    return {
+        height: height - margin.top - margin.bottom,
+        width: width - margin.left - margin.right,
+    };
+};
+
+const getXScaleDirection = (flipXScale?: 
