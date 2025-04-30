@@ -243,4 +243,34 @@ const updateChart = (
 
     const plotData = postCalculator(initialPlotData);
 
-    
+    const chartConfigs = getChartConfigWithUpdatedYScales(
+        getNewChartConfig(dimensions, children, initialChartConfig),
+        { plotData, xAccessor, displayXAccessor, fullData },
+        updatedXScale.domain(),
+    );
+
+    return {
+        xScale: updatedXScale,
+        xAccessor,
+        chartConfigs,
+        plotData,
+        fullData,
+        filterData,
+    };
+};
+
+const calculateState = <TXAxis extends number | Date>(props: ChartCanvasProps<TXAxis>) => {
+    const { xAccessor: inputXAccessor, xExtents: xExtentsProp, data, padding, flipXScale } = props;
+
+    const direction = getXScaleDirection(flipXScale);
+
+    const dimensions = getDimensions(props);
+
+    const extent =
+        typeof xExtentsProp === "function"
+            ? xExtentsProp(data)
+            : (d3Extent<number | Date>(
+                  xExtentsProp.map((d: any) => functor(d)).map((each: any) => each(data, inputXAccessor)),
+              ) as [TXAxis, TXAxis]);
+
+    const { xAccessor, display
