@@ -199,4 +199,25 @@ const updateChart = (
 
     const lastItem = last(fullData);
     const lastXItem = xAccessor(lastItem);
-    const [start, end] = initialXScale.domain(
+    const [start, end] = initialXScale.domain();
+
+    const { postCalculator, children, padding, flipXScale, maintainPointsPerPixelOnResize } = props;
+
+    const direction = getXScaleDirection(flipXScale);
+    const dimensions = getDimensions(props);
+    const updatedXScale = setXRange(xScale, dimensions, padding, direction);
+
+    let initialPlotData;
+    if (!lastItemWasVisible || end >= lastXItem) {
+        // resize comes here...
+        // get plotData between [start, end] and do not change the domain
+        const [rangeStart, rangeEnd] = initialXScale.range();
+        const [newRangeStart, newRangeEnd] = updatedXScale.range();
+        const newDomainExtent =
+            ((newRangeEnd - newRangeStart) / (rangeEnd - rangeStart)) * (end.valueOf() - start.valueOf());
+        const newStart = maintainPointsPerPixelOnResize ? end.valueOf() - newDomainExtent : start;
+
+        const lastItemX = initialXScale(lastXItem);
+
+        const response = filterData(fullData, [newStart, end], xAccessor, updatedXScale, {
+    
