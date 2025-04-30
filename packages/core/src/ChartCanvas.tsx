@@ -220,4 +220,27 @@ const updateChart = (
         const lastItemX = initialXScale(lastXItem);
 
         const response = filterData(fullData, [newStart, end], xAccessor, updatedXScale, {
+            fallbackStart: start,
+            fallbackEnd: { lastItem, lastItemX },
+        });
+        initialPlotData = response.plotData;
+        updatedXScale.domain(response.domain);
+    } else if (lastItemWasVisible && end < lastXItem) {
+        // this is when a new item is added and last item was visible
+        // so slide over and show the new item also
+
+        // get plotData between [xAccessor(l) - (end - start), xAccessor(l)] and DO change the domain
+        const dx = initialXScale(lastXItem) - initialXScale.range()[1];
+        const [newStart, newEnd] = initialXScale
+            .range()
+            .map((x) => x + dx)
+            .map((x) => initialXScale.invert(x));
+
+        const response = filterData(fullData, [newStart, newEnd], xAccessor, updatedXScale);
+        initialPlotData = response.plotData;
+        updatedXScale.domain(response.domain); // if last item was visible, then shift
+    }
+
+    const plotData = postCalculator(initialPlotData);
+
     
