@@ -421,4 +421,33 @@ interface MutableState {
     currentCharts: string[];
 }
 
-export class ChartCanvas<TXAxis extends number | Date> extends React.Compon
+export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
+    ChartCanvasProps<TXAxis>,
+    ChartCanvasState<TXAxis>
+> {
+    public static defaultProps = {
+        clamp: false,
+        className: "react-financial-charts",
+        defaultFocus: true,
+        disablePan: false,
+        disableInteraction: false,
+        disableZoom: false,
+        flipXScale: false,
+        maintainPointsPerPixelOnResize: true,
+        margin: { top: 0, right: 40, bottom: 40, left: 0 },
+        minPointsPerPxThreshold: 1 / 100,
+        mouseMoveEvent: true,
+        postCalculator: identity,
+        padding: 0,
+        pointsPerPxThreshold: 2,
+        useCrossHairStyleCursor: true,
+        xAccessor: identity as (data: any) => any,
+        xExtents: [min, max] as any[],
+        zIndex: 1,
+        zoomAnchor: mouseBasedZoomAnchor,
+        zoomMultiplier: 1.1,
+    };
+
+    private readonly canvasContainerRef = React.createRef<CanvasContainer>();
+    private readonly eventCaptureRef = React.createRef<EventCapture>();
+    private finalPinch?: 
