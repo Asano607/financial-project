@@ -166,4 +166,37 @@ const calculateFullData = <TXAxis extends number | Date>(props: ChartCanvasProps
 const resetChart = <TXAxis extends number | Date>(props: ChartCanvasProps<TXAxis>) => {
     const state = calculateState(props);
 
-    const { xAccessor, displayXAccessor
+    const { xAccessor, displayXAccessor, fullData, plotData: initialPlotData, xScale } = state;
+
+    const { postCalculator, children } = props;
+
+    const plotData = postCalculator !== undefined ? postCalculator(initialPlotData) : initialPlotData;
+
+    const dimensions = getDimensions(props);
+
+    const chartConfigs = getChartConfigWithUpdatedYScales(
+        getNewChartConfig(dimensions, children),
+        { plotData, xAccessor, displayXAccessor, fullData },
+        xScale.domain(),
+    );
+
+    return {
+        ...state,
+        xScale,
+        plotData,
+        chartConfigs,
+    };
+};
+
+const updateChart = (
+    newState: any,
+    initialXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+    props: any,
+    lastItemWasVisible: boolean,
+    initialChartConfig: any,
+) => {
+    const { fullData, xScale, xAccessor, displayXAccessor, filterData } = newState;
+
+    const lastItem = last(fullData);
+    const lastXItem = xAccessor(lastItem);
+    const [start, end] = initialXScale.domain(
