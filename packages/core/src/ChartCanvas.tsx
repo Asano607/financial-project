@@ -361,4 +361,32 @@ export interface ChartCanvasProps<TXAxis extends number | Date> {
     /**
      * Called when panning right past the last data point.
      */
-    readonly onLoadBefore?: (star
+    readonly onLoadBefore?: (start: TXAxis, end: TXAxis) => void;
+    /**
+     * Click event handler.
+     */
+    readonly onClick?: React.MouseEventHandler<HTMLDivElement>;
+    /**
+     * Double click event handler.
+     */
+    readonly onDoubleClick?: React.MouseEventHandler<HTMLDivElement>;
+    readonly padding?:
+        | number
+        | {
+              bottom: number;
+              left: number;
+              right: number;
+              top: number;
+          };
+    readonly plotFull?: boolean;
+    readonly pointsPerPxThreshold?: number;
+    readonly postCalculator?: (plotData: any[]) => any[];
+    readonly ratio: number;
+    readonly seriesName: string;
+    readonly useCrossHairStyleCursor?: boolean;
+    readonly width: number;
+    readonly xAccessor: (data: any) => TXAxis;
+    readonly xExtents: ((data: any[]) => [TXAxis, TXAxis]) | (((data: any[]) => TXAxis) | TXAxis)[];
+    readonly xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+    readonly zIndex?: number;
+  
