@@ -273,4 +273,33 @@ const calculateState = <TXAxis extends number | Date>(props: ChartCanvasProps<TX
                   xExtentsProp.map((d: any) => functor(d)).map((each: any) => each(data, inputXAccessor)),
               ) as [TXAxis, TXAxis]);
 
-    const { xAccessor, display
+    const { xAccessor, displayXAccessor, xScale, fullData, filterData } = calculateFullData(props);
+
+    const updatedXScale = setXRange(xScale, dimensions, padding, direction);
+
+    const { plotData, domain } = filterData(fullData, extent, inputXAccessor, updatedXScale);
+
+    return {
+        plotData,
+        xScale: updatedXScale.domain(domain),
+        xAccessor,
+        displayXAccessor,
+        fullData,
+        filterData,
+    };
+};
+
+const setXRange = (xScale: any, dimensions: any, padding: any, direction = 1) => {
+    if (xScale.rangeRoundPoints) {
+        if (isNaN(padding)) {
+            throw new Error("padding has to be a number for ordinal scale");
+        }
+        xScale.rangeRoundPoints([0, dimensions.width], padding);
+    } else if (xScale.padding) {
+        if (isNaN(padding)) {
+            throw new Error("padding has to be a number for ordinal scale");
+        }
+        xScale.range([0, dimensions.width]);
+        xScale.padding(padding / 2);
+    } else {
+        const { left,
