@@ -333,4 +333,32 @@ const isInteractionEnabled = (
 export interface ChartCanvasProps<TXAxis extends number | Date> {
     readonly clamp?:
         | boolean
-        | ("left" | "
+        | ("left" | "right" | "both")
+        | ((domain: [number, number], items: [number, number]) => [number, number]);
+    readonly className?: string;
+    readonly children?: React.ReactNode;
+    readonly data: any[];
+    readonly defaultFocus?: boolean;
+    readonly disableInteraction?: boolean;
+    readonly disablePan?: boolean;
+    readonly disableZoom?: boolean;
+    readonly displayXAccessor?: (data: any) => TXAxis;
+    readonly flipXScale?: boolean;
+    readonly height: number;
+    readonly margin: {
+        bottom: number;
+        left: number;
+        right: number;
+        top: number;
+    };
+    readonly maintainPointsPerPixelOnResize?: boolean;
+    readonly minPointsPerPxThreshold?: number;
+    readonly mouseMoveEvent?: boolean;
+    /**
+     * Called when panning left past the first data point.
+     */
+    readonly onLoadAfter?: (start: TXAxis, end: TXAxis) => void;
+    /**
+     * Called when panning right past the last data point.
+     */
+    readonly onLoadBefore?: (star
