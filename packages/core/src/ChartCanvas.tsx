@@ -302,4 +302,35 @@ const setXRange = (xScale: any, dimensions: any, padding: any, direction = 1) =>
         xScale.range([0, dimensions.width]);
         xScale.padding(padding / 2);
     } else {
-        const { left,
+        const { left, right } = isNaN(padding) ? padding : { left: padding, right: padding };
+        if (direction > 0) {
+            xScale.range([left, dimensions.width - right]);
+        } else {
+            xScale.range([dimensions.width - right, left]);
+        }
+    }
+    return xScale;
+};
+
+const pinchCoordinates = (pinch: any) => {
+    const { touch1Pos, touch2Pos } = pinch;
+
+    return {
+        topLeft: [Math.min(touch1Pos[0], touch2Pos[0]), Math.min(touch1Pos[1], touch2Pos[1])],
+        bottomRight: [Math.max(touch1Pos[0], touch2Pos[0]), Math.max(touch1Pos[1], touch2Pos[1])],
+    };
+};
+
+const isInteractionEnabled = (
+    xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+    xAccessor: any,
+    data: any,
+) => {
+    const interaction = !isNaN(xScale(xAccessor(head(data)))) && isDefined(xScale.invert);
+    return interaction;
+};
+
+export interface ChartCanvasProps<TXAxis extends number | Date> {
+    readonly clamp?:
+        | boolean
+        | ("left" | "
