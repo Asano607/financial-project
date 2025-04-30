@@ -389,4 +389,36 @@ export interface ChartCanvasProps<TXAxis extends number | Date> {
     readonly xExtents: ((data: any[]) => [TXAxis, TXAxis]) | (((data: any[]) => TXAxis) | TXAxis)[];
     readonly xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
     readonly zIndex?: number;
-  
+    readonly zoomAnchor?: (options: IZoomAnchorOptions<any, TXAxis>) => TXAxis;
+    readonly zoomMultiplier?: number;
+}
+
+interface ChartCanvasState<TXAxis extends number | Date> {
+    lastProps?: ChartCanvasProps<TXAxis>;
+    propIteration?: number;
+    xAccessor: (data: any) => TXAxis;
+    displayXAccessor?: any;
+    filterData?: any;
+    chartConfigs: ChartConfig[];
+    plotData: any[];
+    xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+    fullData: any[];
+}
+
+interface Subscription {
+    id: string;
+    getPanConditions: () => {
+        draggable: boolean;
+        panEnabled: boolean;
+    };
+    draw: (props: { trigger: string } | { force: boolean }) => void;
+    listener: (type: string, newMoreProps: MoreProps | undefined, state: any, e: any) => void;
+}
+
+interface MutableState {
+    mouseXY: [number, number];
+    currentItem: any;
+    currentCharts: string[];
+}
+
+export class ChartCanvas<TXAxis extends number | Date> extends React.Compon
