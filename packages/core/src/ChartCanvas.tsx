@@ -586,4 +586,37 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
     public amIOnTop = (id: string | number) => {
         const dragableComponents = this.subscriptions.filter((each) => each.getPanConditions().draggable);
 
-        return dragableComponents.length > 0 && last(d
+        return dragableComponents.length > 0 && last(dragableComponents).id === id;
+    };
+
+    public handleContextMenu = (mouseXY: number[], e: React.MouseEvent) => {
+        const { xAccessor, chartConfigs, plotData, xScale } = this.state;
+
+        const currentCharts = getCurrentCharts(chartConfigs, mouseXY);
+
+        const currentItem = getCurrentItem(xScale, xAccessor, mouseXY, plotData);
+
+        this.triggerEvent(
+            "contextmenu",
+            {
+                mouseXY,
+                currentItem,
+                currentCharts,
+            },
+            e,
+        );
+    };
+
+    public calculateStateForDomain = (newDomain: any) => {
+        const {
+            xAccessor,
+            displayXAccessor,
+            xScale: initialXScale,
+            chartConfigs: initialChartConfig,
+            plotData: initialPlotData,
+        } = this.state;
+
+        const { filterData, fullData } = this.state;
+        const { postCalculator = ChartCanvas.defaultProps.postCalculator } = this.props;
+
+        const { plo
