@@ -493,4 +493,34 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
             newState = updateChart(calculatedState, xScale, props, lastItemWasVisible, initialChartConfig);
         }
         return {
-            ...newSt
+            ...newState,
+            lastProps: props,
+            propIteration: (state.propIteration || 0) + 1,
+        };
+    }
+
+    public getSnapshotBeforeUpdate(
+        prevProps: Readonly<ChartCanvasProps<TXAxis>>,
+        prevState: Readonly<ChartCanvasState<TXAxis>>,
+    ) {
+        // propIteration is incremented when the props change to differentiate between state updates
+        // and prop updates
+        if (prevState.propIteration !== this.state.propIteration && !this.panInProgress) {
+            this.clearThreeCanvas();
+        }
+        return null;
+    }
+
+    public componentDidUpdate(prevProps: ChartCanvasProps<TXAxis>) {
+        if (prevProps.data !== this.props.data) {
+            this.triggerEvent("dataupdated", {
+                chartConfigs: this.state.chartConfigs,
+                xScale: this.state.xScale,
+                plotData: this.state.plotData,
+            });
+        }
+    }
+
+    public getMutableState = () => {
+        return this.mutableState;
+    }
