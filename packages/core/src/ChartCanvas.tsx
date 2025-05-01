@@ -556,4 +556,34 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         }
     }
 
-    p
+    public subscribe = (id: string | number, rest: any) => {
+        const {
+            getPanConditions = functor({
+                draggable: false,
+                panEnabled: true,
+            }),
+        } = rest;
+
+        this.subscriptions = this.subscriptions.concat({
+            id,
+            ...rest,
+            getPanConditions,
+        });
+    };
+
+    public unsubscribe = (id: string | number) => {
+        this.subscriptions = this.subscriptions.filter((each) => each.id !== id);
+    };
+
+    public getAllPanConditions = () => {
+        return this.subscriptions.map((each) => each.getPanConditions());
+    };
+
+    public setCursorClass = (className: string | null | undefined) => {
+        this.eventCaptureRef.current?.setCursorClass(className);
+    };
+
+    public amIOnTop = (id: string | number) => {
+        const dragableComponents = this.subscriptions.filter((each) => each.getPanConditions().draggable);
+
+        return dragableComponents.length > 0 && last(d
