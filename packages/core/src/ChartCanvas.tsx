@@ -450,4 +450,28 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
 
     private readonly canvasContainerRef = React.createRef<CanvasContainer>();
     private readonly eventCaptureRef = React.createRef<EventCapture>();
-    private finalPinch?: 
+    private finalPinch?: boolean;
+    private lastSubscriptionId = 0;
+    private mutableState: MutableState = { mouseXY: [0, 0], currentCharts: [], currentItem: null };
+    private panInProgress = false;
+    private prevMouseXY?: number[];
+    private subscriptions: Subscription[] = [];
+    private waitingForPinchZoomAnimationFrame?: boolean;
+    private waitingForPanAnimationFrame?: boolean;
+    private waitingForMouseMoveAnimationFrame?: boolean;
+
+    // tslint:disable-next-line: variable-name
+    private hackyWayToStopPanBeyondBounds__plotData?: any[] | null;
+    // tslint:disable-next-line: variable-name
+    private hackyWayToStopPanBeyondBounds__domain?: any[] | null;
+
+    public constructor(props: ChartCanvasProps<TXAxis>) {
+        super(props);
+        this.state = resetChart(props);
+    }
+
+    public static getDerivedStateFromProps<TXAxis extends number | Date>(
+        props: ChartCanvasProps<TXAxis>,
+        state: ChartCanvasState<TXAxis>,
+    ): ChartCanvasState<TXAxis> {
+     
