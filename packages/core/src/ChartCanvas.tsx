@@ -474,4 +474,23 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         props: ChartCanvasProps<TXAxis>,
         state: ChartCanvasState<TXAxis>,
     ): ChartCanvasState<TXAxis> {
-     
+        const { chartConfigs: initialChartConfig, plotData, xAccessor, xScale } = state;
+        const interaction = isInteractionEnabled(xScale, xAccessor, plotData);
+        const shouldReset = shouldResetChart(state.lastProps || {}, props);
+        let newState: ChartCanvasState<TXAxis>;
+        if (!interaction || shouldReset || !shallowEqual(state.lastProps?.xExtents, props.xExtents)) {
+            // do reset
+            newState = resetChart(props);
+        } else {
+            const [start, end] = xScale.domain();
+            const prevLastItem = last(state.fullData);
+
+            const calculatedState = calculateFullData(props);
+            const { xAccessor } = calculatedState;
+            const previousX = xAccessor(prevLastItem);
+            const lastItemWasVisible = previousX <= end && previousX >= start;
+
+            newState = updateChart(calculatedState, xScale, props, lastItemWasVisible, initialChartConfig);
+        }
+        return {
+            ...newSt
