@@ -523,4 +523,37 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
 
     public getMutableState = () => {
         return this.mutableState;
+    };
+
+    public getCanvasContexts = () => {
+        return this.canvasContainerRef.current?.getCanvasContexts();
+    };
+
+    public generateSubscriptionId = () => {
+        this.lastSubscriptionId++;
+
+        return this.lastSubscriptionId;
+    };
+
+    public clearBothCanvas() {
+        const canvases = this.getCanvasContexts();
+        if (canvases && canvases.axes && canvases.mouseCoord) {
+            clearCanvas([canvases.axes, canvases.mouseCoord], this.props.ratio);
+        }
     }
+
+    public clearMouseCanvas() {
+        const canvases = this.getCanvasContexts();
+        if (canvases && canvases.mouseCoord) {
+            clearCanvas([canvases.mouseCoord], this.props.ratio);
+        }
+    }
+
+    public clearThreeCanvas() {
+        const canvases = this.getCanvasContexts();
+        if (canvases && canvases.axes && canvases.mouseCoord && canvases.bg) {
+            clearCanvas([canvases.axes, canvases.mouseCoord, canvases.bg], this.props.ratio);
+        }
+    }
+
+    p
