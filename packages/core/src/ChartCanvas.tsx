@@ -619,4 +619,33 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         const { filterData, fullData } = this.state;
         const { postCalculator = ChartCanvas.defaultProps.postCalculator } = this.props;
 
-        const { plo
+        const { plotData: beforePlotData, domain } = filterData(fullData, newDomain, xAccessor, initialXScale, {
+            currentPlotData: initialPlotData,
+            currentDomain: initialXScale!.domain(),
+        });
+
+        const plotData = postCalculator(beforePlotData);
+
+        const updatedScale = initialXScale.copy().domain(domain) as
+            | ScaleContinuousNumeric<number, number>
+            | ScaleTime<number, number>;
+
+        const chartConfigs = getChartConfigWithUpdatedYScales(
+            initialChartConfig,
+            { plotData, xAccessor, displayXAccessor, fullData },
+            updatedScale.domain(),
+        );
+
+        return {
+            xScale: updatedScale,
+            plotData,
+            chartConfigs,
+        };
+    };
+
+    public pinchZoomHelper = (initialPinch: any, finalPinch: any) => {
+        const { xScale: initialPinchXScale } = initialPinch;
+
+        const {
+            xScale: initialXScale,
+            chartConfigs: initialChartConfig,
