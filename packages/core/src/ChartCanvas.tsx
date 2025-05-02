@@ -649,3 +649,27 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         const {
             xScale: initialXScale,
             chartConfigs: initialChartConfig,
+            plotData: initialPlotData,
+            xAccessor,
+            displayXAccessor,
+            filterData,
+            fullData,
+        } = this.state;
+        const { postCalculator = ChartCanvas.defaultProps.postCalculator } = this.props;
+
+        const { topLeft: iTL, bottomRight: iBR } = pinchCoordinates(initialPinch);
+        const { topLeft: fTL, bottomRight: fBR } = pinchCoordinates(finalPinch);
+
+        const e = initialPinchXScale.range()[1];
+
+        const xDash = Math.round(-(iBR[0] * fTL[0] - iTL[0] * fBR[0]) / (iTL[0] - iBR[0]));
+        const yDash = Math.round(
+            e + ((e - iBR[0]) * (e - fTL[0]) - (e - iTL[0]) * (e - fBR[0])) / (e - iTL[0] - (e - iBR[0])),
+        );
+
+        const x = Math.round((-xDash * iTL[0]) / (-xDash + fTL[0]));
+        const y = Math.round(e - ((yDash - e) * (e - iTL[0])) / (yDash + (e - fTL[0])));
+
+        const newDomain = [x, y].map(initialPinchXScale.invert);
+
+        const { plotData: beforePlotData, dom
