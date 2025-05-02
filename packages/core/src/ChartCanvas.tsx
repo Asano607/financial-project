@@ -759,3 +759,34 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                     }
                 }
             });
+        }
+    };
+
+    public handleZoom = (zoomDirection: any, mouseXY: any, e: any) => {
+        if (this.panInProgress) {
+            return;
+        }
+
+        const { xAccessor, xScale: initialXScale, plotData: initialPlotData, fullData } = this.state;
+        const {
+            zoomMultiplier = ChartCanvas.defaultProps.zoomMultiplier,
+            zoomAnchor = ChartCanvas.defaultProps.zoomAnchor,
+        } = this.props;
+
+        const item = zoomAnchor({
+            xScale: initialXScale!,
+            xAccessor: xAccessor!,
+            mouseXY,
+            plotData: initialPlotData,
+        });
+
+        const cx = initialXScale(item);
+        const c = zoomDirection > 0 ? 1 * zoomMultiplier : 1 / zoomMultiplier;
+        const newDomain = initialXScale!
+            .range()
+            .map((x) => cx + (x - cx) * c)
+            .map((x) => initialXScale.invert(x));
+
+        const { xScale, plotData, chartConfigs } = this.calculateStateForDomain(newDomain);
+
+     
