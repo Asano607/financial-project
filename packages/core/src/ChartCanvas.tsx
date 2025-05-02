@@ -672,4 +672,36 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
 
         const newDomain = [x, y].map(initialPinchXScale.invert);
 
-        const { plotData: beforePlotData, dom
+        const { plotData: beforePlotData, domain } = filterData(fullData, newDomain, xAccessor, initialPinchXScale, {
+            currentPlotData: initialPlotData,
+            currentDomain: initialXScale!.domain(),
+        });
+
+        const plotData = postCalculator(beforePlotData);
+
+        const updatedScale = initialXScale!.copy().domain(domain) as
+            | ScaleContinuousNumeric<number, number>
+            | ScaleTime<number, number>;
+
+        const mouseXY = finalPinch.touch1Pos;
+
+        const chartConfigs = getChartConfigWithUpdatedYScales(
+            initialChartConfig,
+            { plotData, xAccessor, displayXAccessor, fullData },
+            updatedScale.domain(),
+        );
+
+        const currentItem = getCurrentItem(updatedScale, xAccessor, mouseXY, plotData);
+
+        return {
+            chartConfigs,
+            xScale: updatedScale,
+            plotData,
+            mouseXY,
+            currentItem,
+            xAccessor,
+            fullData,
+        };
+    };
+
+    public cancelDrag()
