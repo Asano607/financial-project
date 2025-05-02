@@ -789,4 +789,41 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
 
         const { xScale, plotData, chartConfigs } = this.calculateStateForDomain(newDomain);
 
-     
+        const currentItem = getCurrentItem(xScale, xAccessor, mouseXY, plotData);
+        const currentCharts = getCurrentCharts(chartConfigs, mouseXY);
+
+        this.clearThreeCanvas();
+
+        const firstItem = head(fullData);
+        const scale_start = head(xScale.domain());
+        const data_start = xAccessor!(firstItem);
+
+        const lastItem = last(fullData);
+        const scale_end = last(xScale.domain());
+        const data_end = xAccessor!(lastItem);
+
+        this.mutableState = {
+            mouseXY,
+            currentItem,
+            currentCharts,
+        };
+
+        this.triggerEvent(
+            "zoom",
+            {
+                xScale,
+                plotData,
+                chartConfigs,
+                mouseXY,
+                currentCharts,
+                currentItem,
+                show: true,
+            },
+            e,
+        );
+
+        const { onLoadAfter, onLoadBefore } = this.props;
+
+        this.setState(
+            {
+          
