@@ -704,4 +704,31 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         };
     };
 
-    public cancelDrag()
+    public cancelDrag() {
+        this.eventCaptureRef.current?.cancelDrag();
+        this.triggerEvent("dragcancel");
+    }
+
+    public handlePinchZoom = (initialPinch: any, finalPinch: any, e: any) => {
+        if (!this.waitingForPinchZoomAnimationFrame) {
+            this.waitingForPinchZoomAnimationFrame = true;
+            const state = this.pinchZoomHelper(initialPinch, finalPinch);
+
+            this.triggerEvent("pinchzoom", state, e);
+
+            this.finalPinch = finalPinch;
+
+            requestAnimationFrame(() => {
+                this.clearBothCanvas();
+                this.draw({ trigger: "pinchzoom" });
+                this.waitingForPinchZoomAnimationFrame = false;
+            });
+        }
+    };
+
+    public handlePinchZoomEnd = (initialPinch: any, e: any) => {
+        const { xAccessor = ChartCanvas.defaultProps.xAccessor } = this.state;
+
+        if (this.finalPinch) {
+            const state = this.pinchZoomHelper(initialPinch, this.finalPinch);
+            const { xSca
