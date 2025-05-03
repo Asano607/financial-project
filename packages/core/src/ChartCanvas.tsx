@@ -855,4 +855,35 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         const data_start = xAccessor!(firstItem);
 
         const lastItem = last(fullData);
-        const scale_end = last(xSc
+        const scale_end = last(xScale.domain());
+        const data_end = xAccessor!(lastItem);
+
+        const { onLoadAfter, onLoadBefore } = this.props;
+
+        this.setState(
+            {
+                xScale,
+                plotData,
+                chartConfigs,
+            },
+            () => {
+                if (scale_start < data_start) {
+                    if (onLoadBefore !== undefined) {
+                        onLoadBefore(scale_start, data_start);
+                    }
+                }
+                if (data_end < scale_end) {
+                    if (onLoadAfter !== undefined) {
+                        onLoadAfter(data_end, scale_end);
+                    }
+                }
+            },
+        );
+    };
+
+    public yAxisZoom = (chartId: string, newDomain: any) => {
+        this.clearThreeCanvas();
+        const { chartConfigs: initialChartConfig } = this.state;
+        const chartConfigs = initialChartConfig.map((each: any) => {
+            if (each.id === chartId) {
+      
