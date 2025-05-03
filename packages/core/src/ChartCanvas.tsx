@@ -946,4 +946,36 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         });
 
         const updatedScale = initialXScale.copy().domain(domain) as
-        
+            | ScaleContinuousNumeric<number, number>
+            | ScaleTime<number, number>;
+
+        const plotData = postCalculator(beforePlotData);
+
+        const currentItem = getCurrentItem(updatedScale, xAccessor, mouseXY, plotData);
+
+        const chartConfigs = getChartConfigWithUpdatedYScales(
+            initialChartConfig,
+            { plotData, xAccessor, displayXAccessor, fullData },
+            updatedScale.domain(),
+            dy,
+            chartsToPan,
+        );
+
+        const currentCharts = getCurrentCharts(chartConfigs, mouseXY);
+
+        return {
+            xScale: updatedScale,
+            plotData,
+            chartConfigs,
+            mouseXY,
+            currentCharts,
+            currentItem,
+        };
+    };
+
+    public handlePan = (
+        mousePosition: [number, number],
+        panStartXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        dxdy: { dx: number; dy: number },
+        chartsToPan: string[],
+     
