@@ -923,4 +923,27 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
     public redraw = () => {
         this.clearThreeCanvas();
         this.draw({ force: true });
- 
+    };
+
+    public panHelper = (
+        mouseXY: [number, number],
+        initialXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        { dx, dy }: { dx: number; dy: number },
+        chartsToPan: string[],
+    ) => {
+        const { xAccessor, displayXAccessor, chartConfigs: initialChartConfig, filterData, fullData } = this.state;
+        const { postCalculator = ChartCanvas.defaultProps.postCalculator } = this.props;
+
+        const newDomain = initialXScale
+            .range()
+            .map((x) => x - dx)
+            .map((x) => initialXScale.invert(x));
+
+        const { plotData: beforePlotData, domain } = filterData(fullData, newDomain, xAccessor, initialXScale, {
+            currentPlotData: this.hackyWayToStopPanBeyondBounds__plotData,
+            currentDomain: this.hackyWayToStopPanBeyondBounds__domain,
+            ignoreThresholds: true,
+        });
+
+        const updatedScale = initialXScale.copy().domain(domain) as
+        
