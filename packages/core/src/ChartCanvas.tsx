@@ -886,4 +886,41 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         const { chartConfigs: initialChartConfig } = this.state;
         const chartConfigs = initialChartConfig.map((each: any) => {
             if (each.id === chartId) {
-      
+                const { yScale } = each;
+                return {
+                    ...each,
+                    yScale: yScale.copy().domain(newDomain),
+                    yPanEnabled: true,
+                };
+            } else {
+                return each;
+            }
+        });
+
+        this.setState({
+            chartConfigs,
+        });
+    };
+
+    public triggerEvent(type: any, props?: any, e?: any) {
+        this.subscriptions.forEach((each) => {
+            const state = {
+                ...this.state,
+                subscriptions: this.subscriptions,
+            };
+            each.listener(type, props, state, e);
+        });
+    }
+
+    public draw = (props: { trigger: string } | { force: boolean }) => {
+        this.subscriptions.forEach((each) => {
+            if (isDefined(each.draw)) {
+                each.draw(props);
+            }
+        });
+    };
+
+    public redraw = () => {
+        this.clearThreeCanvas();
+        this.draw({ force: true });
+ 
