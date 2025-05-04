@@ -978,4 +978,30 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         panStartXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
         dxdy: { dx: number; dy: number },
         chartsToPan: string[],
-     
+        e: React.MouseEvent,
+    ) => {
+        if (this.waitingForPanAnimationFrame) {
+            return;
+        }
+        this.waitingForPanAnimationFrame = true;
+
+        this.hackyWayToStopPanBeyondBounds__plotData =
+            this.hackyWayToStopPanBeyondBounds__plotData ?? this.state.plotData;
+        this.hackyWayToStopPanBeyondBounds__domain =
+            this.hackyWayToStopPanBeyondBounds__domain ?? this.state.xScale!.domain();
+
+        const newState = this.panHelper(mousePosition, panStartXScale, dxdy, chartsToPan);
+
+        this.hackyWayToStopPanBeyondBounds__plotData = newState.plotData;
+        this.hackyWayToStopPanBeyondBounds__domain = newState.xScale.domain();
+
+        this.panInProgress = true;
+
+        this.triggerEvent("pan", newState, e);
+
+        this.mutableState = {
+            mouseXY: newState.mouseXY,
+            currentItem: newState.currentItem,
+            currentCharts: newState.currentCharts,
+        };
+        requestAnimationFrame(() =
