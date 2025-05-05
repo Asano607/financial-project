@@ -1189,4 +1189,30 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
             xScale: this.state.xScale,
             xAccessor: this.state.xAccessor,
             displayXAccessor: this.state.displayXAccessor,
-            margin: this.props.ma
+            margin: this.props.margin,
+            ratio: this.props.ratio,
+            xAxisZoom: this.xAxisZoom,
+            yAxisZoom: this.yAxisZoom,
+            getCanvasContexts: this.getCanvasContexts,
+            redraw: this.redraw,
+            subscribe: this.subscribe,
+            unsubscribe: this.unsubscribe,
+            generateSubscriptionId: this.generateSubscriptionId,
+            getMutableState: this.getMutableState,
+            amIOnTop: this.amIOnTop,
+            setCursorClass: this.setCursorClass,
+        };
+    }
+
+    public resetYDomain = (chartId?: string) => {
+        const { chartConfigs } = this.state;
+        let changed = false;
+        const newChartConfig = chartConfigs.map((each: any) => {
+            if (
+                (isNotDefined(chartId) || each.id === chartId) &&
+                !shallowEqual(each.yScale.domain(), each.realYDomain)
+            ) {
+                changed = true;
+                return {
+                    ...each,
+                    yScale
