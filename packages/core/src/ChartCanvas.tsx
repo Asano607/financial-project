@@ -1160,4 +1160,33 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         requestAnimationFrame(() => {
             this.clearMouseCanvas();
             this.draw({ trigger: "dragend" });
-  
+        });
+    };
+
+    public handleClick = (_: number[], e: React.MouseEvent) => {
+        this.triggerEvent("click", this.mutableState, e);
+
+        requestAnimationFrame(() => {
+            this.clearMouseCanvas();
+            this.draw({ trigger: "click" });
+        });
+    };
+
+    public handleDoubleClick = (_: number[], e: React.MouseEvent) => {
+        this.triggerEvent("dblclick", {}, e);
+    };
+
+    // TODO: Memoize this
+    public getContextValues(): ChartCanvasContextType<TXAxis> {
+        const dimensions = getDimensions(this.props);
+        return {
+            chartId: -1,
+            fullData: this.state.fullData,
+            plotData: this.state.plotData,
+            width: dimensions.width,
+            height: dimensions.height,
+            chartConfigs: this.state.chartConfigs,
+            xScale: this.state.xScale,
+            xAccessor: this.state.xAccessor,
+            displayXAccessor: this.state.displayXAccessor,
+            margin: this.props.ma
