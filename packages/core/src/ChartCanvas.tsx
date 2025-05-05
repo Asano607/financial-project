@@ -1124,4 +1124,40 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
 
     public handleDrag = (
         { startPos, mouseXY }: { startPos: [number, number]; mouseXY: [number, number] },
-        e: React.MouseEve
+        e: React.MouseEvent,
+    ) => {
+        const { chartConfigs, plotData, xScale, xAccessor } = this.state;
+
+        const currentCharts = getCurrentCharts(chartConfigs, mouseXY);
+        const currentItem = getCurrentItem(xScale, xAccessor, mouseXY, plotData);
+
+        this.triggerEvent(
+            "drag",
+            {
+                startPos,
+                mouseXY,
+                currentItem,
+                currentCharts,
+            },
+            e,
+        );
+
+        this.mutableState = {
+            mouseXY,
+            currentItem,
+            currentCharts,
+        };
+
+        requestAnimationFrame(() => {
+            this.clearMouseCanvas();
+            this.draw({ trigger: "drag" });
+        });
+    };
+
+    public handleDragEnd = ({ mouseXY }: { mouseXY: number[] }, e: React.MouseEvent) => {
+        this.triggerEvent("dragend", { mouseXY }, e);
+
+        requestAnimationFrame(() => {
+            this.clearMouseCanvas();
+            this.draw({ trigger: "dragend" });
+  
