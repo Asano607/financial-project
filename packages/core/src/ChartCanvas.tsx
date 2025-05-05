@@ -1313,4 +1313,24 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                                 onClick={this.handleClick}
                                 onDoubleClick={this.handleDoubleClick}
                                 onMouseDown={this.handleMouseDown}
-           
+                                onMouseMove={this.handleMouseMove}
+                                onMouseEnter={this.handleMouseEnter}
+                                onMouseLeave={this.handleMouseLeave}
+                                onDragStart={this.handleDragStart}
+                                onDrag={this.handleDrag}
+                                onDragComplete={this.handleDragEnd}
+                                onZoom={this.handleZoom}
+                                onPinchZoom={this.handlePinchZoom}
+                                onPinchZoomEnd={this.handlePinchZoomEnd}
+                                onPan={this.handlePan}
+                                onPanEnd={this.handlePanEnd}
+                            />
+
+                            <g className="react-financial-charts-avoid-interaction">{this.props.children}</g>
+                        </g>
+                    </svg>
+                </div>
+            </ChartCanvasContext.Provider>
+        );
+    }
+}
