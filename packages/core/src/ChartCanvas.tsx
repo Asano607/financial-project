@@ -1297,4 +1297,20 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                         <g transform={`translate(${margin.left + 0.5}, ${margin.top + 0.5})`}>
                             <EventCapture
                                 ref={this.eventCaptureRef}
-                                useCrossHairStyleCursor=
+                                useCrossHairStyleCursor={cursorStyle}
+                                mouseMove={mouseMoveEvent && interaction}
+                                zoom={!disableZoom && interaction}
+                                pan={!disablePan && interaction}
+                                width={dimensions.width}
+                                height={dimensions.height}
+                                chartConfig={chartConfigs}
+                                xScale={xScale!}
+                                xAccessor={xAccessor}
+                                focus={defaultFocus}
+                                disableInteraction={disableInteraction}
+                                getAllPanConditions={this.getAllPanConditions}
+                                onContextMenu={this.handleContextMenu}
+                                onClick={this.handleClick}
+                                onDoubleClick={this.handleDoubleClick}
+                                onMouseDown={this.handleMouseDown}
+           
