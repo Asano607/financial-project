@@ -1062,4 +1062,34 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                     }
                 },
             );
-    
+        });
+    };
+
+    public handleMouseDown = (_: number[], __: string[], e: React.MouseEvent) => {
+        this.triggerEvent("mousedown", this.mutableState, e);
+    };
+
+    public handleMouseEnter = (e: React.MouseEvent) => {
+        this.triggerEvent(
+            "mouseenter",
+            {
+                show: true,
+            },
+            e,
+        );
+    };
+
+    public handleMouseMove = (mouseXY: [number, number], _: string, e: any) => {
+        if (this.waitingForMouseMoveAnimationFrame) {
+            return;
+        }
+        this.waitingForMouseMoveAnimationFrame = true;
+        const { chartConfigs, plotData, xScale, xAccessor } = this.state;
+        const currentCharts = getCurrentCharts(chartConfigs, mouseXY);
+        const currentItem = getCurrentItem(xScale, xAccessor, mouseXY, plotData);
+        this.triggerEvent(
+            "mousemove",
+            {
+                show: true,
+                mouseXY,
+                // prevMouseXY is used in int
