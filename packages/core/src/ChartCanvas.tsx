@@ -1092,4 +1092,36 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
             {
                 show: true,
                 mouseXY,
-                // prevMouseXY is used in int
+                // prevMouseXY is used in interactive components
+                prevMouseXY: this.prevMouseXY,
+                currentItem,
+                currentCharts,
+            },
+            e,
+        );
+        this.prevMouseXY = mouseXY;
+        this.mutableState = {
+            mouseXY,
+            currentItem,
+            currentCharts,
+        };
+        requestAnimationFrame(() => {
+            this.clearMouseCanvas();
+            this.draw({ trigger: "mousemove" });
+            this.waitingForMouseMoveAnimationFrame = false;
+        });
+    };
+
+    public handleMouseLeave = (e: any) => {
+        this.triggerEvent("mouseleave", { show: false }, e);
+        this.clearMouseCanvas();
+        this.draw({ trigger: "mouseleave" });
+    };
+
+    public handleDragStart = ({ startPos }: any, e: any) => {
+        this.triggerEvent("dragstart", { startPos }, e);
+    };
+
+    public handleDrag = (
+        { startPos, mouseXY }: { startPos: [number, number]; mouseXY: [number, number] },
+        e: React.MouseEve
