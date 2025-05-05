@@ -1215,4 +1215,43 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                 changed = true;
                 return {
                     ...each,
-                    yScale
+                    yScale: each.yScale.domain(each.realYDomain),
+                    yPanEnabled: false,
+                };
+            }
+            return each;
+        });
+
+        if (changed) {
+            this.clearThreeCanvas();
+            this.setState({
+                chartConfigs: newChartConfig,
+            });
+        }
+    };
+
+    public shouldComponentUpdate() {
+        return !this.panInProgress;
+    }
+
+    public render() {
+        const {
+            disableInteraction,
+            disablePan,
+            disableZoom,
+            useCrossHairStyleCursor,
+            onClick,
+            onDoubleClick,
+            height,
+            width,
+            margin = ChartCanvas.defaultProps.margin,
+            className,
+            zIndex = ChartCanvas.defaultProps.zIndex,
+            defaultFocus,
+            ratio,
+            mouseMoveEvent,
+        } = this.props;
+
+        const { plotData, xScale, xAccessor, chartConfigs } = this.state;
+
+        const dimensions = getDimens
