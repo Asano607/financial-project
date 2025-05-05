@@ -1281,4 +1281,20 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                         className={className}
                         width={width}
                         height={height}
-      
+                        style={{ position: "absolute", zIndex: zIndex + 5 }}
+                    >
+                        {cursor}
+                        <defs>
+                            <clipPath id="chart-area-clip">
+                                <rect x="0" y="0" width={dimensions.width} height={dimensions.height} />
+                            </clipPath>
+                            {chartConfigs.map((each: any, idx: number) => (
+                                <clipPath key={idx} id={`chart-area-clip-${each.id}`}>
+                                    <rect x="0" y="0" width={each.width} height={each.height} />
+                                </clipPath>
+                            ))}
+                        </defs>
+                        <g transform={`translate(${margin.left + 0.5}, ${margin.top + 0.5})`}>
+                            <EventCapture
+                                ref={this.eventCaptureRef}
+                                useCrossHairStyleCursor=
