@@ -1254,4 +1254,31 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
 
         const { plotData, xScale, xAccessor, chartConfigs } = this.state;
 
-        const dimensions = getDimens
+        const dimensions = getDimensions(this.props);
+
+        const interaction = isInteractionEnabled(xScale, xAccessor, plotData);
+
+        const cursorStyle = useCrossHairStyleCursor && interaction;
+
+        const cursor = getCursorStyle();
+
+        return (
+            <ChartCanvasContext.Provider value={this.getContextValues()}>
+                <div
+                    style={{ position: "relative", width, height }}
+                    className={className}
+                    onClick={onClick}
+                    onDoubleClick={onDoubleClick}
+                >
+                    <CanvasContainer
+                        ref={this.canvasContainerRef}
+                        ratio={ratio}
+                        width={width}
+                        height={height}
+                        style={{ height, zIndex, width }}
+                    />
+                    <svg
+                        className={className}
+                        width={width}
+                        height={height}
+      
