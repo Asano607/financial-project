@@ -125,4 +125,41 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
     private mouseInside = false;
     private mouseInteraction = true;
     private panEndTimeout?: number;
-    private panHappened?: bo
+    private panHappened?: boolean;
+    private readonly ref = React.createRef<SVGRectElement>();
+
+    public constructor(props: EventCaptureProps) {
+        super(props);
+
+        this.focus = props.focus;
+        this.state = {
+            panInProgress: false,
+        };
+    }
+
+    public componentDidMount() {
+        const { disableInteraction } = this.props;
+
+        const { current } = this.ref;
+        if (current === null) {
+            return;
+        }
+
+        if (!disableInteraction) {
+            // @ts-ignore
+            select(current).on(MOUSEENTER, this.handleEnter).on(MOUSELEAVE, this.handleLeave);
+
+            // @ts-ignore
+            current.addEventListener("wheel", this.handleWheel, { passive: false });
+        }
+    }
+
+    public componentDidUpdate() {
+        this.componentDidMount();
+    }
+
+    public componentWillUnmount() {
+        const { disableInteraction } = this.props;
+
+        const { current } = this.ref;
+        if (current === null) 
