@@ -93,4 +93,36 @@ interface EventCaptureState {
     dragStartPosition?: [number, number];
     panInProgress: boolean;
     panStart?: {
-        panStartXScale: ScaleContinuousNumeric<number, number> | ScaleT
+        panStartXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+        panOrigin: number[];
+        chartsToPan: string[];
+    };
+    pinchZoomStart?: {
+        xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+        touch1Pos: [number, number];
+        touch2Pos: [number, number];
+        range: number[];
+        chartsToPan: string[];
+    };
+}
+
+export class EventCapture extends React.Component<EventCaptureProps, EventCaptureState> {
+    public static defaultProps = {
+        mouseMove: false,
+        zoom: false,
+        pan: false,
+        panSpeedMultiplier: 1,
+        focus: false,
+        disableInteraction: false,
+    };
+
+    private clicked?: boolean;
+    private dx?: number = 0;
+    private dy?: number = 0;
+    private dragHappened?: boolean;
+    private focus?: boolean;
+    private lastNewPos?: [number, number];
+    private mouseInside = false;
+    private mouseInteraction = true;
+    private panEndTimeout?: number;
+    private panHappened?: bo
