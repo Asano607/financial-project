@@ -29,4 +29,20 @@ interface EventCaptureProps {
     readonly xAccessor: any; // func
     readonly xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
     readonly disableInteraction: boolean;
-    readonly getAllPanConditions: () => 
+    readonly getAllPanConditions: () => { panEnabled: boolean; draggable: boolean }[];
+    readonly onClick?: (mouseXY: number[], event: React.MouseEvent) => void;
+    readonly onContextMenu?: (mouseXY: number[], event: React.MouseEvent) => void;
+    readonly onDoubleClick?: (mouseXY: number[], event: React.MouseEvent) => void;
+    readonly onDragStart?: (details: { startPos: number[] }, event: React.MouseEvent) => void;
+    readonly onDrag?: (
+        details: { startPos: [number, number]; mouseXY: [number, number] },
+        event: React.MouseEvent,
+    ) => void;
+    readonly onDragComplete?: (details: { mouseXY: number[] }, event: React.MouseEvent) => void;
+    readonly onMouseDown?: (mouseXY: [number, number], currentCharts: string[], event: React.MouseEvent) => void;
+    readonly onMouseMove?: (
+        touchXY: [number, number],
+        eventType: string,
+        event: React.MouseEvent | React.TouchEvent,
+    ) => void;
+    readonly onMouseEnter?: (event: React.MouseEvent
