@@ -45,4 +45,27 @@ interface EventCaptureProps {
         eventType: string,
         event: React.MouseEvent | React.TouchEvent,
     ) => void;
-    readonly onMouseEnter?: (event: React.MouseEvent
+    readonly onMouseEnter?: (event: React.MouseEvent) => void;
+    readonly onMouseLeave?: (event: React.MouseEvent) => void;
+    readonly onPinchZoom?: (
+        initialPinch: {
+            readonly xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+            readonly touch1Pos: [number, number];
+            readonly touch2Pos: [number, number];
+            readonly range: number[];
+        },
+        currentPinch: {
+            readonly xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+            readonly touch1Pos: [number, number];
+            readonly touch2Pos: [number, number];
+        },
+        e: React.TouchEvent,
+    ) => void;
+    readonly onPinchZoomEnd?: (
+        initialPinch: {
+            readonly xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+            readonly touch1Pos: [number, number];
+            readonly touch2Pos: [number, number];
+            readonly range: number[];
+        },
+    
