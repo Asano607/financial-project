@@ -195,3 +195,34 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
         if (onMouseLeave === undefined) {
             return;
         }
+
+        this.mouseInside = false;
+        if (!this.state.panInProgress && !this.state.dragInProgress) {
+            const win = d3Window(this.ref.current);
+            select(win).on(MOUSEMOVE, null);
+        }
+        onMouseLeave(e);
+    };
+
+    public handleWheel = (e: React.WheelEvent) => {
+        const { pan, onPan, zoom, onZoom } = this.props;
+
+        if (!pan && !zoom) {
+            return;
+        }
+
+        const { panInProgress } = this.state;
+
+        const yZoom = Math.abs(e.deltaY) > Math.abs(e.deltaX) && Math.abs(e.deltaY) > 0;
+        const mouseXY = mousePosition(e);
+        e.preventDefault();
+
+        if (zoom && this.focus && yZoom && !panInProgress) {
+            const zoomDir = e.deltaY > 0 ? 1 : -1;
+
+            if (onZoom !== undefined) {
+                onZoom(zoomDir, mouseXY, e);
+            }
+        } else if (this.focus) {
+            if (this.shouldPan() && this.state.panStart !== undefined) {
+             
