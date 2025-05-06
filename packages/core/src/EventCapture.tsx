@@ -162,4 +162,36 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
         const { disableInteraction } = this.props;
 
         const { current } = this.ref;
-        if (current === null) 
+        if (current === null) {
+            return;
+        }
+
+        if (!disableInteraction) {
+            select(current).on(MOUSEENTER, null).on(MOUSELEAVE, null);
+            const win = d3Window(current);
+            select(win).on(MOUSEMOVE, null);
+
+            // @ts-ignore
+            current.removeEventListener("wheel", this.handleWheel, { passive: false });
+        }
+    }
+
+    public readonly handleEnter = (e: any) => {
+        const { onMouseEnter } = this.props;
+        if (onMouseEnter === undefined) {
+            return;
+        }
+
+        this.mouseInside = true;
+        if (!this.state.panInProgress && !this.state.dragInProgress) {
+            const win = d3Window(this.ref.current);
+            select(win).on(MOUSEMOVE, this.handleMouseMove);
+        }
+        onMouseEnter(e);
+    };
+
+    public handleLeave = (e: React.MouseEvent) => {
+        const { onMouseLeave } = this.props;
+        if (onMouseLeave === undefined) {
+            return;
+        }
