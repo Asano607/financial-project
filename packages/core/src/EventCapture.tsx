@@ -68,4 +68,29 @@ interface EventCaptureProps {
             readonly touch2Pos: [number, number];
             readonly range: number[];
         },
-    
+        e: React.TouchEvent,
+    ) => void;
+    readonly onPan?: (
+        mouseXY: [number, number],
+        panStartXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        panOrigin: { dx: number; dy: number },
+        chartsToPan: string[],
+        e: React.MouseEvent,
+    ) => void;
+    readonly onPanEnd?: (
+        mouseXY: [number, number],
+        panStartXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        panOrigin: { dx: number; dy: number },
+        chartsToPan: string[],
+        e: React.MouseEvent | React.TouchEvent,
+    ) => void;
+    readonly onZoom?: (zoomDir: 1 | -1, mouseXY: number[], event: React.WheelEvent) => void;
+}
+
+interface EventCaptureState {
+    cursorOverrideClass?: string;
+    dragInProgress?: boolean;
+    dragStartPosition?: [number, number];
+    panInProgress: boolean;
+    panStart?: {
+        panStartXScale: ScaleContinuousNumeric<number, number> | ScaleT
