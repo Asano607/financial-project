@@ -286,4 +286,32 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
     };
 
     public handleClick = (e: React.MouseEvent) => {
- 
+        const mouseXY = mousePosition(e);
+        const { onClick, onDoubleClick } = this.props;
+
+        if (!this.panHappened && !this.dragHappened) {
+            if (this.clicked && onDoubleClick !== undefined) {
+                onDoubleClick(mouseXY, e);
+                this.clicked = false;
+            } else if (onClick !== undefined) {
+                onClick(mouseXY, e);
+                this.clicked = true;
+                setTimeout(() => {
+                    if (this.clicked) {
+                        this.clicked = false;
+                    }
+                }, 400);
+            }
+        }
+    };
+
+    public handleRightClick = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const { onContextMenu, onPanEnd } = this.props;
+
+        const mouseXY = mousePosition(e, this.ref.current!.getBoundingClientRect());
+
+        if (this.state.panStart !== undefined) {
+            const {
+          
