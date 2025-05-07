@@ -384,4 +384,40 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
 
         if (this.dragHappened) {
             const { onDragComplete } = this.props;
-            if (onDragComplete !== undefined)
+            if (onDragComplete !== undefined) {
+                onDragComplete({ mouseXY }, e);
+            }
+        }
+
+        this.setState({
+            dragInProgress: false,
+        });
+        this.mouseInteraction = true;
+    };
+
+    public canPan = () => {
+        const { getAllPanConditions } = this.props;
+        const { pan: initialPanEnabled } = this.props;
+
+        const { panEnabled, draggable: somethingSelected } = getAllPanConditions().reduce(
+            (returnObj, a) => {
+                return {
+                    draggable: returnObj.draggable || a.draggable,
+                    panEnabled: returnObj.panEnabled && a.panEnabled,
+                };
+            },
+            {
+                draggable: false,
+                panEnabled: initialPanEnabled,
+            },
+        );
+
+        return {
+            panEnabled,
+            somethingSelected,
+        };
+    };
+
+    public handleMouseDown = (e: React.MouseEvent) => {
+        if (e.button !== 0) {
+       
