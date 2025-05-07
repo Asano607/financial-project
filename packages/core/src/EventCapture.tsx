@@ -225,4 +225,31 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
             }
         } else if (this.focus) {
             if (this.shouldPan() && this.state.panStart !== undefined) {
-             
+                // pan already in progress
+                const { panStartXScale, chartsToPan } = this.state.panStart;
+                this.lastNewPos = mouseXY;
+                this.panHappened = true;
+
+                if (this.dx === undefined) {
+                    this.dx = 0;
+                }
+                if (this.dy === undefined) {
+                    this.dy = 0;
+                }
+
+                this.dx -= e.deltaX;
+                this.dy += e.deltaY;
+                const dxdy = { dx: this.dx, dy: this.dy };
+
+                if (onPan !== undefined) {
+                    onPan(mouseXY, panStartXScale, dxdy, chartsToPan, e);
+                }
+            } else {
+                const { xScale, chartConfig } = this.props;
+                const currentCharts = getCurrentCharts(chartConfig, mouseXY);
+
+                this.dx = 0;
+                this.dy = 0;
+                this.setState({
+                    panInProgress: true,
+          
