@@ -314,4 +314,39 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
 
         if (this.state.panStart !== undefined) {
             const {
-          
+                panStartXScale,
+                panOrigin: [dx, dy],
+                chartsToPan,
+            } = this.state.panStart;
+
+            if (this.panHappened && onPanEnd !== undefined) {
+                onPanEnd(mouseXY, panStartXScale, { dx, dy }, chartsToPan, e);
+            }
+            const win = d3Window(this.ref.current);
+            select(win).on(MOUSEMOVE, null).on(MOUSEUP, null);
+
+            this.setState({
+                panInProgress: false,
+                panStart: undefined,
+            });
+        }
+
+        if (onContextMenu !== undefined) {
+            onContextMenu(mouseXY, e);
+        }
+    };
+
+    public handleDrag = (e: any) => {
+        const { onDrag } = this.props;
+        if (onDrag === undefined) {
+            return;
+        }
+
+        this.dragHappened = true;
+
+        const { dragStartPosition } = this.state;
+        if (dragStartPosition === undefined) {
+            return;
+        }
+
+        const mouseXY
