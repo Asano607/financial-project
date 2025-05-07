@@ -349,4 +349,39 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
             return;
         }
 
-        const mouseXY
+        const mouseXY = pointer(e, this.ref.current);
+
+        onDrag(
+            {
+                startPos: dragStartPosition,
+                mouseXY,
+            },
+            e,
+        );
+    };
+
+    public cancelDrag() {
+        const win = d3Window(this.ref.current);
+        select(win)
+            // @ts-ignore
+            .on(MOUSEMOVE, this.mouseInside ? this.handleMouseMove : null)
+            .on(MOUSEUP, null);
+
+        this.setState({
+            dragInProgress: false,
+        });
+        this.mouseInteraction = true;
+    }
+
+    public handleDragEnd = (e: any) => {
+        const mouseXY = pointer(e, this.ref.current);
+
+        const win = d3Window(this.ref.current);
+        select(win)
+            // @ts-ignore
+            .on(MOUSEMOVE, this.mouseInside ? this.handleMouseMove : null)
+            .on(MOUSEUP, null);
+
+        if (this.dragHappened) {
+            const { onDragComplete } = this.props;
+            if (onDragComplete !== undefined)
