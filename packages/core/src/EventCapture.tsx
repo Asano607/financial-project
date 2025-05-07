@@ -420,4 +420,29 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
 
     public handleMouseDown = (e: React.MouseEvent) => {
         if (e.button !== 0) {
-       
+            return;
+        }
+        const { xScale, chartConfig, onMouseDown } = this.props;
+
+        this.panHappened = false;
+        this.dragHappened = false;
+        this.focus = true;
+
+        if (!this.state.panInProgress && this.mouseInteraction) {
+            const mouseXY = mousePosition(e);
+            const currentCharts = getCurrentCharts(chartConfig, mouseXY);
+            const { panEnabled, somethingSelected } = this.canPan();
+            const pan = panEnabled && !somethingSelected;
+
+            if (pan) {
+                this.setState({
+                    panInProgress: pan,
+                    panStart: {
+                        panStartXScale: xScale,
+                        panOrigin: mouseXY,
+                        chartsToPan: currentCharts,
+                    },
+                });
+
+                const win = d3Window(this.ref.current);
+                select(win).on(MOUSEMOVE, this.handlePan).on(MOUSEUP, this.handlePan
