@@ -252,4 +252,38 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
                 this.dy = 0;
                 this.setState({
                     panInProgress: true,
-          
+                    panStart: {
+                        panStartXScale: xScale,
+                        panOrigin: mouseXY,
+                        chartsToPan: currentCharts,
+                    },
+                });
+            }
+            this.queuePanEnd(e);
+        }
+    };
+
+    public queuePanEnd(e: any) {
+        if (this.panEndTimeout !== undefined) {
+            window.clearTimeout(this.panEndTimeout);
+        }
+        this.panEndTimeout = window.setTimeout(() => {
+            this.handlePanEnd(e);
+        }, 100);
+    }
+
+    public handleMouseMove = (e: any) => {
+        const { onMouseMove, mouseMove } = this.props;
+        if (onMouseMove === undefined) {
+            return;
+        }
+
+        if (this.mouseInteraction && mouseMove && !this.state.panInProgress) {
+            const newPos = pointer(e, this.ref.current);
+
+            onMouseMove(newPos, "mouse", e);
+        }
+    };
+
+    public handleClick = (e: React.MouseEvent) => {
+ 
