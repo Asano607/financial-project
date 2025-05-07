@@ -476,4 +476,30 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
         return panEnabled && onPan && this.state.panStart !== undefined;
     };
 
-    pub
+    public handlePan = (e: any) => {
+        if (this.shouldPan() && this.state.panStart !== undefined) {
+            this.panHappened = true;
+
+            const { panStartXScale, panOrigin, chartsToPan } = this.state.panStart;
+
+            let dx;
+            let dy;
+            let mouseXY;
+            if (this.mouseInteraction) {
+                mouseXY = pointer(e, this.ref.current);
+                this.lastNewPos = mouseXY;
+                dx = mouseXY[0] - panOrigin[0];
+                dy = mouseXY[1] - panOrigin[1];
+            } else {
+                mouseXY = pointers(e, this.ref.current)[0];
+                this.lastNewPos = mouseXY;
+                dx = panOrigin[0] - mouseXY[0];
+                dy = panOrigin[1] - mouseXY[1];
+            }
+
+            this.dx = dx;
+            this.dy = dy;
+
+            const { onPan } = this.props;
+            if (onPan !== undefined) {
+                onPan(mouseXY, panStartXScale, { dx, dy }, cha
