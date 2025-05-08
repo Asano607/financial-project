@@ -609,4 +609,40 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
                         xScale,
                         touch1Pos,
                         touch2Pos,
-  
+                        range: xScale.range(),
+                        chartsToPan,
+                    },
+                });
+            }
+        }
+    };
+
+    public handlePinchZoom = (e: any) => {
+        const { pinchZoomStart } = this.state;
+        if (pinchZoomStart === undefined) {
+            return;
+        }
+
+        const { xScale, zoom: zoomEnabled, onPinchZoom } = this.props;
+        if (!zoomEnabled || onPinchZoom === undefined) {
+            return;
+        }
+
+        const [touch1Pos, touch2Pos] = pointers(this.ref.current!);
+
+        const { chartsToPan, ...initialPinch } = pinchZoomStart;
+
+        onPinchZoom(
+            initialPinch,
+            {
+                touch1Pos,
+                touch2Pos,
+                xScale,
+            },
+            e,
+        );
+    };
+
+    public handlePinchZoomEnd = (e: any) => {
+        const win = d3Window(this.ref.current);
+        select(win).on(TOUCHMOVE, null).on(TOUCHEND, nul
