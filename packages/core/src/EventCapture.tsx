@@ -532,4 +532,34 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
             }
 
             this.setState({
-           
+                panInProgress: false,
+                panStart: undefined,
+            });
+        }
+    };
+
+    public handleTouchMove = (e: React.TouchEvent) => {
+        const { onMouseMove } = this.props;
+        if (onMouseMove === undefined) {
+            return;
+        }
+
+        const touch = getTouchProps(e.touches[0]);
+        const touchXY = touchPosition(touch, e);
+        onMouseMove(touchXY, "touch", e);
+    };
+
+    public handleTouchStart = (e: React.TouchEvent) => {
+        this.mouseInteraction = false;
+
+        const { pan: panEnabled, chartConfig, onMouseMove, xScale, onPanEnd } = this.props;
+
+        if (e.touches.length === 1) {
+            this.panHappened = false;
+            const touchXY = touchPosition(getTouchProps(e.touches[0]), e);
+            if (onMouseMove !== undefined) {
+                onMouseMove(touchXY, "touch", e);
+            }
+
+            if (panEnabled) {
+                const currentCharts = getCurrentChart
