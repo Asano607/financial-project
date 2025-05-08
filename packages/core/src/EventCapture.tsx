@@ -562,4 +562,30 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
             }
 
             if (panEnabled) {
-                const currentCharts = getCurrentChart
+                const currentCharts = getCurrentCharts(chartConfig, touchXY);
+
+                this.setState({
+                    panInProgress: true,
+                    panStart: {
+                        panStartXScale: xScale,
+                        panOrigin: touchXY,
+                        chartsToPan: currentCharts,
+                    },
+                });
+
+                const win = d3Window(this.ref.current);
+                select(win).on(TOUCHMOVE, this.handlePan, false).on(TOUCHEND, this.handlePanEnd, false);
+            }
+        } else if (e.touches.length === 2) {
+            // pinch zoom begin
+            // do nothing pinch zoom is handled in handleTouchMove
+            const { panInProgress, panStart } = this.state;
+
+            if (panInProgress && panEnabled && onPanEnd && panStart !== undefined) {
+                const {
+                    panStartXScale,
+                    panOrigin: [dx, dy],
+                    chartsToPan,
+                } = panStart;
+
+     
