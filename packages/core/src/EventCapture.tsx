@@ -645,4 +645,36 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
 
     public handlePinchZoomEnd = (e: any) => {
         const win = d3Window(this.ref.current);
-        select(win).on(TOUCHMOVE, null).on(TOUCHEND, nul
+        select(win).on(TOUCHMOVE, null).on(TOUCHEND, null);
+
+        const { pinchZoomStart } = this.state;
+        if (pinchZoomStart === undefined) {
+            return;
+        }
+
+        const { chartsToPan, ...initialPinch } = pinchZoomStart;
+
+        const { zoom: zoomEnabled, onPinchZoomEnd } = this.props;
+        if (zoomEnabled && onPinchZoomEnd) {
+            onPinchZoomEnd(initialPinch, e);
+        }
+
+        this.setState({
+            pinchZoomStart: undefined,
+        });
+    };
+
+    public setCursorClass = (cursorOverrideClass: string | undefined | null) => {
+        if (cursorOverrideClass !== this.state.cursorOverrideClass) {
+            this.setState({
+                cursorOverrideClass: cursorOverrideClass === null ? undefined : cursorOverrideClass,
+            });
+        }
+    };
+
+    public render() {
+        const { height, width, disableInteraction, useCrossHairStyleCursor } = this.props;
+
+        const className = disableInteraction
+            ? undefined
+            :
