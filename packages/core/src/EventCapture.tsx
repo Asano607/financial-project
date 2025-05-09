@@ -677,4 +677,33 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
 
         const className = disableInteraction
             ? undefined
-            :
+            : this.state.cursorOverrideClass !== undefined
+            ? this.state.cursorOverrideClass
+            : !useCrossHairStyleCursor
+            ? undefined
+            : this.state.panInProgress
+            ? "react-financial-charts-grabbing-cursor"
+            : "react-financial-charts-crosshair-cursor";
+
+        const interactionProps = disableInteraction
+            ? undefined
+            : {
+                  onMouseDown: this.handleMouseDown,
+                  onClick: this.handleClick,
+                  onContextMenu: this.handleRightClick,
+                  onTouchStart: this.handleTouchStart,
+                  onTouchMove: this.handleTouchMove,
+              };
+
+        return (
+            <rect
+                ref={this.ref}
+                className={className}
+                width={width}
+                height={height}
+                style={{ opacity: 0 }}
+                {...interactionProps}
+            />
+        );
+    }
+}
