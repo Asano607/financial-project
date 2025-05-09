@@ -19,4 +19,36 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGH
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+
+import { identity } from "./identity";
+import { functor } from "./index";
+import { noop } from "./noop";
+
+interface AccumulatingWindow {
+    (data: any[]): any[];
+    accumulateTill(): any;
+    accumulateTill(x: any): AccumulatingWindow;
+    accumulator(): any;
+    accumulator(x: any): AccumulatingWindow;
+    value(): any;
+    value(x: any): AccumulatingWindow;
+    discardTillStart(): boolean;
+    discardTillStart(x: boolean): AccumulatingWindow;
+    discardTillEnd(): boolean;
+    discardTillEnd(x: boolean): AccumulatingWindow;
+}
+
+export default function () {
+    let accumulateTill = functor(false);
+    let accumulator = noop;
+    let value = identity;
+    let discardTillStart = false;
+    let discardTillEnd = false;
+
+    const accumulatingWindow = fun
