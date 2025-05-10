@@ -79,4 +79,40 @@ export default function () {
     };
 
     accumulatingWindow.accumulateTill = function (x: any) {
-        if (!arguments.length)
+        if (!arguments.length) {
+            return accumulateTill;
+        }
+        accumulateTill = functor(x);
+        return accumulatingWindow;
+    };
+    accumulatingWindow.accumulator = function (x: any) {
+        if (!arguments.length) {
+            return accumulator;
+        }
+        accumulator = x;
+        return accumulatingWindow;
+    };
+    accumulatingWindow.value = function (x: any) {
+        if (!arguments.length) {
+            return value;
+        }
+        value = x;
+        return accumulatingWindow;
+    };
+    accumulatingWindow.discardTillStart = function (x: any) {
+        if (!arguments.length) {
+            return discardTillStart;
+        }
+        discardTillStart = x;
+        return accumulatingWindow;
+    };
+    accumulatingWindow.discardTillEnd = function (x: any) {
+        if (!arguments.length) {
+            return discardTillEnd;
+        }
+        discardTillEnd = x;
+        return accumulatingWindow;
+    };
+
+    return accumulatingWindow as AccumulatingWindow;
+}
