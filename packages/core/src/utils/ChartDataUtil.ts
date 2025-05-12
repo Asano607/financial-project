@@ -230,4 +230,36 @@ export function getChartConfigWithUpdatedYScales(
         (config: ChartConfig, { realYDomain, yDomainDY, prevYDomain }: (typeof yDomains)[number]): ChartConfig => {
             const { id, padding, height, yScale, yPan, flipYScale, yPanEnabled = false } = config;
 
-            const another = cha
+            const another = chartsToPan !== undefined ? chartsToPan.indexOf(id) > -1 : true;
+            const domain = yPan && yPanEnabled ? (another ? yDomainDY : prevYDomain) : realYDomain;
+
+            const newYScale = setRange(yScale.copy().domain(domain), height, padding, flipYScale);
+
+            return {
+                ...config,
+                yScale: newYScale,
+                realYDomain,
+            };
+        },
+    );
+
+    const updatedChartConfig = combine(chartConfig, yDomains) as ChartConfig[];
+
+    return updatedChartConfig;
+}
+
+export function getCurrentItem(
+    xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+    xAccessor: any,
+    mouseXY: number[],
+    plotData: any[],
+) {
+    let xValue: number | Date;
+    let item: any;
+    if (xScale.invert) {
+        xValue = xScale.invert(mouseXY[0]);
+        item = getClosestItem(plotData, xValue, xAccessor);
+    } else {
+        const dr = xScale
+            .range()
+            .map((d
