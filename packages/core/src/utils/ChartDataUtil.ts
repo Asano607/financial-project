@@ -177,4 +177,32 @@ function setRange(scale: any, height: number, padding: any, flipYScale: any) {
             throw new Error("padding has to be a number for ordinal scale");
         }
         if (scale.rangeRoundPoints) {
-            scale.rangeRoundPoints(flipYScale ? [0, height] :
+            scale.rangeRoundPoints(flipYScale ? [0, height] : [height, 0], padding);
+        }
+        if (scale.rangeRound) {
+            scale.range(flipYScale ? [0, height] : [height, 0]).padding(padding);
+        }
+    } else {
+        const { top, bottom } = isNaN(padding) ? padding : { top: padding, bottom: padding };
+
+        scale.range(flipYScale ? [top, height - bottom] : [height - bottom, top]);
+    }
+    return scale;
+}
+
+function yDomainFromYExtents(yExtents: any, yScale: any, plotData: any[]) {
+    const yValues = yExtents.map((eachExtent: any) => plotData.map(values(eachExtent)));
+
+    const allYValues: number[] = flattenDeep(yValues);
+
+    const realYDomain = yScale.invert ? (extent(allYValues) as [number, number]) : [...new Set(allYValues).values()];
+
+    return realYDomain;
+}
+
+export function getChartConfigWithUpdatedYScales(
+    chartConfig: ChartConfig[],
+    { plotData, xAccessor, displayXAccessor, fullData }: any,
+    xDomain: any,
+    dy?: number,
+    chartsToPan?: (string | number)[],
