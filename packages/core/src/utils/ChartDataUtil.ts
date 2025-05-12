@@ -148,4 +148,33 @@ export function getNewChartConfig(innerDimension: any, children: any, existingCh
             padding,
             originalYExtentsProp: yExtentsProp,
             yExtents,
-            yE
+            yExtentsCalculator,
+            flipYScale,
+            yScale,
+            yPan,
+            yPanEnabled,
+            width,
+            height,
+        };
+    }).filter((each: any) => each !== undefined);
+}
+
+export function getCurrentCharts(chartConfig: ChartConfig[], mouseXY: number[]) {
+    const currentCharts = chartConfig
+        .filter((eachConfig) => {
+            const top = eachConfig.origin[1];
+            const bottom = top + eachConfig.height;
+            return mouseXY[1] > top && mouseXY[1] < bottom;
+        })
+        .map((config: any) => config.id);
+
+    return currentCharts;
+}
+
+function setRange(scale: any, height: number, padding: any, flipYScale: any) {
+    if (scale.rangeRoundPoints || isNotDefined(scale.invert)) {
+        if (isNaN(padding)) {
+            throw new Error("padding has to be a number for ordinal scale");
+        }
+        if (scale.rangeRoundPoints) {
+            scale.rangeRoundPoints(flipYScale ? [0, height] :
