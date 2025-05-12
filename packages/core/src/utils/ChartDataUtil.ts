@@ -56,4 +56,38 @@ export function getDimensions({ width, height }: any, chartProps: any) {
     };
 }
 
-function
+function values(func: any) {
+    return (d: any) => {
+        const obj = func(d);
+        if (isObject(obj)) {
+            return mapObject(obj);
+        }
+        return obj;
+    };
+}
+
+function isArraySize2AndNumber(yExtentsProp: any): yExtentsProp is [number, number] {
+    if (Array.isArray(yExtentsProp) && yExtentsProp.length === 2) {
+        const [a, b] = yExtentsProp;
+        return typeof a === "number" && typeof b === "number";
+    }
+
+    return false;
+}
+
+const isChartProps = (props: ChartProps | any | undefined): props is ChartProps => {
+    if (props === undefined) {
+        return false;
+    }
+
+    const chartProps = props as ChartProps;
+    if (chartProps.id === undefined) {
+        return false;
+    }
+
+    return true;
+};
+
+export function getNewChartConfig(innerDimension: any, children: any, existingChartConfig: ChartConfig[] = []) {
+    return React.Children.map(children, (each): ChartConfig | undefined => {
+        if (!each || !isChartProps
