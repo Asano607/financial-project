@@ -100,4 +100,27 @@ function extentsWrapper<TDomain extends number | Date>(
         } else {
             if (chartWidth > showMaxThreshold(width, pointsPerPxThreshold) && isDefined(fallbackEnd)) {
                 plotData = filteredData;
-                const newEnd = getNewEnd(fallbackE
+                const newEnd = getNewEnd(fallbackEnd, xAccessor, initialXScale, head(realInputDomain));
+                domain = [head(realInputDomain), newEnd];
+            } else {
+                plotData =
+                    currentPlotData ?? filteredData.slice(filteredData.length - showMax(width, pointsPerPxThreshold));
+                domain = currentDomain ?? [xAccessor(head(plotData)), xAccessor(last(plotData))];
+            }
+        }
+        return { plotData, domain };
+    }
+    return { filterData };
+}
+
+function canShowTheseManyPeriods(width: number, arrayLength: number, maxThreshold: number, minThreshold: number) {
+    const widthAdjustedMinThreshold = showMinThreshold(width, minThreshold);
+    const widthAdjustedMaxTheshold = showMaxThreshold(width, maxThreshold);
+    return arrayLength >= widthAdjustedMinThreshold && arrayLength < widthAdjustedMaxTheshold;
+}
+
+function showMinThreshold(width: number, threshold: number) {
+    return Math.max(1, Math.ceil(width * threshold));
+}
+
+function showM
