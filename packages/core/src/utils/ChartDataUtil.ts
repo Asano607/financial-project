@@ -262,4 +262,36 @@ export function getCurrentItem(
     } else {
         const dr = xScale
             .range()
-            .map((d
+            .map((d, idx) => ({ x: Math.abs(d - mouseXY[0]), idx }))
+            .reduce((a, b) => (a.x < b.x ? a : b));
+
+        item = dr !== undefined ? plotData[dr.idx] : plotData[0];
+    }
+    return item;
+}
+
+export function getXValue(
+    xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+    xAccessor: any,
+    mouseXY: number[],
+    plotData: any[],
+) {
+    let xValue: number | Date;
+    let item: any;
+    if (xScale.invert) {
+        xValue = xScale.invert(mouseXY[0]);
+        if (xValue > xAccessor(last(plotData))) {
+            return Math.round(xValue.valueOf());
+        } else {
+            item = getClosestItem(plotData, xValue, xAccessor);
+        }
+    } else {
+        const dr = xScale
+            .range()
+            .map((d, idx) => ({ x: Math.abs(d - mouseXY[0]), idx }))
+            .reduce((a, b) => (a.x < b.x ? a : b));
+
+        item = dr !== undefined ? plotData[dr.idx] : plotData[0];
+    }
+    return xAccessor(item);
+}
