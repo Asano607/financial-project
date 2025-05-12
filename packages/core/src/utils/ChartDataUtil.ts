@@ -90,4 +90,35 @@ const isChartProps = (props: ChartProps | any | undefined): props is ChartProps 
 
 export function getNewChartConfig(innerDimension: any, children: any, existingChartConfig: ChartConfig[] = []) {
     return React.Children.map(children, (each): ChartConfig | undefined => {
-        if (!each || !isChartProps
+        if (!each || !isChartProps(each.props)) {
+            return undefined;
+        }
+        const chartProps = {
+            ...ChartDefaultConfig,
+            ...(each.props as ChartProps),
+        };
+
+        const {
+            id,
+            origin,
+            padding,
+            yExtents: yExtentsProp,
+            yScale: yScaleProp = ChartDefaultConfig.yScale,
+            flipYScale,
+            yExtentsCalculator,
+        } = chartProps;
+
+        const yScale = yScaleProp.copy();
+        const { width, height, availableHeight } = getDimensions(innerDimension, chartProps);
+
+        const { yPan } = chartProps;
+        let { yPanEnabled } = chartProps;
+        const yExtents = yExtentsProp
+            ? (Array.isArray(yExtentsProp) ? yExtentsProp : [yExtentsProp]).map(functor)
+            : undefined;
+
+        const prevChartConfig = existingChartConfig.find((d) => d.id === id);
+
+        if (isArraySize2AndNumber(yExtentsProp)) {
+            if (
+                !!pre
