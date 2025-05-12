@@ -51,4 +51,29 @@ function extentsWrapper<TDomain extends number | Date>(
         let filteredData = getFilteredResponse(data, left, right, xAccessor);
         if (filteredData.length === 1 && fallbackStart !== undefined) {
             left = fallbackStart;
-            right = getNewEnd(fallbackEnd
+            right = getNewEnd(fallbackEnd, xAccessor, initialXScale, left);
+
+            clampedDomain = [left, right];
+            filteredData = getFilteredResponse(data, left, right, xAccessor);
+        }
+
+        if (typeof clamp === "function") {
+            clampedDomain = clamp(clampedDomain, [xAccessor(head(data)), xAccessor(last(data))]);
+        } else {
+            if (clamp === "left" || clamp === "both" || clamp === true) {
+                clampedDomain = [max([left, xAccessor(head(data))])!, clampedDomain[1]];
+            }
+
+            if (clamp === "right" || clamp === "both" || clamp === true) {
+                clampedDomain = [clampedDomain[0], min([right, xAccessor(last(data))])!];
+            }
+        }
+
+        if (clampedDomain !== inputDomain) {
+            filteredData = getFilteredResponse(data, clampedDomain[0], clampedDomain[1], xAccessor);
+        }
+
+        const realInputDomain = clampedDomain;
+
+        const xScale = initialXScale.copy().domain(realInputDomain) as
+   
