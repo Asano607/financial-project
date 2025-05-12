@@ -24,4 +24,37 @@ export const getClosestItemIndexes = <T, TAccessor extends number | Date>(
     if (lowItemValue?.valueOf() === value?.valueOf()) {
         hi = lo;
     }
-    if (highItemValue?.valueOf() === va
+    if (highItemValue?.valueOf() === value?.valueOf()) {
+        lo = hi;
+    }
+
+    if (lowItemValue < value && highItemValue < value) {
+        lo = hi;
+    }
+    if (lowItemValue > value && highItemValue > value) {
+        hi = lo;
+    }
+
+    return { left: lo, right: hi };
+};
+
+export const getClosestItem = <T, TAccessor extends number | Date>(
+    array: T[],
+    value: TAccessor,
+    accessor: (item: T) => TAccessor,
+) => {
+    const { left, right } = getClosestItemIndexes(array, value, accessor);
+    if (left === right) {
+        return array[left];
+    }
+
+    const leftItem = accessor(array[left]);
+    const rightItem = accessor(array[right]);
+
+    const closest =
+        Math.abs(leftItem.valueOf() - value.valueOf()) < Math.abs(rightItem.valueOf() - value.valueOf())
+            ? array[left]
+            : array[right];
+
+    return closest;
+};
