@@ -121,4 +121,31 @@ export function getNewChartConfig(innerDimension: any, children: any, existingCh
 
         if (isArraySize2AndNumber(yExtentsProp)) {
             if (
-                !!pre
+                !!prevChartConfig &&
+                prevChartConfig.yPan &&
+                prevChartConfig.yPanEnabled &&
+                yPan &&
+                yPanEnabled &&
+                shallowEqual(prevChartConfig.originalYExtentsProp, yExtentsProp)
+            ) {
+                yScale.domain(prevChartConfig.yScale.domain());
+            } else {
+                const [a, b] = yExtentsProp;
+                yScale.domain([a, b]);
+            }
+        } else if (!!prevChartConfig && prevChartConfig.yPanEnabled) {
+            if (isArraySize2AndNumber(prevChartConfig.originalYExtentsProp)) {
+                // do nothing
+            } else {
+                yScale.domain(prevChartConfig.yScale.domain());
+                yPanEnabled = true;
+            }
+        }
+
+        return {
+            id,
+            origin: functor(origin)(width, availableHeight),
+            padding,
+            originalYExtentsProp: yExtentsProp,
+            yExtents,
+            yE
