@@ -206,3 +206,28 @@ export function getChartConfigWithUpdatedYScales(
     xDomain: any,
     dy?: number,
     chartsToPan?: (string | number)[],
+): ChartConfig[] {
+    const yDomains = chartConfig.map(({ yExtentsCalculator, yExtents, yScale }) => {
+        const realYDomain = yExtentsCalculator
+            ? yExtentsCalculator({ plotData, xDomain, xAccessor, displayXAccessor, fullData })
+            : yDomainFromYExtents(yExtents, yScale, plotData);
+
+        const yDomainDY =
+            dy !== undefined
+                ? yScale
+                      .range()
+                      .map((each: any) => each - dy)
+                      .map(yScale.invert)
+                : yScale.domain();
+        return {
+            realYDomain,
+            yDomainDY,
+            prevYDomain: yScale.domain(),
+        };
+    });
+
+    const combine = zipper().combine(
+        (config: ChartConfig, { realYDomain, yDomainDY, prevYDomain }: (typeof yDomains)[number]): ChartConfig => {
+            const { id, padding, height, yScale, yPan, flipYScale, yPanEnabled = false } = config;
+
+            const another = cha
