@@ -76,4 +76,28 @@ function extentsWrapper<TDomain extends number | Date>(
         const realInputDomain = clampedDomain;
 
         const xScale = initialXScale.copy().domain(realInputDomain) as
-   
+            | ScaleContinuousNumeric<number, number>
+            | ScaleTime<number, number>;
+
+        let width = Math.floor(xScale(xAccessor(last(filteredData))) - xScale(xAccessor(head(filteredData))));
+
+        // prevent negative width when flipXScale
+        if (flipXScale && width < 0) {
+            width = width * -1;
+        }
+
+        let plotData: T[];
+        let domain: [number | Date, number | Date];
+
+        const chartWidth = last(xScale.range()) - head(xScale.range());
+
+        if (
+            (ignoreThresholds && filteredData.length > 1) ||
+            canShowTheseManyPeriods(width, filteredData.length, pointsPerPxThreshold, minPointsPerPxThreshold)
+        ) {
+            plotData = filteredData;
+            domain = realInputDomain;
+        } else {
+            if (chartWidth > showMaxThreshold(width, pointsPerPxThreshold) && isDefined(fallbackEnd)) {
+                plotData = filteredData;
+                const newEnd = getNewEnd(fallbackE
