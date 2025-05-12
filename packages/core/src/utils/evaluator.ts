@@ -28,4 +28,27 @@ function extentsWrapper<TDomain extends number | Date>(
         | "left"
         | "right"
         | "both"
-        | ((domain
+        | ((domain: [TDomain, TDomain], headTail: [TDomain, TDomain]) => [TDomain, TDomain]),
+    pointsPerPxThreshold: number,
+    minPointsPerPxThreshold: number,
+    flipXScale: boolean,
+) {
+    function filterData<T>(
+        data: T[],
+        inputDomain: [TDomain, TDomain],
+        xAccessor: (item: T) => TDomain,
+        initialXScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        { currentPlotData, currentDomain, fallbackStart, fallbackEnd, ignoreThresholds = false }: any = {},
+    ) {
+        if (useWholeData) {
+            return { plotData: data, domain: inputDomain };
+        }
+
+        let left: TDomain = head(inputDomain);
+        let right: TDomain = last(inputDomain);
+        let clampedDomain = inputDomain;
+
+        let filteredData = getFilteredResponse(data, left, right, xAccessor);
+        if (filteredData.length === 1 && fallbackStart !== undefined) {
+            left = fallbackStart;
+            right = getNewEnd(fallbackEnd
