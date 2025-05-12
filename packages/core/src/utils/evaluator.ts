@@ -123,4 +123,41 @@ function showMinThreshold(width: number, threshold: number) {
     return Math.max(1, Math.ceil(width * threshold));
 }
 
-function showM
+function showMaxThreshold(width: number, threshold: number) {
+    return Math.floor(width * threshold);
+}
+
+function showMax(width: number, threshold: number) {
+    return Math.floor(showMaxThreshold(width, threshold) * 0.97);
+}
+
+function getFilteredResponse<T, TAccessor extends number | Date>(
+    data: T[],
+    left: TAccessor,
+    right: TAccessor,
+    xAccessor: (item: T) => TAccessor,
+) {
+    const newLeftIndex = getClosestItemIndexes(data, left, xAccessor).left;
+    const newRightIndex = getClosestItemIndexes(data, right, xAccessor).right;
+
+    const filteredData = data.slice(newLeftIndex, newRightIndex + 1);
+
+    return filteredData;
+}
+
+export default function ({
+    xScale,
+    useWholeData,
+    clamp,
+    pointsPerPxThreshold,
+    minPointsPerPxThreshold,
+    flipXScale,
+}: any) {
+    return extentsWrapper(
+        useWholeData || isNotDefined(xScale.invert),
+        clamp,
+        pointsPerPxThreshold,
+        minPointsPerPxThreshold,
+        flipXScale,
+    );
+}
