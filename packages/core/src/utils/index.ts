@@ -125,3 +125,29 @@ export function mousePosition(
     e: React.MouseEvent,
     defaultRect?: { height: number; width: number; left: number; top: number },
 ): [number, number] {
+    const container = e.currentTarget;
+    const rect = defaultRect ?? container.getBoundingClientRect();
+    const x = e.clientX - rect.left - container.clientLeft;
+    const y = e.clientY - rect.top - container.clientTop;
+    return [Math.round(x), Math.round(y)];
+}
+
+export function clearCanvas(canvasList: CanvasRenderingContext2D[], ratio: number) {
+    canvasList.forEach((each) => {
+        each.setTransform(1, 0, 0, 1, 0, 0);
+        each.clearRect(-1, -1, each.canvas.width + 2, each.canvas.height + 2);
+        each.scale(ratio, ratio);
+    });
+}
+
+// copied from https://github.com/lodash/lodash/blob/master/mapObject.js
+export function mapObject(object = {}, iteratee = (x: any) => x) {
+    const props = Object.keys(object);
+    const result = new Array(props.length);
+
+    props.forEach((key, index) => {
+        // @ts-ignore
+        result[index] = iteratee(object[key], key, object);
+    });
+    return result;
+}
