@@ -28,4 +28,34 @@ export const path = (loc = []) => {
         while (obj != null && index < length) {
             obj = obj[key[index++]];
         }
-        return index === length ? obj : defaul
+        return index === length ? obj : defaultValue;
+    };
+};
+
+export const functor = (v: any) => {
+    return typeof v === "function" ? v : () => v;
+};
+
+export function getClosestValue(inputValue: any, currentValue: any) {
+    const values = Array.isArray(inputValue) ? inputValue : [inputValue];
+
+    const diff = values
+        .map((each) => each - currentValue)
+        .reduce((diff1, diff2) => (Math.abs(diff1) < Math.abs(diff2) ? diff1 : diff2));
+    return currentValue + diff;
+}
+
+export function d3Window(node: any) {
+    const d3win =
+        node && ((node.ownerDocument && node.ownerDocument.defaultView) || (node.document && node) || node.defaultView);
+    return d3win;
+}
+
+export const MOUSEENTER = "mouseenter.interaction";
+export const MOUSELEAVE = "mouseleave.interaction";
+export const MOUSEMOVE = "mousemove.pan";
+export const MOUSEUP = "mouseup.pan";
+export const TOUCHMOVE = "touchmove.pan";
+export const TOUCHEND = "touchend.pan touchcancel.pan";
+
+expo
