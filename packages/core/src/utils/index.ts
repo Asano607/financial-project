@@ -95,4 +95,33 @@ export function last(array: any[], accessor?: any) {
                 return value;
             }
         }
-        return undefi
+        return undefined;
+    }
+    const length = array ? array.length : 0;
+    return length ? array[length - 1] : undefined;
+}
+
+export const isDefined = <T>(d: T): d is NonNullable<T> => {
+    return d !== null && d !== undefined;
+};
+
+export function isNotDefined<T>(d: T) {
+    return !isDefined(d);
+}
+
+export function isObject(d: any) {
+    return isDefined(d) && typeof d === "object" && !Array.isArray(d);
+}
+
+export function touchPosition(touch: { clientX: number; clientY: number }, e: React.TouchEvent): [number, number] {
+    const container = e.currentTarget;
+    const rect = container.getBoundingClientRect();
+    const x = touch.clientX - rect.left - container.clientLeft;
+    const y = touch.clientY - rect.top - container.clientTop;
+    return [Math.round(x), Math.round(y)];
+}
+
+export function mousePosition(
+    e: React.MouseEvent,
+    defaultRect?: { height: number; width: number; left: number; top: number },
+): [number, number] {
