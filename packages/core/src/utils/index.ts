@@ -58,4 +58,41 @@ export const MOUSEUP = "mouseup.pan";
 export const TOUCHMOVE = "touchmove.pan";
 export const TOUCHEND = "touchend.pan touchcancel.pan";
 
-expo
+export function getTouchProps(touch: any) {
+    return {
+        pageX: touch.pageX,
+        pageY: touch.pageY,
+        clientX: touch.clientX,
+        clientY: touch.clientY,
+    };
+}
+
+export function head(array: any[], accessor?: any) {
+    if (accessor && array) {
+        let value: any;
+        // tslint:disable-next-line: prefer-for-of
+        for (let i = 0; i < array.length; i++) {
+            value = array[i];
+            if (isDefined(accessor(value))) {
+                return value;
+            }
+        }
+
+        return undefined;
+    }
+
+    return array ? array[0] : undefined;
+}
+
+export const first = head;
+
+export function last(array: any[], accessor?: any) {
+    if (accessor && array) {
+        let value;
+        for (let i = array.length - 1; i >= 0; i--) {
+            value = array[i];
+            if (isDefined(accessor(value))) {
+                return value;
+            }
+        }
+        return undefi
