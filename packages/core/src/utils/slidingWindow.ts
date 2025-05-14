@@ -42,4 +42,30 @@ interface SlidingWindow {
     sourcePath(): any;
     sourcePath(x: any): SlidingWindow;
     windowSize(): number;
-    wi
+    windowSize(windowSize: number): SlidingWindow;
+    undefinedValue(): any;
+    undefinedValue(x: any): SlidingWindow;
+}
+
+export default function () {
+    let undefinedValue: any;
+    let windowSize = 10;
+    let accumulator = noop;
+    let sourcePath: any;
+    let source: any;
+    let skipInitial = 0;
+    let misc: any;
+
+    const slidingWindow = (data: any[]) => {
+        const sourceFunction = source || path(sourcePath);
+
+        // @ts-ignore
+        const size = functor(windowSize).apply(this, arguments);
+        const windowData = data.slice(skipInitial, size + skipInitial).map(sourceFunction);
+
+        let accumulatorIdx = 0;
+        const undef = functor(undefinedValue);
+        return data.map((d, i) => {
+            if (i < skipInitial + size - 1) {
+                return undef(sourceFunction(d), i, misc);
+           
