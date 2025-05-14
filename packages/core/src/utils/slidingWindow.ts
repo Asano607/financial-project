@@ -68,4 +68,36 @@ export default function () {
         return data.map((d, i) => {
             if (i < skipInitial + size - 1) {
                 return undef(sourceFunction(d), i, misc);
-           
+            }
+            if (i >= skipInitial + size) {
+                // Treat windowData as FIFO rolling buffer
+                windowData.shift();
+                windowData.push(sourceFunction(d, i));
+            }
+
+            // @ts-ignore
+            return accumulator(windowData, i, accumulatorIdx++, misc);
+        });
+    };
+
+    slidingWindow.undefinedValue = function (x: any) {
+        if (!arguments.length) {
+            return undefinedValue;
+        }
+        undefinedValue = x;
+        return slidingWindow;
+    };
+
+    slidingWindow.windowSize = function (x: any) {
+        if (!arguments.length) {
+            return windowSize;
+        }
+        windowSize = x;
+        return slidingWindow;
+    };
+
+    slidingWindow.misc = function (x: any) {
+        if (!arguments.length) {
+            return misc;
+        }
+        
