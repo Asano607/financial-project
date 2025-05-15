@@ -21,4 +21,25 @@ export default function zipper() {
 
         const zips = new Array(m);
         for (let i = -1; ++i < m; ) {
-        
+            // tslint:disable-next-line: no-shadowed-variable
+            for (let j = -1, zip = (zips[i] = new Array(n)); ++j < n; ) {
+                zip[j] = arguments[j][i];
+            }
+
+            // @ts-ignore
+            zips[i] = combine.apply(this, zips[i]);
+        }
+        return zips;
+    }
+    function d3_zipLength(d: any[]) {
+        return d.length;
+    }
+    zip.combine = function (x: any) {
+        if (!arguments.length) {
+            return combine;
+        }
+        combine = x;
+        return zip;
+    };
+    return zip as Zip;
+}
