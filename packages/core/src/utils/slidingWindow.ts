@@ -100,4 +100,41 @@ export default function () {
         if (!arguments.length) {
             return misc;
         }
-        
+        misc = x;
+        return slidingWindow;
+    };
+
+    slidingWindow.accumulator = function (x: any) {
+        if (!arguments.length) {
+            return accumulator;
+        }
+        accumulator = x;
+        return slidingWindow;
+    };
+
+    slidingWindow.skipInitial = function (x: any) {
+        if (!arguments.length) {
+            return skipInitial;
+        }
+        skipInitial = x;
+        return slidingWindow;
+    };
+
+    slidingWindow.sourcePath = function (x: any) {
+        if (!arguments.length) {
+            return sourcePath;
+        }
+        sourcePath = x;
+        return slidingWindow;
+    };
+
+    slidingWindow.source = function (x: any) {
+        if (!arguments.length) {
+            return source;
+        }
+        source = x;
+        return slidingWindow;
+    };
+
+    return slidingWindow as SlidingWindow;
+}
