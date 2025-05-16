@@ -47,4 +47,42 @@ export default function () {
             .accumulator((values: any[]) => {
                 const tr = values[values.length - 1];
                 const atr =
-                    prevATR !== undefined ?
+                    prevATR !== undefined ? (prevATR * (windowSize - 1) + tr) / windowSize : sum(values) / windowSize;
+
+                prevATR = atr;
+                return atr;
+            });
+
+        const newData = atrAlgorithm(trueRangeAlgorithm(data));
+
+        return newData;
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize } = options;
+
+        return windowSize - 1;
+    };
+
+    calculator.options = (newOptions?: ATROptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    calculator.source = (newSource?: (d: any) => ATRSource) => {
+        if (newSource === undefined) {
+            return source;
+        }
+
+        source = newSource;
+
+        return calculator;
+    };
+
+    return calculator as ATRCalculator;
+}
