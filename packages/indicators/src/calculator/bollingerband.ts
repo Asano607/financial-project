@@ -17,4 +17,28 @@ all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A P
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+import { deviation, mean } from "d3-array";
+import { path, slidingWindow, zipper } from "../utils";
+import ema from "./ema";
+import { BollingerBand as defaultOptions } from "./defaultOptionsForComputation";
+
+export interface BollingerBandOptions {
+    readonly windowSize: number;
+    readonly sourcePath: string;
+    readonly multiplier: number;
+    readonly movingAverageType: string;
+}
+
+interface BollingerBandCalculator {
+    (data: any[]): any;
+    undefinedLength(): number;
+    options(): BollingerBandOptions;
+    options(newOptions: BollingerBandOptions): BollingerBandCalculator;
+}
