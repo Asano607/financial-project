@@ -42,3 +42,26 @@ interface BollingerBandCalculator {
     options(): BollingerBandOptions;
     options(newOptions: BollingerBandOptions): BollingerBandCalculator;
 }
+
+export default function () {
+    let options: BollingerBandOptions = defaultOptions;
+
+    const calculator = (data: any[]) => {
+        const { windowSize, multiplier, movingAverageType, sourcePath } = options;
+
+        const source = path(sourcePath);
+
+        const meanAlgorithm =
+            movingAverageType === "ema"
+                ? ema().options({ windowSize, sourcePath })
+                : slidingWindow()
+                      .windowSize(windowSize)
+                      .accumulator((values: any) => mean(values))
+                      .sourcePath(sourcePath);
+
+        const bollingerBandAlgorithm = slidingWindow()
+            .windowSize(windowSize)
+            .accumulator((values: any[]) => {
+                const avg = values[values.length - 1].mean;
+                const stdDev = deviation<any>(values, (each) => source(each.datum));
+                if (stdDev === un
