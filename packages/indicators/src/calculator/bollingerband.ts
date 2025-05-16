@@ -64,4 +64,39 @@ export default function () {
             .accumulator((values: any[]) => {
                 const avg = values[values.length - 1].mean;
                 const stdDev = deviation<any>(values, (each) => source(each.datum));
-                if (stdDev === un
+                if (stdDev === undefined) {
+                    return undefined;
+                }
+
+                return {
+                    top: avg + multiplier * stdDev,
+                    middle: avg,
+                    bottom: avg - multiplier * stdDev,
+                };
+            });
+
+        const zip = zipper().combine((datum: any, meanValue: number) => ({ datum, mean: meanValue }));
+
+        const tuples = zip(data, meanAlgorithm(data));
+
+        return bollingerBandAlgorithm(tuples);
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize } = options;
+
+        return windowSize - 1;
+    };
+
+    calculator.options = (newOptions?: BollingerBandOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator as BollingerBandCalculator;
+}
