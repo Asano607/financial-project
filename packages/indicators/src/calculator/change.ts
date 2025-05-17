@@ -23,4 +23,31 @@ export default function () {
 
         const algo = slidingWindow()
             .windowSize(2)
-  
+            .sourcePath(sourcePath)
+            .accumulator(([prev, curr]: any) => {
+                const absoluteChange = curr - prev;
+                const percentChange = (absoluteChange * 100) / prev;
+                return { absoluteChange, percentChange };
+            });
+
+        const newData = algo(data);
+
+        return newData;
+    };
+
+    calculator.undefinedLength = () => {
+        return 1;
+    };
+
+    calculator.options = (newOptions?: ChangeOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator as ChangeCalculator;
+}
