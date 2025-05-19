@@ -28,4 +28,40 @@ export default function () {
             atrCalculator(data);
             reversalThreshold = (d: any) => d["atr" + windowSize];
         } else {
-        
+            reversalThreshold = functor(reversal);
+        }
+
+        const kagiData: any[] = [];
+
+        let prevPeak: any;
+        let prevTrough: any;
+        let direction: any;
+
+        let line: {
+            added?: any;
+            date?: any;
+            from?: any;
+            to?: any;
+            open?: number;
+            high?: number;
+            low?: number;
+            close?: number;
+            current?: any;
+            changePoint?: any;
+            changeTo?: any;
+            volume?: number;
+            reverseAt?: any;
+            startAs?: any;
+            startOfYear?: any;
+            startOfQuarter?: any;
+            startOfMonth?: any;
+            startOfWeek?: any;
+        } = {};
+
+        data.forEach(function (d) {
+            if (line.from === undefined) {
+                dateMutator(line, dateAccessor(d));
+                line.from = dateAccessor(d);
+
+                if (!line.open) {
+                    line.ope
