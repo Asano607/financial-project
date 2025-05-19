@@ -37,4 +37,41 @@ export const Compare = {
 
 export const ElderRay = {
     windowSize: 13,
-    // source: d =
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close", // "high", "low", "open", "close"
+    movingAverageType: "sma",
+};
+
+export const ElderImpulse = {
+    sourcePath: "close", // "high", "low", "open", "close"
+};
+
+export const SAR = {
+    accelerationFactor: 0.02,
+    maxAccelerationFactor: 0.2,
+};
+
+export const MACD = {
+    fast: 12,
+    slow: 26,
+    signal: 9,
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close",
+};
+
+export const FullStochasticOscillator = {
+    windowSize: 12,
+    kWindowSize: 3,
+    dWindowSize: 3,
+};
+
+export const RSI = {
+    windowSize: 14,
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close", // "high", "low", "open", "close"
+};
+
+export const EMA = {
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close",
+    wind
