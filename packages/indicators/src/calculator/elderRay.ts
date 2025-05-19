@@ -54,4 +54,37 @@ export default function () {
             const datum = d[0];
             const meanValue = d[1];
 
-            const bullPower = meanValue !== undefined ? ohlc(datum).hig
+            const bullPower = meanValue !== undefined ? ohlc(datum).high - meanValue : undefined;
+            const bearPower = meanValue !== undefined ? ohlc(datum).low - meanValue : undefined;
+            return { bullPower, bearPower };
+        });
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize } = options;
+
+        return windowSize - 1;
+    };
+
+    calculator.ohlc = (ohlcAccessor?: (d: any) => any) => {
+        if (ohlcAccessor === undefined) {
+            return ohlc;
+        }
+
+        ohlc = ohlcAccessor;
+
+        return calculator;
+    };
+
+    calculator.options = (newOptions?: ElderRayOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
