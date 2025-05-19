@@ -17,4 +17,27 @@ export default function () {
         const volume = path(volumePath);
 
         const forceIndexCalulator = slidingWindow()
-     
+            .windowSize(2)
+            .accumulator(([prev, curr]: any) => (source(curr) - source(prev)) * volume(curr));
+
+        const forceIndex = forceIndexCalulator(data);
+
+        return forceIndex;
+    };
+
+    calculator.undefinedLength = () => {
+        return 2;
+    };
+
+    calculator.options = (newOptions?: ForceIndexOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
