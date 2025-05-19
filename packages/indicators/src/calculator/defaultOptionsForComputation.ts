@@ -74,4 +74,43 @@ export const RSI = {
 export const EMA = {
     // source: d => d.close, // "high", "low", "open", "close"
     sourcePath: "close",
-    wind
+    windowSize: 10,
+};
+
+export const SMA = {
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close",
+    windowSize: 10,
+};
+
+export const WMA = {
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close",
+    windowSize: 10,
+};
+
+export const TMA = {
+    // source: d => d.close, // "high", "low", "open", "close"
+    sourcePath: "close",
+    windowSize: 10,
+};
+
+export const Kagi = {
+    reversalType: "ATR", // "ATR", "FIXED"
+    windowSize: 14,
+    reversal: 2,
+    sourcePath: "close", // "high", "low", "open", "close"
+};
+
+export const Renko = {
+    reversalType: "ATR", // "ATR", "FIXED"
+    windowSize: 14,
+    fixedBrickSize: 2,
+    sourcePath: "high/low", // "close", "high/low"
+};
+
+export const PointAndFigure = {
+    boxSize: 0.5,
+    reversal: 3,
+    sourcePath: "high/low", // "close", "high/low"
+};
