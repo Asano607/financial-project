@@ -13,4 +13,26 @@ export default function () {
                 },
             )
             .accumulator(([prev, now]: any) => {
-                const { date, volume }
+                const { date, volume } = now;
+                const close = (now.open + now.high + now.low + now.close) / 4;
+                const open = (prev.open + prev.close) / 2;
+                const high = Math.max(open, now.high, close);
+                const low = Math.min(open, now.low, close);
+                return { date, open, high, low, close, volume };
+            });
+
+        return algorithm(data);
+    };
+
+    calculator.source = (newSource?: any) => {
+        if (newSource === undefined) {
+            return source;
+        }
+
+        source = newSource;
+
+        return calculator;
+    };
+
+    return calculator;
+}
