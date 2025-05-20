@@ -137,4 +137,23 @@ export default function () {
                     // A yang line forms when a Kagi line breaks above the prior peak
                     line.changePoint = prevPeak;
                     if (line.startAs !== "yang") {
-                  
+                        line.changeTo = "yang";
+                        // line.startAs = "yin";
+                    }
+                }
+            } else if (
+                // @ts-ignore
+                (line.close >= line.open /* going up */ &&
+                    priceMovement < 0 /* and moving in other direction */ &&
+                    Math.abs(priceMovement) > reversalThreshold(d)) /* and the movement is big enough for reversal */ ||
+                // @ts-ignore
+                (line.close < line.open /* going down */ &&
+                    priceMovement > 0 /* and moving in other direction */ &&
+                    /* and the movement is big enough for reversal */
+                    Math.abs(priceMovement) > reversalThreshold(d))
+            ) {
+                // reverse direction
+                const nextLineOpen = line.close;
+
+                // @ts-ignore
+                direction = (line.close - line.open) / Math.abs(line.close - line.open
