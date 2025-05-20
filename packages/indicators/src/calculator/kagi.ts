@@ -117,4 +117,24 @@ export default function () {
                 // @ts-ignore
                 (line.close >= line.open /* going up */ && priceMovement > 0) /* and moving in same direction */ ||
                 // @ts-ignore
-                (line.close < line.open /* going down */ && priceMovement < 0)
+                (line.close < line.open /* going down */ && priceMovement < 0) /* and moving in same direction */
+            ) {
+                line.close = source(d);
+                // @ts-ignore
+                if (prevTrough && line.close < prevTrough) {
+                    // going below the prevTrough, so change from yang to yin
+                    // A yin line forms when a Kagi line breaks below the prior trough.
+                    line.changePoint = prevTrough;
+                    if (line.startAs !== "yin") {
+                        line.changeTo = "yin";
+                        // line.startAs = "yang";
+                    }
+                }
+
+                // @ts-ignore
+                if (prevPeak && line.close > prevPeak) {
+                    // going above the prevPeak, so change from yin to yang
+                    // A yang line forms when a Kagi line breaks above the prior peak
+                    line.changePoint = prevPeak;
+                    if (line.startAs !== "yang") {
+                  
