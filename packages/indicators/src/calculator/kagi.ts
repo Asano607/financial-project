@@ -64,4 +64,33 @@ export default function () {
                 line.from = dateAccessor(d);
 
                 if (!line.open) {
-                    line.ope
+                    line.open = d.open;
+                }
+                line.high = d.high;
+                line.low = d.low;
+                if (!line.close) {
+                    line.close = source(d);
+                }
+                line.startOfYear = d.startOfYear;
+                line.startOfQuarter = d.startOfQuarter;
+                line.startOfMonth = d.startOfMonth;
+                line.startOfWeek = d.startOfWeek;
+            }
+
+            if (!line.startOfYear) {
+                line.startOfYear = d.startOfYear;
+                if (line.startOfYear) {
+                    line.date = d.date;
+                }
+            }
+
+            if (!line.startOfQuarter) {
+                line.startOfQuarter = d.startOfQuarter;
+                if (line.startOfQuarter && !line.startOfYear) {
+                    line.date = d.date;
+                }
+            }
+
+            if (!line.startOfMonth) {
+                line.startOfMonth = d.startOfMonth;
+            
