@@ -93,4 +93,28 @@ export default function () {
 
             if (!line.startOfMonth) {
                 line.startOfMonth = d.startOfMonth;
-            
+                if (line.startOfMonth && !line.startOfQuarter) {
+                    line.date = d.date;
+                }
+            }
+            if (!line.startOfWeek) {
+                line.startOfWeek = d.startOfWeek;
+                if (line.startOfWeek && !line.startOfMonth) {
+                    line.date = d.date;
+                }
+            }
+            line.volume = (line.volume || 0) + d.volume;
+            // @ts-ignore
+            line.high = Math.max(line.high, d.high);
+            // @ts-ignore
+            line.low = Math.min(line.low, d.low);
+            line.to = dateAccessor(d);
+
+            // @ts-ignore
+            const priceMovement = source(d) - line.close;
+
+            if (
+                // @ts-ignore
+                (line.close >= line.open /* going up */ && priceMovement > 0) /* and moving in same direction */ ||
+                // @ts-ignore
+                (line.close < line.open /* going down */ && priceMovement < 0)
