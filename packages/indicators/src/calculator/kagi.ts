@@ -180,4 +180,28 @@ export default function () {
                         nextChangeTo = "yin";
                     }
                 }
-                if (line.st
+                if (line.startAs === undefined) {
+                    line.startAs = direction > 0 ? "yang" : "yin";
+                }
+
+                const startAs = line.changeTo || line.startAs;
+                line.added = true;
+                kagiData.push(line);
+                direction = -1 * direction; // direction is reversed
+
+                line = { ...line };
+                line.open = nextLineOpen;
+                line.close = source(d);
+                line.startAs = startAs;
+                line.changePoint = nextChangePoint;
+                line.changeTo = nextChangeTo;
+                line.added = false;
+                line.from = undefined;
+                line.volume = 0;
+            } else {
+                // console.log("MOVING IN REV DIR BUT..", line.open, line.close, source(d));
+            }
+            line.current = source(d);
+            // @ts-ignore
+            let dir = line.close - line.open;
+            dir = dir === 0 ? 1 : dir 
