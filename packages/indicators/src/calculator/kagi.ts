@@ -204,4 +204,46 @@ export default function () {
             line.current = source(d);
             // @ts-ignore
             let dir = line.close - line.open;
-            dir = dir === 0 ? 1 : dir 
+            dir = dir === 0 ? 1 : dir / Math.abs(dir);
+            // @ts-ignore
+            line.reverseAt = dir > 0 ? line.close - reversalThreshold(d) : line.open - reversalThreshold(d);
+        });
+        if (!line.added) {
+            kagiData.push(line);
+        }
+
+        return kagiData;
+    };
+
+    calculator.options = (newOptions?: any) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    calculator.dateMutator = (newDateMutator?: any) => {
+        if (newDateMutator === undefined) {
+            return dateMutator;
+        }
+
+        dateMutator = newDateMutator;
+
+        return calculator;
+    };
+
+    calculator.dateAccessor = (newDateAccessor?: any) => {
+        if (newDateAccessor === undefined) {
+            return dateAccessor;
+        }
+
+        dateAccessor = newDateAccessor;
+
+        return calculator;
+    };
+
+    return calculator;
+}
