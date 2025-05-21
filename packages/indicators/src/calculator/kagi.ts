@@ -156,4 +156,28 @@ export default function () {
                 const nextLineOpen = line.close;
 
                 // @ts-ignore
-                direction = (line.close - line.open) / Math.abs(line.close - line.open
+                direction = (line.close - line.open) / Math.abs(line.close - line.open);
+
+                let nextChangePoint;
+                let nextChangeTo;
+                if (direction < 0 /* if direction so far has been -ve*/) {
+                    // compare with line.close becomes prevTrough
+                    if (prevPeak === undefined) {
+                        prevPeak = line.open;
+                    }
+                    prevTrough = line.close;
+                    if (source(d) > prevPeak) {
+                        nextChangePoint = prevPeak;
+                        nextChangeTo = "yang";
+                    }
+                } else {
+                    if (prevTrough === undefined) {
+                        prevTrough = line.open;
+                    }
+                    prevPeak = line.close;
+                    if (source(d) < prevTrough) {
+                        nextChangePoint = prevTrough;
+                        nextChangeTo = "yin";
+                    }
+                }
+                if (line.st
