@@ -18,4 +18,37 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CL
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+import { zip } from "d3-array";
+import { MACD as defaultOptions } from "./defaultOptionsForComputation";
+import ema from "./ema";
+
+export interface MACDOptions {
+    readonly fast: number;
+    readonly slow: number;
+    readonly signal: number;
+    readonly sourcePath?: string;
+}
+
+interface MACDCalculator {
+    (data: any[]): {
+        macd: number | undefined;
+        signal: number | undefined;
+        divergence: number | undefined;
+    }[];
+    undefinedLength(): number;
+    options(): MACDOptions;
+    options(newOptions: MACDOptions): MACDCalculator;
+}
+
+export default function () {
+    let options: MACDOptions = defaultOptions;
+
+    const calculator = (data: any[]) => {
+        const { fast, slow, signal, sourcePath } = options;
+
+        const fastEMA = ema().options({ windowSize: fast, 
