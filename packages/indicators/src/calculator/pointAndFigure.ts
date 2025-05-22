@@ -27,4 +27,28 @@ function updateColumns(columnData: any, dateAccessor: any, dateMutator: any) {
             }
             d.close = eachBox.close;
             d.high = Math.max(d.open, d.close);
-            d.low = Mat
+            d.low = Math.min(d.open, d.close);
+
+            if (d.fromDate === undefined) {
+                d.fromDate = eachBox.fromDate;
+            }
+            if (d.date === undefined) {
+                d.date = eachBox.date;
+            }
+            d.toDate = eachBox.toDate;
+
+            if (eachBox.startOfYear) {
+                d.startOfYear = d.startOfYear || eachBox.startOfYear;
+                d.startOfQuarter = eachBox.startOfQuarter;
+                d.startOfMonth = eachBox.startOfMonth;
+                d.startOfWeek = eachBox.startOfWeek;
+
+                dateMutator(d, dateAccessor(eachBox));
+            }
+            if (d.startOfQuarter !== true && eachBox.startOfQuarter) {
+                d.startOfQuarter = eachBox.startOfQuarter;
+                d.startOfMonth = eachBox.startOfMonth;
+                d.startOfWeek = eachBox.startOfWeek;
+                dateMutator(d, dateAccessor(eachBox));
+            }
+            if (d.startOfMonth !== true && eachBox.startOfMont
