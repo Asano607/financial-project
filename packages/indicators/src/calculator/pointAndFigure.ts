@@ -51,4 +51,34 @@ function updateColumns(columnData: any, dateAccessor: any, dateMutator: any) {
                 d.startOfWeek = eachBox.startOfWeek;
                 dateMutator(d, dateAccessor(eachBox));
             }
-            if (d.startOfMonth !== true && eachBox.startOfMont
+            if (d.startOfMonth !== true && eachBox.startOfMonth) {
+                d.startOfMonth = eachBox.startOfMonth;
+                d.startOfWeek = eachBox.startOfWeek;
+                dateMutator(d, dateAccessor(eachBox));
+            }
+            if (d.startOfWeek !== true && eachBox.startOfWeek) {
+                d.startOfWeek = eachBox.startOfWeek;
+                dateMutator(d, dateAccessor(eachBox));
+            }
+        });
+    });
+
+    return columnData;
+}
+
+export default function () {
+    let options = defaultOptions;
+    let dateAccessor = (d: any) => d.date;
+    let dateMutator = (d: any, date: any) => {
+        d.date = date;
+    };
+
+    const calculator = (rawData: any[]) => {
+        const { reversal, boxSize, sourcePath } = options;
+
+        const source =
+            // eslint-disable-next-line prettier/prettier
+            sourcePath === "high/low" ? ((d: any) => ({ high: d.high, low: d.low })) : ((d: any) => ({ high: d.close, low: d.close }));
+
+        const pricingMethod = source;
+        const col
