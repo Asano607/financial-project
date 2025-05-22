@@ -132,4 +132,24 @@ export default function () {
                 const upwardMovement = Math.max(pricingMethod(d).high - column.open, 0); // upward movement
                 const downwardMovement = Math.abs(Math.min(column.open - pricingMethod(d).low, 0)); // downward movement
                 column.direction = upwardMovement > downwardMovement ? 1 : -1;
-                if (boxSize * reversal < upwardMovement || boxSize * reversal < downwardMovement) 
+                if (boxSize * reversal < upwardMovement || boxSize * reversal < downwardMovement) {
+                    // enough movement to trigger a reversal
+                    box.toDate = dateAccessor(d);
+                    box.open = column.open;
+                    const noOfBoxes =
+                        column.direction > 0
+                            ? Math.floor(upwardMovement / boxSize)
+                            : Math.floor(downwardMovement / boxSize);
+                    for (let i = 0; i < noOfBoxes; i++) {
+                        // @ts-ignore
+                        box.close = box.open + column.direction * boxSize;
+                        // @ts-ignore
+                        const prevBoxClose = box.close;
+                        column.boxes.push(box);
+                        box = createBox(box, dateAccessor, dateMutator);
+                        // box = cloneMe(box);
+                        box.open = prevBoxClose;
+                    }
+                    box.fromDate = dateAccessor(d);
+                    // @ts-ignore
+          
