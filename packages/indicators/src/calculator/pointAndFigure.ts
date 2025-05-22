@@ -81,4 +81,38 @@ export default function () {
             sourcePath === "high/low" ? ((d: any) => ({ high: d.high, low: d.low })) : ((d: any) => ({ high: d.close, low: d.close }));
 
         const pricingMethod = source;
-        const col
+        const columnData: any[] = [];
+
+        // @ts-ignore
+        let column: {
+            boxes: any[];
+            direction: any;
+            open: number;
+            close?: number;
+        } = {
+            boxes: [],
+            open: rawData[0].open,
+        };
+        let box = createBox(rawData[0], dateAccessor, dateMutator);
+
+        columnData.push(column);
+
+        rawData.forEach(function (d) {
+            // @ts-ignore
+            column.volume = (column.volume || 0) + d.volume;
+
+            if (!box.startOfYear) {
+                box.startOfYear = d.startOfYear;
+                if (box.startOfYear) {
+                    dateMutator(box, dateAccessor(d));
+                }
+            }
+
+            if (!box.startOfYear && !box.startOfQuarter) {
+                box.startOfQuarter = d.startOfQuarter;
+                if (box.startOfQuarter && !box.startOfYear) {
+                    dateMutator(box, dateAccessor(d));
+                }
+            }
+
+            if 
