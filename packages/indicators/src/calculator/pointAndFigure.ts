@@ -115,4 +115,21 @@ export default function () {
                 }
             }
 
-            if 
+            if (!box.startOfQuarter && !box.startOfMonth) {
+                box.startOfMonth = d.startOfMonth;
+                if (box.startOfMonth && !box.startOfQuarter) {
+                    dateMutator(box, dateAccessor(d));
+                }
+            }
+            if (!box.startOfMonth && !box.startOfWeek) {
+                box.startOfWeek = d.startOfWeek;
+                if (box.startOfWeek && !box.startOfMonth) {
+                    dateMutator(box, dateAccessor(d));
+                }
+            }
+
+            if (columnData.length === 1 && column.boxes.length === 0) {
+                const upwardMovement = Math.max(pricingMethod(d).high - column.open, 0); // upward movement
+                const downwardMovement = Math.abs(Math.min(column.open - pricingMethod(d).low, 0)); // downward movement
+                column.direction = upwardMovement > downwardMovement ? 1 : -1;
+                if (boxSize * reversal < upwardMovement || boxSize * reversal < downwardMovement) 
