@@ -171,4 +171,21 @@ export default function () {
                     // @ts-ignore
                     const prevBoxClose = box.close;
                     column.boxes.push(box);
-    
+                    box = createBox(d, dateAccessor, dateMutator);
+                    box.open = prevBoxClose;
+                    box.fromDate = dateAccessor(d);
+                    dateMutator(box, dateAccessor(d));
+                } else if (
+                    /* rising column and there is downward movement to trigger a reversal */
+                    (column.direction > 0 && downwardMovement > boxSize * reversal) ||
+                    /* falling column and there is downward movement to trigger a reversal */
+                    (column.direction < 0 && upwardMovement > boxSize * reversal)
+                ) {
+                    // reversal
+
+                    box.open = box.open + -1 * column.direction * boxSize;
+                    box.toDate = dateAccessor(d);
+                    // box.displayDate = d.displayDate;
+                    dateMutator(box, dateAccessor(d));
+                    // box.startOfYear = d.startOfYear;
+                    // box.startOf
