@@ -152,4 +152,23 @@ export default function () {
                     }
                     box.fromDate = dateAccessor(d);
                     // @ts-ignore
-          
+                    box.date = dateAccessor(d);
+                }
+            } else {
+                // one or more boxes already formed in the current column
+                const upwardMovement = Math.max(pricingMethod(d).high - box.open, 0); // upward movement
+                const downwardMovement = Math.abs(Math.min(pricingMethod(d).low - box.open, 0)); // downward movement
+
+                if (
+                    (column.direction > 0 && upwardMovement > boxSize) /* rising column AND box can be formed */ ||
+                    (column.direction < 0 && downwardMovement > boxSize) /* falling column AND box can be formed */
+                ) {
+                    // form another box
+                    // @ts-ignore
+                    box.close = box.open + column.direction * boxSize;
+                    box.toDate = dateAccessor(d);
+
+                    // @ts-ignore
+                    const prevBoxClose = box.close;
+                    column.boxes.push(box);
+    
