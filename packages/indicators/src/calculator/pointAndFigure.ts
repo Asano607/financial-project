@@ -208,4 +208,48 @@ export default function () {
                         // @ts-ignore
                         const prevBoxClose = box.close;
                         column.boxes.push(box);
-                        box = createBox
+                        box = createBox(d, dateAccessor, dateMutator);
+                        box.open = prevBoxClose;
+                    }
+
+                    columnData.push(column);
+                }
+            }
+        });
+        updateColumns(columnData, dateAccessor, dateMutator);
+
+        return columnData;
+    };
+
+    calculator.options = (newOptions?: any) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    calculator.dateMutator = (newDateMutator?: any) => {
+        if (newDateMutator === undefined) {
+            return dateMutator;
+        }
+
+        dateMutator = newDateMutator;
+
+        return calculator;
+    };
+
+    calculator.dateAccessor = (newDateAccessor?: any) => {
+        if (newDateAccessor === undefined) {
+            return dateAccessor;
+        }
+
+        dateAccessor = newDateAccessor;
+
+        return calculator;
+    };
+
+    return calculator;
+}
