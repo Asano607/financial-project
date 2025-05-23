@@ -188,4 +188,24 @@ export default function () {
                     // box.displayDate = d.displayDate;
                     dateMutator(box, dateAccessor(d));
                     // box.startOfYear = d.startOfYear;
-                    // box.startOf
+                    // box.startOfQuarter = d.startOfQuarter;
+                    // box.startOfMonth = d.startOfMonth;
+                    // box.startOfWeek = d.startOfWeek;
+                    // var idx = index + 1;
+                    column = {
+                        boxes: [],
+                        // @ts-ignore
+                        volume: 0,
+                        direction: -1 * column.direction,
+                    };
+                    const noOfBoxes =
+                        column.direction > 0
+                            ? Math.floor(upwardMovement / boxSize)
+                            : Math.floor(downwardMovement / boxSize);
+                    for (let i = 0; i < noOfBoxes; i++) {
+                        // @ts-ignore
+                        box.close = box.open + column.direction * boxSize;
+                        // @ts-ignore
+                        const prevBoxClose = box.close;
+                        column.boxes.push(box);
+                        box = createBox
