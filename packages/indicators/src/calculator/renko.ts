@@ -86,4 +86,32 @@ export default function () {
             const prevCloseToLow = prevBrickClose - pricingMethod(d).low;
             const prevOpenToHigh = prevBrickOpen - pricingMethod(d).high;
             const prevOpenToLow = prevBrickOpen - pricingMethod(d).low;
-            const price
+            const priceMovement = Math.min(
+                Math.abs(prevCloseToHigh),
+                Math.abs(prevCloseToLow),
+                Math.abs(prevOpenToHigh),
+                Math.abs(prevOpenToLow),
+            );
+
+            // @ts-ignore
+            brick.high = Math.max(brick.high, d.high);
+            // @ts-ignore
+            brick.low = Math.min(brick.low, d.low);
+
+            if (!brick.startOfYear) {
+                brick.startOfYear = d.startOfYear;
+                if (brick.startOfYear) {
+                    dateMutator(brick, dateAccessor(d));
+                }
+            }
+
+            if (!brick.startOfQuarter) {
+                brick.startOfQuarter = d.startOfQuarter;
+                if (brick.startOfQuarter && !brick.startOfYear) {
+                    dateMutator(brick, dateAccessor(d));
+                }
+            }
+
+            if (!brick.startOfMonth) {
+                brick.startOfMonth = d.startOfMonth;
+                if (brick.startOfMonth && !b
