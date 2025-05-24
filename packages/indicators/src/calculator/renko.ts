@@ -27,4 +27,40 @@ export default function () {
             const atrCalculator = merge()
                 .algorithm(atrAlgorithm)
                 .merge((d: any, c: any) => {
-                    d["atr" + win
+                    d["atr" + windowSize] = c;
+                });
+
+            atrCalculator(rawData);
+            brickSize = (d: any) => d["atr" + windowSize];
+        } else {
+            brickSize = functor(fixedBrickSize);
+        }
+
+        const renkoData: any[] = [];
+
+        let index = 0;
+        let prevBrickClose = rawData[index].open;
+        let prevBrickOpen = rawData[index].open;
+        let brick: {
+            added?: any;
+            date?: any;
+            direction?: any;
+            from?: any;
+            fromDate?: any;
+            to?: any;
+            toDate?: any;
+            open?: number;
+            high?: number;
+            low?: number;
+            close?: number;
+            fullyFormed?: any;
+            current?: any;
+            changePoint?: any;
+            changeTo?: any;
+            volume?: number;
+            reverseAt?: any;
+            startAs?: any;
+            startOfYear?: any;
+            startOfQuarter?: any;
+            startOfMonth?: any;
+  
