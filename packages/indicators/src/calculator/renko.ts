@@ -114,4 +114,29 @@ export default function () {
 
             if (!brick.startOfMonth) {
                 brick.startOfMonth = d.startOfMonth;
-                if (brick.startOfMonth && !b
+                if (brick.startOfMonth && !brick.startOfQuarter) {
+                    dateMutator(brick, dateAccessor(d));
+                }
+            }
+            if (!brick.startOfWeek) {
+                brick.startOfWeek = d.startOfWeek;
+                if (brick.startOfWeek && !brick.startOfMonth) {
+                    dateMutator(brick, dateAccessor(d));
+                }
+            }
+
+            if (brickSize(d)) {
+                const noOfBricks = Math.floor(priceMovement / brickSize(d));
+
+                brick.open =
+                    Math.abs(prevCloseToHigh) < Math.abs(prevOpenToHigh) ||
+                    Math.abs(prevCloseToLow) < Math.abs(prevOpenToLow)
+                        ? prevBrickClose
+                        : prevBrickOpen;
+
+                if (noOfBricks >= 1) {
+                    let j = 0;
+                    for (j = 0; j < noOfBricks; j++) {
+                        brick.close =
+                            // @ts-ignore
+                            brick.open < prici
