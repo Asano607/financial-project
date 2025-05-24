@@ -63,4 +63,27 @@ export default function () {
             startOfYear?: any;
             startOfQuarter?: any;
             startOfMonth?: any;
-  
+            startOfWeek?: any;
+        } = {};
+        let direction = 0;
+
+        rawData.forEach(function (d, idx) {
+            if (brick.from === undefined) {
+                brick.high = d.high;
+                brick.low = d.low;
+                brick.startOfYear = d.startOfYear;
+                brick.startOfQuarter = d.startOfQuarter;
+                brick.startOfMonth = d.startOfMonth;
+                brick.startOfWeek = d.startOfWeek;
+
+                brick.from = idx;
+                brick.fromDate = dateAccessor(d);
+                dateMutator(brick, dateAccessor(d));
+            }
+            brick.volume = (brick.volume || 0) + d.volume;
+
+            const prevCloseToHigh = prevBrickClose - pricingMethod(d).high;
+            const prevCloseToLow = prevBrickClose - pricingMethod(d).low;
+            const prevOpenToHigh = prevBrickOpen - pricingMethod(d).high;
+            const prevOpenToLow = prevBrickOpen - pricingMethod(d).low;
+            const price
