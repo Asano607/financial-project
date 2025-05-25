@@ -139,4 +139,24 @@ export default function () {
                     for (j = 0; j < noOfBricks; j++) {
                         brick.close =
                             // @ts-ignore
-                            brick.open < prici
+                            brick.open < pricingMethod(d).high
+                                ? // if brick open is less than current price it means it is green/hollow brick
+                                  brick.open + brickSize(d)
+                                : // @ts-ignore
+                                  brick.open - brickSize(d);
+                        // @ts-ignore
+                        direction = brick.close > brick.open ? 1 : -1;
+                        brick.direction = direction;
+                        brick.to = idx;
+                        brick.toDate = dateAccessor(d);
+                        // brick.diff = brick.open - brick.close;
+                        // brick.atr = d.atr;
+                        brick.fullyFormed = true;
+                        renkoData.push(brick);
+
+                        prevBrickClose = brick.close;
+                        prevBrickOpen = brick.open;
+
+                        const newBrick = {
+                            high: brick.high,
+              
