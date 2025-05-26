@@ -179,4 +179,46 @@ export default function () {
                     if (idx === rawData.length - 1) {
                         brick.close = direction > 0 ? pricingMethod(d).high : pricingMethod(d).low;
                         brick.to = idx;
-                        br
+                        brick.toDate = dateAccessor(d);
+                        dateMutator(brick, dateAccessor(d));
+                        brick.fullyFormed = false;
+                        renkoData.push(brick);
+                    }
+                }
+            }
+        });
+        return renkoData;
+    };
+
+    calculator.options = (newOptions?: any) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    calculator.dateMutator = (newDateMutator?: any) => {
+        if (newDateMutator === undefined) {
+            return dateMutator;
+        }
+
+        dateMutator = newDateMutator;
+
+        return calculator;
+    };
+
+    calculator.dateAccessor = (newDateAccessor?: any) => {
+        if (newDateAccessor === undefined) {
+            return dateAccessor;
+        }
+
+        dateAccessor = newDateAccessor;
+
+        return calculator;
+    };
+
+    return calculator;
+}
