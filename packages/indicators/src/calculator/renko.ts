@@ -159,4 +159,24 @@ export default function () {
 
                         const newBrick = {
                             high: brick.high,
-              
+                            low: brick.low,
+                            open: brick.close,
+                            startOfYear: false,
+                            startOfMonth: false,
+                            startOfQuarter: false,
+                            startOfWeek: false,
+                        };
+                        brick = newBrick;
+                        brick.from = idx;
+                        brick.fromDate = dateAccessor(d);
+                        // indexMutator(brick, index + j);
+                        dateMutator(brick, dateAccessor(d));
+                        brick.volume = (brick.volume || 0) + d.volume;
+                    }
+                    index = index + j - 1;
+                    brick = {};
+                } else {
+                    if (idx === rawData.length - 1) {
+                        brick.close = direction > 0 ? pricingMethod(d).high : pricingMethod(d).low;
+                        brick.to = idx;
+                        br
