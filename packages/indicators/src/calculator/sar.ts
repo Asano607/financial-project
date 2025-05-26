@@ -78,4 +78,40 @@ export default function () {
                               af: accelerationFactor,
                               fallingEp: now.low,
                               risingEp: now.high,
-                  
+                              fallingSar: Math.max(prev.risingEp, now.high),
+                              risingSar: Math.min(prev.fallingEp, now.low),
+                          };
+
+                const { date, high, low } = now;
+
+                return {
+                    date,
+                    high,
+                    low,
+                    ...current,
+                    use,
+                    sar: use === "falling" ? current.fallingSar : current.risingSar,
+                };
+            });
+
+        const calculatedData = algorithm(data).map((d: any) => d.sar);
+
+        return calculatedData;
+    };
+
+    calculator.undefinedLength = () => {
+        return 1;
+    };
+
+    calculator.options = (newOptions?: SAROptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
