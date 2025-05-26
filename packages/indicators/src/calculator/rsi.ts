@@ -74,4 +74,41 @@ export default function () {
                 return rsi;
             });
 
-        const gainsAndLossesCalculator = slid
+        const gainsAndLossesCalculator = slidingWindow()
+            .windowSize(2)
+            .undefinedValue(() => [0, 0])
+            .accumulator((tuple: any) => {
+                const prev = tuple[0];
+                const now = tuple[1];
+                const change = source(now) - source(prev);
+                return {
+                    gain: Math.max(change, 0),
+                    loss: Math.abs(Math.min(change, 0)),
+                };
+            });
+
+        const gainsAndLosses = gainsAndLossesCalculator(data);
+
+        const rsiData = rsiAlgorithm(gainsAndLosses);
+
+        return rsiData;
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize } = options;
+
+        return windowSize - 1;
+    };
+
+    calculator.options = (newOptions?: RSIOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
