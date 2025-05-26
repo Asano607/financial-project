@@ -56,3 +56,26 @@ export default function () {
                     prev.use !== undefined
                         ? prev.use === "rising"
                             ? risingSar > now.low
+                                ? "falling"
+                                : "rising"
+                            : fallingSar < now.high
+                            ? "rising"
+                            : "falling"
+                        : risingSar > now.low
+                        ? "falling"
+                        : "rising";
+
+                const current =
+                    prev.use === use
+                        ? {
+                              af: Math.min(maxAccelerationFactor, prev.af + accelerationFactor),
+                              fallingEp,
+                              risingEp,
+                              fallingSar,
+                              risingSar,
+                          }
+                        : {
+                              af: accelerationFactor,
+                              fallingEp: now.low,
+                              risingEp: now.high,
+                  
