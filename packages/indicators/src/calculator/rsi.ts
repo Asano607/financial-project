@@ -48,4 +48,30 @@ export default function () {
             .windowSize(windowSize)
             .accumulator((values: any[]) => {
                 const avgGain =
-                 
+                    prevAvgGain !== undefined
+                        ? (prevAvgGain * (windowSize - 1) + values[values.length - 1].gain) / windowSize
+                        : mean<any>(values, (each) => each.gain);
+
+                if (avgGain === undefined) {
+                    return undefined;
+                }
+
+                const avgLoss =
+                    prevAvgLoss !== undefined
+                        ? (prevAvgLoss * (windowSize - 1) + values[values.length - 1].loss) / windowSize
+                        : mean<any>(values, (each) => each.loss);
+
+                if (avgLoss === undefined) {
+                    return undefined;
+                }
+
+                const relativeStrength = avgGain / avgLoss;
+                const rsi = 100 - 100 / (1 + relativeStrength);
+
+                prevAvgGain = avgGain;
+                prevAvgLoss = avgLoss;
+
+                return rsi;
+            });
+
+        const gainsAndLossesCalculator = slid
