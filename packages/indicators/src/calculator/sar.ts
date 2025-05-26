@@ -30,4 +30,29 @@ export default function () {
 
         const algorithm = mappedSlidingWindow()
             .windowSize(2)
-          
+            // @ts-ignore
+            .undefinedValue(({ high, low }) => {
+                return {
+                    risingSar: low,
+                    risingEp: high,
+                    fallingSar: high,
+                    fallingEp: low,
+                    af: accelerationFactor,
+                };
+            })
+            .accumulator(([prev, now]: any) => {
+                const { risingSar, fallingSar, risingEp, fallingEp } = calc(prev, now);
+
+                if (prev.use === undefined && risingSar > now.low && fallingSar < now.high) {
+                    return {
+                        risingSar,
+                        fallingSar,
+                        risingEp,
+                        fallingEp,
+                    };
+                }
+
+                const use =
+                    prev.use !== undefined
+                        ? prev.use === "rising"
+                            ? risingSar > now.low
