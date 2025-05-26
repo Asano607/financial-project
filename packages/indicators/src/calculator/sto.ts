@@ -72,4 +72,47 @@ export default function () {
 
         const dWindow = slidingWindow()
             .skipInitial(windowSize - 1 + kWindowSize - 1)
-            .windowSize(dWindow
+            .windowSize(dWindowSize)
+            .accumulator((values: any[]) => mean(values));
+
+        const kData = kSmoothed(kWindow(data));
+        const dData = dWindow(kData);
+
+        // @ts-ignore
+        const indicatorData = zip(kData, dData).map((d) => {
+            return {
+                K: d[0],
+                D: d[1],
+            };
+        });
+
+        return indicatorData;
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize, kWindowSize, dWindowSize } = options;
+        return windowSize + kWindowSize + dWindowSize;
+    };
+
+    calculator.source = (newSource?: any) => {
+        if (newSource === undefined) {
+            return source;
+        }
+
+        source = newSource;
+
+        return calculator;
+    };
+
+    calculator.options = (newOptions?: any) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
