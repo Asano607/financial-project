@@ -17,4 +17,35 @@ all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVE
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+import { mean } from "d3-array";
+import { path, slidingWindow } from "../utils";
+import { RSI as defaultOptions } from "./defaultOptionsForComputation";
+
+export interface RSIOptions {
+    windowSize: number;
+    sourcePath?: string;
+}
+
+export default function () {
+    let options = defaultOptions;
+
+    const calculator = (data: any[]) => {
+        const { windowSize, sourcePath } = options;
+
+        // @ts-ignore
+        const source = path(sourcePath);
+
+        let prevAvgGain: any;
+        let prevAvgLoss: any;
+        const rsiAlgorithm = slidingWindow()
+            .windowSize(windowSize)
+            .accumulator((values: any[]) => {
+                const avgGain =
+                 
