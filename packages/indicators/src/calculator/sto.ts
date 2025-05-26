@@ -46,4 +46,30 @@ export default function () {
         const low = (d: any) => source(d).low;
         const close = (d: any) => source(d).close;
 
-     
+        const kWindow = slidingWindow()
+            .windowSize(windowSize)
+            .accumulator((values: any[]) => {
+                const highestHigh = max<any, number>(values, high);
+                if (highestHigh === undefined) {
+                    return undefined;
+                }
+
+                const lowestLow = min<any, number>(values, low);
+                if (lowestLow === undefined) {
+                    return undefined;
+                }
+
+                const currentClose = close(values[values.length - 1]);
+                const k = ((currentClose - lowestLow) / (highestHigh - lowestLow)) * 100;
+
+                return k;
+            });
+
+        const kSmoothed = slidingWindow()
+            .skipInitial(windowSize - 1)
+            .windowSize(kWindowSize)
+            .accumulator((values: any[]) => mean(values));
+
+        const dWindow = slidingWindow()
+            .skipInitial(windowSize - 1 + kWindowSize - 1)
+            .windowSize(dWindow
