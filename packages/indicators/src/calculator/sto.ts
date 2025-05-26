@@ -18,4 +18,32 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COP
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+import { max, mean, min, zip } from "d3-array";
+import { slidingWindow } from "../utils";
+import { FullStochasticOscillator as defaultOptions } from "./defaultOptionsForComputation";
+
+export interface STOOptions {
+    readonly windowSize: number;
+    readonly kWindowSize: number;
+    readonly dWindowSize: number;
+}
+
+export default function () {
+    let options: STOOptions = defaultOptions;
+
+    let source = (d: any) => ({ open: d.open, high: d.high, low: d.low, close: d.close });
+
+    const calculator = (data: any[]) => {
+        const { windowSize, kWindowSize, dWindowSize } = options;
+
+        const high = (d: any) => source(d).high;
+        const low = (d: any) => source(d).low;
+        const close = (d: any) => source(d).close;
+
+     
