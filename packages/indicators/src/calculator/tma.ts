@@ -18,4 +18,32 @@
    1st value for TMA 5-Period is:  ((1*a)+(2*b)+(3*c)+(2*d)+(1*e)) / 9
    2nd value for TMA 5-Period is:  ((1*b)+(2*c)+(3*d)+(2*e)+(1*f)) / 9
 
- Using algebra, it can be demonstrated that the TMA is equivalent t
+ Using algebra, it can be demonstrated that the TMA is equivalent to
+ doing a SMA of a SMA. The following explain the rules:
+
+   (1) When the period is even, TMA(x,period)=SMA(SMA(x,period/2),(period/2)+1)
+   (2) When the period is odd,  TMA(x,period)=SMA(SMA(x,(period+1)/2),(period+1)/2)
+
+ In other word:
+   (1) A period of 4 becomes TMA(x,4) = SMA( SMA( x, 2), 3 )
+   (2) A period of 5 becomes TMA(x,5) = SMA( SMA( x, 3), 3 )
+
+ The SMA of a SMA is the algorithm generally found in books.
+*/
+
+import { sum } from "d3-array";
+import { slidingWindow } from "../utils";
+import { TMA as defaultOptions } from "./defaultOptionsForComputation";
+
+export interface TMAOptions {
+    readonly sourcePath?: string;
+    readonly windowSize: number;
+}
+
+export default function () {
+    let options = defaultOptions;
+
+    const calculator = (data: any[]) => {
+        const { windowSize, sourcePath } = options;
+
+        const n = Math.floor(window
