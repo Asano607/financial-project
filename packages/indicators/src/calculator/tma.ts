@@ -46,4 +46,37 @@ export default function () {
     const calculator = (data: any[]) => {
         const { windowSize, sourcePath } = options;
 
-        const n = Math.floor(window
+        const n = Math.floor(windowSize / 2);
+        const weight = windowSize % 2 === 0 ? n * (n + 1) : (n + 1) * (n + 1);
+
+        const triaverage = slidingWindow()
+            .windowSize(windowSize)
+            .sourcePath(sourcePath)
+            .accumulator((values: number[]) => {
+                const total = sum(values, (v, i) => {
+                    return i < n ? (i + 1) * v : (windowSize - i) * v;
+                });
+                return total / weight;
+            });
+
+        return triaverage(data);
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize } = options;
+
+        return windowSize - 1;
+    };
+
+    calculator.options = (newOptions?: TMAOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
