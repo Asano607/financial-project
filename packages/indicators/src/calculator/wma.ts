@@ -18,4 +18,32 @@ export default function () {
         const waverage = slidingWindow()
             .windowSize(windowSize)
             .sourcePath(sourcePath)
-            .accumulator((values: n
+            .accumulator((values: number[]) => {
+                const total = sum(values, (v, i) => {
+                    return (i + 1) * v;
+                });
+
+                return total / weight;
+            });
+
+        return waverage(data);
+    };
+
+    calculator.undefinedLength = () => {
+        const { windowSize } = options;
+
+        return windowSize - 1;
+    };
+
+    calculator.options = (newOptions?: WMAOptions) => {
+        if (newOptions === undefined) {
+            return options;
+        }
+
+        options = { ...defaultOptions, ...newOptions };
+
+        return calculator;
+    };
+
+    return calculator;
+}
