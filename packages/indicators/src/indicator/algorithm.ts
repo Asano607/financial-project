@@ -20,4 +20,34 @@ export default function () {
 
         const calculator = merge().algorithm(defaultAlgorithm).merge(mergeAs);
 
-        const newData = calculator(
+        const newData = calculator(data);
+
+        return newData;
+    }
+
+    algorithm.accumulator = (newAccumulator?: any) => {
+        if (newAccumulator === undefined) {
+            return accumulator;
+        }
+        accumulator = newAccumulator;
+        return algorithm;
+    };
+
+    algorithm.windowSize = (newWindowSize?: number) => {
+        if (newWindowSize === undefined) {
+            return windowSize;
+        }
+        windowSize = newWindowSize;
+        return algorithm;
+    };
+
+    algorithm.merge = (newMerge?: any) => {
+        if (newMerge === undefined) {
+            return mergeAs;
+        }
+        mergeAs = newMerge;
+        return algorithm;
+    };
+
+    return algorithm as Algorithm;
+}
