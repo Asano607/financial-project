@@ -56,3 +56,42 @@ export default function () {
     baseIndicator.stroke = (newStroke?: string | any) => {
         if (newStroke === undefined) {
             return !stroke ? (stroke = overlayColors(id)) : stroke;
+        }
+
+        stroke = newStroke;
+
+        return baseIndicator;
+    };
+
+    baseIndicator.fill = (newFill?: string | any) => {
+        if (newFill === undefined) {
+            return !fill ? (fill = overlayColors(id)) : fill;
+        }
+
+        fill = newFill;
+
+        return baseIndicator;
+    };
+
+    baseIndicator.echo = (newEcho?: any) => {
+        if (newEcho === undefined) {
+            return echo;
+        }
+
+        echo = newEcho;
+
+        return baseIndicator;
+    };
+
+    baseIndicator.type = (newType?: string) => {
+        if (newType === undefined) {
+            return type;
+        }
+
+        type = newType;
+
+        return baseIndicator;
+    };
+
+    return baseIndicator as BaseIndicator;
+}
