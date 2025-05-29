@@ -24,4 +24,35 @@ export interface BaseIndicator {
 export default function () {
     let id = i++;
     let accessor: any;
- 
+    let stroke: string | any;
+    let fill: string | any;
+    let echo: any;
+    let type: string;
+
+    const baseIndicator = () => () => {
+        /** Do Nothing */
+    };
+
+    baseIndicator.id = (newId?: number) => {
+        if (newId === undefined) {
+            return id;
+        }
+
+        id = newId;
+
+        return baseIndicator;
+    };
+
+    baseIndicator.accessor = (newAccessor?: any) => {
+        if (newAccessor === undefined) {
+            return accessor;
+        }
+
+        accessor = newAccessor;
+
+        return baseIndicator;
+    };
+
+    baseIndicator.stroke = (newStroke?: string | any) => {
+        if (newStroke === undefined) {
+            return !stroke ? (stroke = overlayColors(id)) : stroke;
