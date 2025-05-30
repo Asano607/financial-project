@@ -26,4 +26,32 @@ interface CompareIndicator {
 }
 
 export default function () {
-    const ba
+    const base = baseIndicator()
+        .type(ALGORITHM_TYPE)
+        .accessor((d: any) => d.compare);
+
+    const underlyingAlgorithm = compare();
+
+    const mergedAlgorithm = merge()
+        .algorithm(underlyingAlgorithm)
+        .merge((datum: any, i: number) => {
+            datum.compare = i;
+        });
+
+    const indicator = (data: any[], options = { merge: true }) => {
+        if (options.merge) {
+            if (!base.accessor()) {
+                throw new Error(`Set an accessor to ${ALGORITHM_TYPE} before calculating`);
+            }
+
+            return mergedAlgorithm(data);
+        }
+        return underlyingAlgorithm(data);
+    };
+
+    rebind(indicator, base, "id", "accessor", "stroke", "fill", "echo", "type");
+    rebind(indicator, underlyingAlgorithm, "options");
+    rebind(indicator, mergedAlgorithm, "merge");
+
+    return indicator as CompareIndicator;
+}
