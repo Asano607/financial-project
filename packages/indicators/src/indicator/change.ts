@@ -22,4 +22,30 @@ interface ChangeIndicator {
     merge(): any;
     merge(newMerge: any): ChangeIndicator;
     options(): ChangeOptions;
-    options(newOptions: ChangeOptions): ChangeIndicato
+    options(newOptions: ChangeOptions): ChangeIndicator;
+}
+
+export default function () {
+    const base = baseIndicator().type(ALGORITHM_TYPE);
+
+    const underlyingAlgorithm = change();
+
+    const mergedAlgorithm = merge()
+        .algorithm(underlyingAlgorithm)
+        .merge((datum: any, i: any) => {
+            datum.absoluteChange = i.absoluteChange;
+            datum.percentChange = i.percentChange;
+        });
+
+    const indicator = (data: any[], options = { merge: true }) => {
+        if (options.merge) {
+            return mergedAlgorithm(data);
+        }
+        return underlyingAlgorithm(data);
+    };
+    rebind(indicator, base, "id", "accessor", "stroke", "fill", "echo", "type");
+    rebind(indicator, underlyingAlgorithm, "options");
+    rebind(indicator, mergedAlgorithm, "merge", "skipUndefined");
+
+    return indicator as ChangeIndicator;
+}
