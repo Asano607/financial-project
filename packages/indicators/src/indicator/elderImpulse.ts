@@ -42,4 +42,32 @@ export default function () {
         });
 
     const mergedAlgorithm = merge()
-        .algorithm(un
+        .algorithm(underlyingAlgorithm)
+        .merge((datum: any, i: number) => {
+            datum.elderImpulse = i;
+        });
+
+    const indicator = function (data: any, options = { merge: true }) {
+        const newData = options.merge ? mergedAlgorithm(data) : underlyingAlgorithm(data);
+
+        return newData;
+    };
+    indicator.macdSource = function (x: any) {
+        if (!arguments.length) {
+            return macdSource;
+        }
+        macdSource = x;
+        return indicator;
+    };
+    indicator.emaSource = function (x: any) {
+        if (!arguments.length) {
+            return emaSource;
+        }
+        emaSource = x;
+        return indicator;
+    };
+    rebind(indicator, base, "id", "echo", "type", "stroke");
+    rebind(indicator, mergedAlgorithm, "merge", "skipUndefined");
+
+    return indicator;
+}
