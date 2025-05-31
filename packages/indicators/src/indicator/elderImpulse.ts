@@ -18,4 +18,28 @@ export default function () {
                 throw new Error(`macdSource not defined for ${ALGORITHM_TYPE} calculator`);
             }
             if (emaSource === undefined) {
-                throw new Error(
+                throw new Error(`emaSource not defined for ${ALGORITHM_TYPE} calculator`);
+            }
+
+            const prevMacd = macdSource(prev);
+            const prevEMA = emaSource(prev);
+
+            if (prevMacd !== undefined && prevEMA !== undefined) {
+                const prevMACDDivergence = prevMacd.divergence;
+                const currMACDDivergence = macdSource(curr).divergence;
+
+                const currEMA = emaSource(curr);
+
+                if (currMACDDivergence >= prevMACDDivergence && currEMA >= prevEMA) {
+                    return "up";
+                }
+
+                if (currMACDDivergence <= prevMACDDivergence && currEMA <= prevEMA) {
+                    return "down";
+                }
+            }
+            return "neutral";
+        });
+
+    const mergedAlgorithm = merge()
+        .algorithm(un
