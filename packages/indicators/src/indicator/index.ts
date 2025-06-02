@@ -11,4 +11,15 @@ export { default as renko } from "./renko";
 export { default as macd } from "./macd";
 export { default as rsi } from "./rsi";
 export { default as atr } from "./atr";
-export { d
+export { default as stochasticOscillator } from "./stochasticOscillator";
+export { default as forceIndex } from "./forceIndex";
+export { default as sar } from "./sar";
+export { default as elderRay } from "./elderRay";
+export { default as change } from "./change";
+export { default as elderImpulse } from "./elderImpulse";
+export { default as compare } from "./compare";
+
+import * as defaultOptionsForComputation from "../calculator/defaultOptionsForComputation";
+import * as defaultOptionsForAppearance from "./defaultOptionsForAppearance";
+
+export { defaultOptionsForComputation, defaultOptionsForAppearance };
