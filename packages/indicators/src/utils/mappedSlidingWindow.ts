@@ -59,4 +59,37 @@ export default function () {
         if (!arguments.length) {
             return undefinedValue;
         }
-        und
+        undefinedValue = x;
+        return mappedSlidingWindow;
+    };
+    mappedSlidingWindow.windowSize = function (x: number) {
+        if (!arguments.length) {
+            return windowSize;
+        }
+        windowSize = x;
+        return mappedSlidingWindow;
+    };
+    mappedSlidingWindow.accumulator = function (x: any) {
+        if (!arguments.length) {
+            return accumulator;
+        }
+        accumulator = x;
+        return mappedSlidingWindow;
+    };
+    mappedSlidingWindow.skipInitial = function (x: number) {
+        if (!arguments.length) {
+            return skipInitial;
+        }
+        skipInitial = x;
+        return mappedSlidingWindow;
+    };
+    mappedSlidingWindow.source = function (x: any) {
+        if (!arguments.length) {
+            return source;
+        }
+        source = x;
+        return mappedSlidingWindow;
+    };
+
+    return mappedSlidingWindow as MappedSlidingWindow;
+}
