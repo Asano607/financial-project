@@ -29,4 +29,34 @@ export default function () {
         const size = functor(windowSize).apply(this, arguments);
         const windowData: any[] = [];
         let accumulatorIdx = 0;
-    
+        const undef = functor(undefinedValue);
+        const result: any[] = [];
+        data.forEach(function (d, i) {
+            let mapped;
+            if (i < skipInitial + size - 1) {
+                mapped = undef(d, i);
+                result.push(mapped);
+                windowData.push(mapped);
+                return;
+            }
+            if (i >= skipInitial + size) {
+                windowData.shift();
+            }
+            // @ts-ignore
+            windowData.push(source(d, i));
+
+            // @ts-ignore
+            mapped = accumulator(windowData, i, accumulatorIdx++);
+            result.push(mapped);
+            windowData.pop();
+            windowData.push(mapped);
+            return;
+        });
+        return result;
+    };
+
+    mappedSlidingWindow.undefinedValue = function (x: any) {
+        if (!arguments.length) {
+            return undefinedValue;
+        }
+        und
