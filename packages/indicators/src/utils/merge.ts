@@ -18,4 +18,34 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOL
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+import zipper from "./zipper";
+import { identity } from "./identity";
+
+interface Merge {
+    (data: any[]): any;
+    algorithm(): any;
+    algorithm(newAlgorithm: any): Merge;
+    merge(): any;
+    merge(newMerge: any): Merge;
+    skipUndefined(): boolean;
+    skipUndefined(newSkipUndefined: boolean): Merge;
+}
+
+// applies an algorithm to an array, merging the result back into
+// the source array using the given merge function.
+export default function () {
+    let algorithm = identity;
+    let skipUndefined = true;
+    let merge = () => {
+        /** Do Nothing */
+    };
+
+    const mergeCompute = (data: any[]) => {
+        const zip = zipper().combine((datum: any, indicator: any) => {
+            const result =
+                skipUnd
