@@ -48,4 +48,46 @@ export default function () {
     const mergeCompute = (data: any[]) => {
         const zip = zipper().combine((datum: any, indicator: any) => {
             const result =
-                skipUnd
+                skipUndefined && indicator === undefined
+                    ? datum
+                    : // @ts-ignore
+                      merge(datum, indicator);
+            return result === undefined ? datum : result;
+        });
+
+        // @ts-ignore
+        return zip(data, algorithm(data));
+    };
+
+    mergeCompute.algorithm = (newAlgorithm?: any) => {
+        if (newAlgorithm === undefined) {
+            return algorithm;
+        }
+
+        algorithm = newAlgorithm;
+
+        return mergeCompute;
+    };
+
+    mergeCompute.merge = (newMerge?: any) => {
+        if (newMerge === undefined) {
+            return merge;
+        }
+
+        merge = newMerge;
+
+        return mergeCompute;
+    };
+
+    mergeCompute.skipUndefined = (newSkipUndefined?: boolean) => {
+        if (newSkipUndefined === undefined) {
+            return skipUndefined;
+        }
+
+        skipUndefined = newSkipUndefined;
+
+        return mergeCompute;
+    };
+
+    return mergeCompute as Merge;
+}
