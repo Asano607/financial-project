@@ -101,4 +101,42 @@ export class Brush extends React.Component<BrushProps, BrushState> {
             mouseXY: [, mouseY],
             currentItem,
             chartConfig: { yScale },
-    
+            xAccessor,
+            xScale,
+        } = moreProps;
+
+        const x1y1 = [xScale(xAccessor(currentItem)), mouseY];
+
+        this.setState({
+            selected: true,
+            x1y1,
+            start: {
+                item: currentItem,
+                xValue: xAccessor(currentItem),
+                yValue: yScale.invert(mouseY),
+            },
+        });
+    };
+
+    private readonly handleDrawSquare = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.x1y1 == null) {
+            return;
+        }
+
+        this.zoomHappening = true;
+
+        const {
+            mouseXY: [, mouseY],
+            currentItem,
+            chartConfig: { yScale },
+            xAccessor,
+            xScale,
+        } = moreProps;
+
+        const [x2, y2] = [xScale(xAccessor(currentItem)), mouseY];
+
+        const {
+            x1y1: [x1, y1],
+        } = this.state;
+
+        const x = Math.min(
