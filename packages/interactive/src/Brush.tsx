@@ -72,4 +72,33 @@ export class Brush extends React.Component<BrushProps, BrushState> {
         );
     }
 
-    private reado
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D) => {
+        const { rect } = this.state;
+        if (rect === null) {
+            return;
+        }
+
+        const { x, y, height, width } = rect;
+        const {
+            strokeStyle = Brush.defaultProps.strokeStyle,
+            fillStyle = Brush.defaultProps.fillStyle,
+            strokeDashArray,
+        } = this.props;
+
+        const dashArray = getStrokeDasharrayCanvas(strokeDashArray);
+
+        ctx.strokeStyle = strokeStyle;
+        ctx.fillStyle = fillStyle;
+        ctx.setLineDash(dashArray);
+        ctx.beginPath();
+        ctx.fillRect(x, y, width, height);
+        ctx.strokeRect(x, y, width, height);
+    };
+
+    private readonly handleZoomStart = (_: React.MouseEvent, moreProps: any) => {
+        this.zoomHappening = false;
+        const {
+            mouseXY: [, mouseY],
+            currentItem,
+            chartConfig: { yScale },
+    
