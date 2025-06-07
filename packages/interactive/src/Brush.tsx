@@ -34,4 +34,42 @@ export class Brush extends React.Component<BrushProps, BrushState> {
 
     private zoomHappening?: boolean;
 
-    public constructor(props: B
+    public constructor(props: BrushProps) {
+        super(props);
+
+        this.terminate = this.terminate.bind(this);
+        this.state = {
+            rect: null,
+        };
+    }
+
+    public terminate() {
+        this.zoomHappening = false;
+        this.setState({
+            x1y1: null,
+            start: null,
+            end: null,
+            rect: null,
+        });
+    }
+
+    public render() {
+        const { enabled } = this.props;
+        if (!enabled) {
+            return null;
+        }
+
+        return (
+            <GenericChartComponent
+                disablePan={enabled}
+                canvasToDraw={getMouseCanvas}
+                canvasDraw={this.drawOnCanvas}
+                onMouseDown={this.handleZoomStart}
+                onMouseMove={this.handleDrawSquare}
+                onClick={this.handleZoomComplete}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private reado
