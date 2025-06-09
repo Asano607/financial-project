@@ -70,4 +70,28 @@ export class DrawingObjectSelector extends React.Component<DrawingObjectSelector
         }
     };
 
-    private readonly han
+    private readonly handleDoubleClick = (e: React.MouseEvent, moreProps: any) => {
+        e.preventDefault();
+        const { onDoubleClick } = this.props;
+        const { enabled } = this.props;
+        if (!enabled) {
+            return;
+        }
+
+        const interactives = this.getInteraction(moreProps);
+        const allSelected = getSelected(interactives);
+
+        if (allSelected.length > 0) {
+            const selected = head(allSelected);
+            const item = {
+                type: selected.type,
+                chartId: selected.chartId,
+                object: head(selected.objects),
+            };
+            const morePropsForChart = getMorePropsForChart(moreProps, selected.chartId);
+            if (onDoubleClick !== undefined) {
+                onDoubleClick(e, item, morePropsForChart);
+            }
+        }
+    };
+}
