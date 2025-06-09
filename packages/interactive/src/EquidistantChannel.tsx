@@ -137,4 +137,36 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
                     opacity={currentPositionOpacity}
                     strokeWidth={currentPositionStrokeWidth}
                     onMouseDown={this.handleStart}
-                    onClick={this.handleEn
+                    onClick={this.handleEnd}
+                    onMouseMove={this.handleDrawChannel}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleDragChannel = (_: React.MouseEvent, index: any, newXYValue: any) => {
+        this.setState({
+            override: {
+                index,
+                ...newXYValue,
+            },
+        });
+    };
+
+    private readonly handleDragChannelComplete = (e: React.MouseEvent, moreProps: any) => {
+        const { override } = this.state;
+        const { channels } = this.props;
+
+        if (isDefined(override)) {
+            const { index, ...rest } = override;
+            const newChannels = channels.map((each, idx) =>
+                idx === index ? { ...each, ...rest, selected: true } : each,
+            );
+
+            this.setState(
+                {
+                    override: null,
+                },
+                () => {
+                    const { onComplete } = this.props;
+                    if (onComplete !== undef
