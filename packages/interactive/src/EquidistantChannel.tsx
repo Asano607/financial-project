@@ -169,4 +169,38 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
                 },
                 () => {
                     const { onComplete } = this.props;
-                    if (onComplete !== undef
+                    if (onComplete !== undefined) {
+                        onComplete(e, newChannels, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleStart = (_: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+
+        if (isNotDefined(current) || isNotDefined(current.startXY)) {
+            this.mouseMoved = false;
+            this.setState(
+                {
+                    current: {
+                        startXY: xyValue,
+                        endXY: null,
+                    },
+                },
+                () => {
+                    const { onStart } = this.props;
+                    if (onStart !== undefined) {
+                        onStart();
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleEnd = (e: React.MouseEvent, _: any, moreProps: any) => {
+        const { current } = this.state;
+        const { channels, appearance } = this.props;
+
+    
