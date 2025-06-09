@@ -19,4 +19,23 @@ export class DrawingObjectSelector extends React.Component<DrawingObjectSelector
         return (
             <GenericComponent
                 canvasToDraw={getMouseCanvas}
-                onMou
+                onMouseDown={this.handleClick}
+                onDoubleClick={this.handleDoubleClick}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly getInteraction = (moreProps: any) => {
+        const { getInteractiveNodes, drawingObjectMap } = this.props;
+        const interactiveNodes = getInteractiveNodes();
+        const interactives = mapObject(interactiveNodes, (each) => {
+            const key = drawingObjectMap[each.type];
+
+            const valueArray = isDefined(key) ? each.node.props[key] : undefined;
+
+            const valuePresent = isDefined(valueArray) && Array.isArray(valueArray) && valueArray.length > 0;
+            if (valuePresent) {
+                const morePropsForChart = getMorePropsForChart(moreProps, each.chartId);
+
+                const objects = each.n
