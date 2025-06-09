@@ -38,4 +38,36 @@ export class DrawingObjectSelector extends React.Component<DrawingObjectSelector
             if (valuePresent) {
                 const morePropsForChart = getMorePropsForChart(moreProps, each.chartId);
 
-                const objects = each.n
+                const objects = each.node.getSelectionState(morePropsForChart);
+
+                return {
+                    type: each.type,
+                    chartId: each.chartId,
+                    objects,
+                };
+            }
+            return {
+                type: each.type,
+                chartId: each.chartId,
+                objects: [],
+            };
+        });
+
+        return interactives;
+    };
+
+    private readonly handleClick = (e: React.MouseEvent, moreProps: any) => {
+        e.preventDefault();
+        const { onSelect } = this.props;
+        const { enabled } = this.props;
+        if (!enabled) {
+            return;
+        }
+
+        const interactives = this.getInteraction(moreProps);
+        if (onSelect !== undefined) {
+            onSelect(e, interactives, moreProps);
+        }
+    };
+
+    private readonly han
