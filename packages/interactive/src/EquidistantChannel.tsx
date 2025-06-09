@@ -231,4 +231,38 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
                             onComplete(e, newChannels, moreProps);
                         }
                     },
-   
+                );
+            }
+        }
+    };
+
+    private readonly handleDrawChannel = (_: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+
+        if (isDefined(current) && isDefined(current.startXY)) {
+            this.mouseMoved = true;
+            if (isNotDefined(current.dy)) {
+                this.setState({
+                    current: {
+                        startXY: current.startXY,
+                        endXY: xyValue,
+                    },
+                });
+            } else {
+                const m = getSlope(current.startXY, current.endXY);
+                const b = getYIntercept(m, current.endXY);
+
+                // @ts-ignore
+                const y = m * xyValue[0] + b;
+                const dy = xyValue[1] - y;
+
+                this.setState({
+                    current: {
+                        ...current,
+                        dy,
+                    },
+                });
+            }
+        }
+    };
+}
