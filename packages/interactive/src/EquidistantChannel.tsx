@@ -17,4 +17,37 @@ interface EquidistantChannelProps {
     readonly hoverText: object;
     readonly channels: any[];
     readonly appearance: {
-        readonly stroke: st
+        readonly stroke: string;
+        readonly strokeOpacity: number;
+        readonly strokeWidth: number;
+        readonly fill: string;
+        readonly fillOpacity: number;
+        readonly edgeStroke: string;
+        readonly edgeFill: string;
+        readonly edgeFill2: string;
+        readonly edgeStrokeWidth: number;
+        readonly r: number;
+    };
+}
+
+interface EquidistantChannelState {
+    current?: any;
+    override?: any;
+}
+
+export class EquidistantChannel extends React.Component<EquidistantChannelProps, EquidistantChannelState> {
+    public static defaultProps = {
+        onSelect: noop,
+        currentPositionStroke: "#000000",
+        currentPositionOpacity: 1,
+        currentPositionStrokeWidth: 3,
+        currentPositionRadius: 4,
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: 18,
+            bgWidth: 120,
+            text: "Click to select object",
+        },
+        channels: [],
+        appearance: {
