@@ -117,3 +117,24 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
                     return (
                         <EachEquidistantChannel
                             key={idx}
+                            ref={this.saveNodeType(idx)}
+                            index={idx}
+                            selected={each.selected}
+                            hoverText={hoverText}
+                            {...(idx === overrideIndex ? override : each)}
+                            appearance={eachAppearance}
+                            onDrag={this.handleDragChannel}
+                            onDragComplete={this.handleDragChannelComplete}
+                        />
+                    );
+                })}
+                {tempChannel}
+                <MouseLocationIndicator
+                    enabled={enabled}
+                    snap={false}
+                    r={currentPositionRadius}
+                    stroke={currentPositionStroke}
+                    opacity={currentPositionOpacity}
+                    strokeWidth={currentPositionStrokeWidth}
+                    onMouseDown={this.handleStart}
+                    onClick={this.handleEn
