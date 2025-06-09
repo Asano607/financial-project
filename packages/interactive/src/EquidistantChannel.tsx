@@ -86,4 +86,34 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
             appearance,
             channels,
             currentPositionOpacity,
-            currentPositionRadius = EquidistantChannel.defaultProps.currentPosit
+            currentPositionRadius = EquidistantChannel.defaultProps.currentPositionRadius,
+            currentPositionStroke,
+            currentPositionStrokeWidth,
+            enabled,
+            hoverText,
+        } = this.props;
+
+        const { current, override } = this.state;
+
+        const overrideIndex = isDefined(override) ? override.index : null;
+
+        const tempChannel =
+            isDefined(current) && isDefined(current.endXY) ? (
+                <EachEquidistantChannel
+                    interactive={false}
+                    {...current}
+                    appearance={appearance}
+                    hoverText={hoverText}
+                />
+            ) : null;
+
+        return (
+            <g>
+                {channels.map((each, idx) => {
+                    const eachAppearance = isDefined(each.appearance)
+                        ? { ...appearance, ...each.appearance }
+                        : appearance;
+
+                    return (
+                        <EachEquidistantChannel
+                            key={idx}
