@@ -51,3 +51,39 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
         },
         channels: [],
         appearance: {
+            stroke: "#000000",
+            strokeOpacity: 1,
+            strokeWidth: 1,
+            fill: "#8AAFE2",
+            fillOpacity: 0.7,
+            edgeStroke: "#000000",
+            edgeFill: "#FFFFFF",
+            edgeFill2: "#250B98",
+            edgeStrokeWidth: 1,
+            r: 5,
+        },
+    };
+
+    // @ts-ignore
+    private terminate: () => void;
+    private saveNodeType: any;
+    // @ts-ignore
+    private getSelectionState: any;
+    private mouseMoved: any;
+
+    public constructor(props: EquidistantChannelProps) {
+        super(props);
+
+        this.terminate = terminate.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+        this.getSelectionState = isHoverForInteractiveType("channels").bind(this);
+
+        this.state = {};
+    }
+
+    public render() {
+        const {
+            appearance,
+            channels,
+            currentPositionOpacity,
+            currentPositionRadius = EquidistantChannel.defaultProps.currentPosit
