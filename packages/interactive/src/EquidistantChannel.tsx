@@ -203,4 +203,32 @@ export class EquidistantChannel extends React.Component<EquidistantChannelProps,
         const { current } = this.state;
         const { channels, appearance } = this.props;
 
-    
+        if (this.mouseMoved && isDefined(current) && isDefined(current.startXY)) {
+            if (isNotDefined(current.dy)) {
+                this.setState({
+                    current: {
+                        ...current,
+                        dy: 0,
+                    },
+                });
+            } else {
+                const newChannels = [
+                    ...channels.map((d) => ({ ...d, selected: false })),
+                    {
+                        ...current,
+                        selected: true,
+                        appearance,
+                    },
+                ];
+
+                this.setState(
+                    {
+                        current: null,
+                    },
+                    () => {
+                        const { onComplete } = this.props;
+                        if (onComplete !== undefined) {
+                            onComplete(e, newChannels, moreProps);
+                        }
+                    },
+   
