@@ -46,3 +46,34 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
         retracements: [],
         onSelect: noop,
         hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: "auto",
+            bgWidth: "auto",
+            text: "Click to select object",
+            selectedText: "",
+        },
+        currentPositionStroke: "#000000",
+        currentPositionOpacity: 1,
+        currentPositionStrokeWidth: 3,
+        currentPositionRadius: 4,
+        appearance: {
+            strokeStyle: "#000000",
+            strokeWidth: 1,
+            fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+            fontSize: 11,
+            fontFill: "#000000",
+            edgeStroke: "#000000",
+            edgeFill: "#FFFFFF",
+            nsEdgeFill: "#000000",
+            edgeStrokeWidth: 1,
+            r: 5,
+        },
+    };
+
+    // @ts-ignore
+    private getSelectionState: any;
+    private mouseMoved: any;
+    private saveNodeType: any;
+    // @ts-ignore
+  
