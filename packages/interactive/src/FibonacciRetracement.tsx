@@ -76,4 +76,33 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
     private mouseMoved: any;
     private saveNodeType: any;
     // @ts-ignore
-  
+    private terminate: any;
+
+    public constructor(props: FibonacciRetracementProps) {
+        super(props);
+
+        this.handleEdge1Drag = this.handleEdge1Drag.bind(this);
+        this.handleEdge2Drag = this.handleEdge2Drag.bind(this);
+
+        this.terminate = terminate.bind(this);
+        this.getSelectionState = isHoverForInteractiveType("retracements").bind(this);
+
+        this.saveNodeType = saveNodeType.bind(this);
+        this.state = {};
+    }
+
+    public render() {
+        const { current, override } = this.state;
+
+        const {
+            appearance,
+            currentPositionStroke,
+            currentPositionOpacity,
+            currentPositionStrokeWidth,
+            currentPositionRadius = FibonacciRetracement.defaultProps.currentPositionRadius,
+            retracements,
+            type,
+        } = this.props;
+
+        const { enabled, hoverText } = this.props;
+        const overrid
