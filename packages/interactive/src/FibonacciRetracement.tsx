@@ -16,4 +16,33 @@ interface FibonacciRetracementProps {
         | "BOUND"; // extends between the set bounds
     readonly hoverText: object;
     readonly currentPositionStroke?: string;
-  
+    readonly currentPositionStrokeWidth?: number;
+    readonly currentPositionOpacity?: number;
+    readonly currentPositionRadius?: number;
+    readonly retracements: any[];
+    readonly appearance: {
+        readonly strokeStyle: string;
+        readonly strokeWidth: number;
+        readonly fontFamily: string;
+        readonly fontSize: number;
+        readonly fontFill: string;
+        readonly edgeStroke: string;
+        readonly edgeFill: string;
+        readonly nsEdgeFill: string;
+        readonly edgeStrokeWidth: number;
+        readonly r: number;
+    };
+}
+
+interface FibonacciRetracementState {
+    current?: any;
+    override?: any;
+}
+
+export class FibonacciRetracement extends React.Component<FibonacciRetracementProps, FibonacciRetracementState> {
+    public static defaultProps = {
+        enabled: true,
+        type: "RAY",
+        retracements: [],
+        onSelect: noop,
+        hoverText: {
