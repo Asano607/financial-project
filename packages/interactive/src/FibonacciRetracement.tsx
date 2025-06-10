@@ -129,4 +129,25 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
                         : appearance;
 
                     const eachHoverText = isDefined(each.hoverText)
-                        
+                        ? { ...hoverTextWidthDefault, ...each.hoverText }
+                        : hoverTextWidthDefault;
+
+                    return (
+                        <EachFibRetracement
+                            key={idx}
+                            ref={this.saveNodeType(idx)}
+                            index={idx}
+                            type={each.type}
+                            selected={each.selected}
+                            {...(idx === overrideIndex ? override : each)}
+                            hoverText={eachHoverText}
+                            appearance={eachAppearance}
+                            onDrag={this.handleDrag}
+                            onDragComplete={this.handleDragComplete}
+                        />
+                    );
+                })}
+                {currentRetracement}
+                <MouseLocationIndicator
+                    enabled={enabled}
+                   
