@@ -234,4 +234,32 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
                     override: null,
                 },
                 () => {
-                    const { onComplete } = this.pro
+                    const { onComplete } = this.props;
+                    if (onComplete !== undefined) {
+                        onComplete(e, newRetracements, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleStart = (e: React.MouseEvent, xyValue: any, moreProps: any) => {
+        const { current } = this.state;
+        if (isNotDefined(current) || isNotDefined(current.x1)) {
+            this.mouseMoved = false;
+            this.setState(
+                {
+                    current: {
+                        x1: xyValue[0],
+                        y1: xyValue[1],
+                        x2: null,
+                        y2: null,
+                    },
+                },
+                () => {
+                    const { onStart } = this.props;
+                    if (onStart !== undefined) {
+                        onStart(moreProps);
+                    }
+                },
+         
