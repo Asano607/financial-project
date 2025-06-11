@@ -150,4 +150,31 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
                 {currentRetracement}
                 <MouseLocationIndicator
                     enabled={enabled}
-                   
+                    snap={false}
+                    r={currentPositionRadius}
+                    stroke={currentPositionStroke}
+                    opacity={currentPositionOpacity}
+                    strokeWidth={currentPositionStrokeWidth}
+                    onMouseDown={this.handleStart}
+                    onClick={this.handleEnd}
+                    onMouseMove={this.handleDrawRetracement}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleDrawRetracement = (_: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+        if (isDefined(current) && isDefined(current.x1)) {
+            this.mouseMoved = true;
+            this.setState({
+                current: {
+                    ...current,
+                    x2: xyValue[0],
+                    y2: xyValue[1],
+                },
+            });
+        }
+    };
+
+    private readonly handleEdge1Drag = (_: Reac
