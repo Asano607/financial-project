@@ -18,4 +18,34 @@ export interface GannFanProps {
         readonly strokeOpacity: number;
         readonly fillOpacity: number;
         readonly strokeWidth: number;
-        readonly
+        readonly edgeStroke: string;
+        readonly edgeFill: string;
+        readonly edgeStrokeWidth: number;
+        readonly r: number;
+        readonly fill: string[];
+        readonly fontFamily: string;
+        readonly fontSize: number;
+        readonly fontFill: string;
+    };
+    readonly hoverText: object;
+    readonly fans: any[];
+}
+
+interface GannFanState {
+    current?: any;
+    override?: any;
+}
+
+export class GannFan extends React.Component<GannFanProps, GannFanState> {
+    public static defaultProps = {
+        appearance: {
+            stroke: "#000000",
+            fillOpacity: 0.2,
+            strokeOpacity: 1,
+            strokeWidth: 1,
+            edgeStroke: "#000000",
+            edgeFill: "#FFFFFF",
+            edgeStrokeWidth: 1,
+            r: 5,
+            fill: ["#e41a1c", "#377eb8", "#4daf4a", "#984ea3", "#ff7f00", "#ffff33", "#a65628", "#f781bf"],
+            fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu,
