@@ -177,4 +177,34 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
         }
     };
 
-    private readonly handleEdge1Drag = (_: Reac
+    private readonly handleEdge1Drag = (_: React.MouseEvent, echo: any, newXYValue: any, origXYValue: any) => {
+        const { retracements } = this.props;
+        const { index } = echo;
+
+        const dx = origXYValue.x1Value - newXYValue.x1Value;
+
+        this.setState({
+            override: {
+                index,
+                x1: retracements[index].x1 - dx,
+                y1: retracements[index].y1,
+                x2: retracements[index].x2,
+                y2: retracements[index].y2,
+            },
+        });
+    };
+
+    private readonly handleDrag = (_: React.MouseEvent, index: any, xy: any) => {
+        this.setState({
+            override: {
+                index,
+                ...xy,
+            },
+        });
+    };
+
+    private readonly handleEdge2Drag = (_: React.MouseEvent, echo: any, newXYValue: any, origXYValue: any) => {
+        const { retracements } = this.props;
+        const { index } = echo;
+
+        const dx = orig
