@@ -87,4 +87,31 @@ export class GannFan extends React.Component<GannFanProps, GannFanState> {
     }
 
     public render() {
-        c
+        const {
+            appearance,
+            currentPositionOpacity,
+            currentPositionRadius = GannFan.defaultProps.currentPositionRadius,
+            currentPositionStroke,
+            currentPositionStrokeWidth,
+            enabled,
+            fans,
+            hoverText,
+        } = this.props;
+
+        const { current, override } = this.state;
+        const overrideIndex = isDefined(override) ? override.index : null;
+
+        const tempChannel =
+            isDefined(current) && isDefined(current.endXY) ? (
+                <EachGannFan interactive={false} {...current} appearance={appearance} hoverText={hoverText} />
+            ) : null;
+
+        return (
+            <g>
+                {fans.map((each, idx) => {
+                    const eachAppearance = isDefined(each.appearance)
+                        ? { ...appearance, ...each.appearance }
+                        : appearance;
+
+                    return (
+                        
