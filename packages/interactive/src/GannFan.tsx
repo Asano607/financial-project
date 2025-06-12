@@ -165,3 +165,36 @@ export class GannFan extends React.Component<GannFanProps, GannFanState> {
             );
         }
     };
+
+    private readonly handleStart = (_: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+
+        if (isNotDefined(current) || isNotDefined(current.startXY)) {
+            this.mouseMoved = false;
+
+            this.setState(
+                {
+                    current: {
+                        startXY: xyValue,
+                        endXY: null,
+                    },
+                },
+                () => {
+                    const { onStart } = this.props;
+                    if (onStart !== undefined) {
+                        onStart();
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleDrawFan = (_: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+
+        if (isDefined(current) && isDefined(current.startXY)) {
+            this.mouseMoved = true;
+
+            this.setState({
+                current: {
+                    startXY:
