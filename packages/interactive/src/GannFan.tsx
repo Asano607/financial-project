@@ -135,4 +135,33 @@ export class GannFan extends React.Component<GannFanProps, GannFanState> {
                     stroke={currentPositionStroke}
                     opacity={currentPositionOpacity}
                     strokeWidth={currentPositionStrokeWidth}
-                    onMouseDo
+                    onMouseDown={this.handleStart}
+                    onClick={this.handleEnd}
+                    onMouseMove={this.handleDrawFan}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleEnd = (e: React.MouseEvent, _: any, moreProps: any) => {
+        const { current } = this.state;
+        const { fans, appearance } = this.props;
+
+        if (this.mouseMoved && isDefined(current) && isDefined(current.startXY)) {
+            const newfans = [
+                ...fans.map((d) => ({ ...d, selected: false })),
+                { ...current, selected: true, appearance },
+            ];
+            this.setState(
+                {
+                    current: null,
+                },
+                () => {
+                    const { onComplete } = this.props;
+                    if (onComplete !== undefined) {
+                        onComplete(e, newfans, moreProps);
+                    }
+                },
+            );
+        }
+    };
