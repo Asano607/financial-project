@@ -114,4 +114,25 @@ export class GannFan extends React.Component<GannFanProps, GannFanState> {
                         : appearance;
 
                     return (
-                        
+                        <EachGannFan
+                            key={idx}
+                            ref={this.saveNodeType(idx)}
+                            index={idx}
+                            selected={each.selected}
+                            {...(idx === overrideIndex ? override : each)}
+                            appearance={eachAppearance}
+                            hoverText={hoverText}
+                            onDrag={this.handleDragFan}
+                            onDragComplete={this.handleDragFanComplete}
+                        />
+                    );
+                })}
+                {tempChannel}
+                <MouseLocationIndicator
+                    enabled={enabled}
+                    snap={false}
+                    r={currentPositionRadius}
+                    stroke={currentPositionStroke}
+                    opacity={currentPositionOpacity}
+                    strokeWidth={currentPositionStrokeWidth}
+                    onMouseDo
