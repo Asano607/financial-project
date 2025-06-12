@@ -197,4 +197,37 @@ export class GannFan extends React.Component<GannFanProps, GannFanState> {
 
             this.setState({
                 current: {
-                    startXY:
+                    startXY: current.startXY,
+                    endXY: xyValue,
+                },
+            });
+        }
+    };
+
+    private readonly handleDragFanComplete = (e: React.MouseEvent, moreProps: any) => {
+        const { override } = this.state;
+        const { fans } = this.props;
+
+        if (isDefined(override)) {
+            const { index, ...rest } = override;
+            const newfans = fans.map((each, idx) => (idx === index ? { ...each, ...rest, selected: true } : each));
+            this.setState(
+                {
+                    override: null,
+                },
+                () => {
+                    this.props.onComplete(e, newfans, moreProps);
+                },
+            );
+        }
+    };
+
+    private readonly handleDragFan = (_: React.MouseEvent, index: number | undefined, newXYValue: any) => {
+        this.setState({
+            override: {
+                index,
+                ...newXYValue,
+            },
+        });
+    };
+}
