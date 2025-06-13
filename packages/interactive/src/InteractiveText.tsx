@@ -42,4 +42,38 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
             fontSize: 12,
             fontStyle: "normal",
             fontWeight: "normal",
-            text: "Lorem
+            text: "Lorem ipsum...",
+        },
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: "auto",
+            bgWidth: "auto",
+            text: "Click to select object",
+            selectedText: "",
+        },
+        textList: [],
+    };
+
+    public static contextType = ChartContext;
+
+    // @ts-ignore
+    private getSelectionState: any;
+    private saveNodeType: any;
+
+    // @ts-ignore
+    private terminate: any;
+
+    public constructor(props: InteractiveTextProps) {
+        super(props);
+
+        this.terminate = terminate.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+        this.getSelectionState = isHoverForInteractiveType("textList").bind(this);
+
+        this.state = {};
+    }
+
+    public render() {
+        const { textList, defaultText, hoverText } = this.props;
+        const {
