@@ -14,4 +14,32 @@ interface InteractiveTextProps {
         readonly bgStrokeWidth?: number;
         readonly bgStroke?: string;
         readonly textFill: string;
-    
+        readonly fontFamily: string;
+        readonly fontWeight: string;
+        readonly fontStyle: string;
+        readonly fontSize: number;
+        readonly text: string;
+    };
+    readonly hoverText: object;
+    readonly textList: any[];
+    readonly enabled: boolean;
+}
+
+interface InteractiveTextState {
+    current?: any;
+    override?: any;
+}
+
+export class InteractiveText extends React.Component<InteractiveTextProps, InteractiveTextState> {
+    public static defaultProps = {
+        onSelect: noop,
+        defaultText: {
+            bgFill: "#D3D3D3",
+            bgOpacity: 1,
+            bgStrokeWidth: 1,
+            textFill: "#F10040",
+            fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+            fontSize: 12,
+            fontStyle: "normal",
+            fontWeight: "normal",
+            text: "Lorem
