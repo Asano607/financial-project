@@ -76,4 +76,25 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
 
     public render() {
         const { textList, defaultText, hoverText } = this.props;
-        const {
+        const { override } = this.state;
+        return (
+            <g>
+                {textList.map((each, idx) => {
+                    const defaultHoverText = InteractiveText.defaultProps.hoverText;
+                    const props = {
+                        ...defaultText,
+                        ...each,
+                        hoverText: {
+                            ...defaultHoverText,
+                            ...hoverText,
+                            ...(each.hoverText || {}),
+                        },
+                    };
+                    return (
+                        <EachText
+                            key={idx}
+                            ref={this.saveNodeType(idx)}
+                            index={idx}
+                            {...props}
+                            selected={each.selected}
+                            position={getVa
