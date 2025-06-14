@@ -121,4 +121,28 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
                 mouseXY: [, mouseY],
                 chartConfig: { yScale },
                 xAccessor,
-       
+                currentItem,
+            } = moreProps;
+
+            const { defaultText, onChoosePosition } = this.props;
+
+            if (onChoosePosition !== undefined) {
+                const xyValue = [xAccessor(currentItem), yScale.invert(mouseY)];
+                const newText = {
+                    ...defaultText,
+                    position: xyValue,
+                };
+                onChoosePosition(e, newText, moreProps);
+            }
+        }
+    };
+
+    private readonly handleDragComplete = (e: React.MouseEvent, moreProps: any) => {
+        const { override } = this.state;
+        if (isDefined(override)) {
+            const { textList } = this.props;
+            const newTextList = textList.map((each, idx) => {
+                const selected = idx === override.index;
+                return selected
+                    ? {
+                    
