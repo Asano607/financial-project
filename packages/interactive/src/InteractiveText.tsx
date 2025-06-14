@@ -97,4 +97,28 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
                             index={idx}
                             {...props}
                             selected={each.selected}
-                            position={getVa
+                            position={getValueFromOverride(override, idx, "position", each.position)}
+                            onDrag={this.handleDrag}
+                            onDragComplete={this.handleDragComplete}
+                            edgeInteractiveCursor="react-financial-charts-move-cursor"
+                        />
+                    );
+                })}
+                <GenericChartComponent
+                    onClick={this.handleDraw}
+                    canvasToDraw={getMouseCanvas}
+                    drawOn={["mousemove", "pan"]}
+                />
+                ;
+            </g>
+        );
+    }
+
+    private readonly handleDraw = (e: React.MouseEvent, moreProps: any) => {
+        const { enabled } = this.props;
+        if (enabled) {
+            const {
+                mouseXY: [, mouseY],
+                chartConfig: { yScale },
+                xAccessor,
+       
