@@ -145,4 +145,35 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
                 const selected = idx === override.index;
                 return selected
                     ? {
-                    
+                          ...each,
+                          position: override.position,
+                          selected,
+                      }
+                    : {
+                          ...each,
+                          selected,
+                      };
+            });
+            this.setState(
+                {
+                    override: null,
+                },
+                () => {
+                    const { onDragComplete } = this.props;
+                    if (onDragComplete !== undefined) {
+                        onDragComplete(e, newTextList, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleDrag = (_: React.MouseEvent, index: any, position: any) => {
+        this.setState({
+            override: {
+                index,
+                position,
+            },
+        });
+    };
+}
