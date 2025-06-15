@@ -76,4 +76,41 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
                 left: 20,
                 padding: { left: 10, right: 5 },
                 closeIcon: {
-                    padding: { left: 5,
+                    padding: { left: 5, right: 8 },
+                    width: 8,
+                },
+            },
+            edge: {
+                stroke: "#6574CD",
+                strokeOpacity: 1,
+                strokeWidth: 1,
+                fill: "#FFFFFF",
+                fillOpacity: 1,
+                orient: "right",
+                at: "right",
+                arrowWidth: 10,
+                dx: 0,
+                rectWidth: 50,
+                rectHeight: 20,
+                displayFormat: format(".2f"),
+            },
+        },
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: 18,
+            bgWidth: 175,
+            text: "Click and drag the edge circles",
+        },
+        yCoordinateList: [],
+    };
+
+    public static contextType = ChartContext;
+
+    // @ts-ignore
+    private getSelectionState: any;
+    private saveNodeType: any;
+    // @ts-ignore
+    private terminate: any;
+
+    public constructor(props: Interacti
