@@ -46,4 +46,34 @@ interface InteractiveYCoordinateProps {
             readonly fillOpacity: number;
         };
     };
-    readonly hoverText: obje
+    readonly hoverText: object;
+    readonly yCoordinateList: any[];
+    readonly enabled: boolean;
+}
+
+interface InteractiveYCoordinateState {
+    current?: any;
+    override?: any;
+}
+
+export class InteractiveYCoordinate extends React.Component<InteractiveYCoordinateProps, InteractiveYCoordinateState> {
+    public static defaultProps = {
+        defaultPriceCoordinate: {
+            bgFill: "#FFFFFF",
+            bgOpacity: 1,
+            stroke: "#6574CD",
+            strokeOpacity: 1,
+            strokeDasharray: "ShortDash2",
+            strokeWidth: 1,
+            textFill: "#6574CD",
+            fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+            fontSize: 12,
+            fontStyle: "normal",
+            fontWeight: "normal",
+            text: "Alert",
+            textBox: {
+                height: 24,
+                left: 20,
+                padding: { left: 10, right: 5 },
+                closeIcon: {
+                    padding: { left: 5,
