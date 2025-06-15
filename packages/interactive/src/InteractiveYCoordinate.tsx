@@ -1,0 +1,17 @@
+import { format } from "d3-format";
+import * as React from "react";
+import { ChartContext, isDefined, strokeDashTypes } from "@react-financial-charts/core";
+import { HoverTextNearMouse } from "./components";
+import { getValueFromOverride, isHoverForInteractiveType, saveNodeType, terminate } from "./utils";
+import { EachInteractiveYCoordinate } from "./wrapper";
+
+interface InteractiveYCoordinateProps {
+    readonly onChoosePosition: (e: React.MouseEvent, newText: any, moreProps: any) => void;
+    readonly onDragComplete: (e: React.MouseEvent, newAlertList: any[], moreProps: any, draggedAlert: any) => void;
+    readonly onSelect?: (e: React.MouseEvent, interactives: any[], moreProps: any) => void;
+    readonly onDelete?: (e: React.MouseEvent, yCoordinate: any, moreProps: any) => void;
+    readonly defaultPriceCoordinate: {
+        readonly bgFill: string;
+        readonly bgOpacity: number;
+        readonly stroke: string;
+        readonly strokeDasharray: strokeDashT
