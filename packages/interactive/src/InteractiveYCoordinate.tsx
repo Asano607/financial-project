@@ -14,4 +14,36 @@ interface InteractiveYCoordinateProps {
         readonly bgFill: string;
         readonly bgOpacity: number;
         readonly stroke: string;
-        readonly strokeDasharray: strokeDashT
+        readonly strokeDasharray: strokeDashTypes;
+        readonly strokeOpacity: number;
+        readonly strokeWidth: number;
+        readonly textFill: string;
+        readonly fontFamily: string;
+        readonly fontWeight: string;
+        readonly fontStyle: string;
+        readonly fontSize: number;
+        readonly text: string;
+        readonly textBox: {
+            readonly height: number;
+            readonly left: number;
+            readonly padding: {
+                left: number;
+                right: number;
+            };
+            readonly closeIcon: {
+                padding: {
+                    left: number;
+                    right: number;
+                };
+                width: number;
+            };
+        };
+        readonly edge: {
+            readonly stroke: string;
+            readonly strokeOpacity: number;
+            readonly strokeWidth: number;
+            readonly fill: string;
+            readonly fillOpacity: number;
+        };
+    };
+    readonly hoverText: obje
