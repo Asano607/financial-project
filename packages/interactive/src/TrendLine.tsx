@@ -145,4 +145,23 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
                             strokeOpacity={eachAppearance.strokeOpacity}
                             strokeDasharray={eachAppearance.strokeDasharray}
                             edgeStroke={eachAppearance.edgeStroke}
-                            edgeFill={eachAppeara
+                            edgeFill={eachAppearance.edgeFill}
+                            edgeStrokeWidth={eachAppearance.edgeStrokeWidth}
+                            r={eachAppearance.r}
+                            hoverText={hoverTextWithDefault}
+                            onDrag={this.handleDragLine}
+                            onDragComplete={this.handleDragLineComplete}
+                            edgeInteractiveCursor="react-financial-charts-move-cursor"
+                            lineInteractiveCursor="react-financial-charts-move-cursor"
+                        />
+                    );
+                })}
+                {tempLine}
+                <MouseLocationIndicator
+                    enabled={enabled}
+                    snap={snap}
+                    shouldDisableSnap={shouldDisableSnap}
+                    snapTo={snapTo}
+                    r={currentPositionRadius}
+                    stroke={currentPositionStroke}
+                    op
