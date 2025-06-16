@@ -207,4 +207,33 @@ export class StandardDeviationChannel extends React.Component<
                     },
                 },
                 () => {
-                    const { o
+                    const { onStart } = this.props;
+                    if (onStart !== undefined) {
+                        onStart();
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleDrawLine = (e: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+
+        if (isDefined(current) && isDefined(current.start)) {
+            this.mouseMoved = true;
+            this.setState({
+                current: {
+                    start: current.start,
+                    end: xyValue,
+                },
+            });
+        }
+    };
+
+    private readonly handleDragLineComplete = (e: React.MouseEvent, moreProps: any) => {
+        const { override } = this.state;
+        const { channels } = this.props;
+        if (isDefined(override)) {
+            const newChannels = channels.map((each, idx) =>
+                idx === override.index
+                 
