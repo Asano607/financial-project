@@ -43,4 +43,36 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
         type: "XLINE",
         onStart: noop,
         onSelect: noop,
-        currentPosi
+        currentPositionStroke: "#000000",
+        currentPositionstrokeOpacity: 1,
+        currentPositionStrokeWidth: 3,
+        currentPositionRadius: 0,
+        shouldDisableSnap: (e: React.MouseEvent) => e.button === 2 || e.shiftKey,
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: "auto",
+            bgWidth: "auto",
+            text: "Click to select object",
+            selectedText: "",
+        },
+        trends: [],
+        appearance: {
+            strokeStyle: "#000000",
+            strokeWidth: 1,
+            strokeDasharray: "Solid",
+            edgeStrokeWidth: 1,
+            edgeFill: "#FFFFFF",
+            edgeStroke: "#000000",
+            r: 6,
+        },
+    };
+
+    // @ts-ignore
+    private getSelectionState: any;
+    private mouseMoved: any;
+    private saveNodeType: any;
+    // @ts-ignore
+    private terminate: any;
+
+    public constructor(pr
