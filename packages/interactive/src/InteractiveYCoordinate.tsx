@@ -113,4 +113,30 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
     // @ts-ignore
     private terminate: any;
 
-    public constructor(props: Interacti
+    public constructor(props: InteractiveYCoordinateProps) {
+        super(props);
+
+        this.terminate = terminate.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+        this.getSelectionState = isHoverForInteractiveType("yCoordinateList").bind(this);
+
+        this.state = {};
+    }
+
+    public render() {
+        const { yCoordinateList } = this.props;
+        const { override } = this.state;
+        return (
+            <g>
+                {yCoordinateList.map((each, idx) => {
+                    const props = each;
+                    return (
+                        <EachInteractiveYCoordinate
+                            key={each.id}
+                            ref={this.saveNodeType(idx)}
+                            index={idx}
+                            {...props}
+                            selected={each.selected}
+                            yValue={getValueFromOverride(override, idx, "yValue", each.yValue)}
+                            onDelete={this.handleDelete}
+         
