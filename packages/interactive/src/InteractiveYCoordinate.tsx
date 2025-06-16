@@ -139,4 +139,27 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
                             selected={each.selected}
                             yValue={getValueFromOverride(override, idx, "yValue", each.yValue)}
                             onDelete={this.handleDelete}
-         
+                            onDrag={this.handleDrag}
+                            onDragComplete={this.handleDragComplete}
+                            edgeInteractiveCursor="react-financial-charts-move-cursor"
+                        />
+                    );
+                })}
+            </g>
+        );
+    }
+
+    private readonly handleDelete = (e: React.MouseEvent, index: number | undefined, moreProps: any) => {
+        const { onDelete, yCoordinateList } = this.props;
+        if (onDelete !== undefined && index !== undefined) {
+            onDelete(e, yCoordinateList[index], moreProps);
+        }
+    };
+
+    private readonly handleDragComplete = (e: React.MouseEvent, moreProps: any) => {
+        const { override } = this.state;
+        if (isDefined(override)) {
+            const { yCoordinateList } = this.props;
+            const newAlertList = yCoordinateList.map((each, idx) => {
+                const selected = idx === override.index;
+                return selected
