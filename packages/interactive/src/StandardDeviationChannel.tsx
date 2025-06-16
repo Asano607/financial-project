@@ -236,4 +236,34 @@ export class StandardDeviationChannel extends React.Component<
         if (isDefined(override)) {
             const newChannels = channels.map((each, idx) =>
                 idx === override.index
-                 
+                    ? {
+                          ...each,
+                          start: [override.x1Value, override.y1Value],
+                          end: [override.x2Value, override.y2Value],
+                          selected: true,
+                      }
+                    : each,
+            );
+            this.setState(
+                {
+                    override: null,
+                },
+                () => {
+                    const { onComplete } = this.props;
+                    if (onComplete !== undefined) {
+                        onComplete(e, newChannels, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleDragLine = (e: React.MouseEvent, index: number | undefined, newXYValue: any) => {
+        this.setState({
+            override: {
+                index,
+                ...newXYValue,
+            },
+        });
+    };
+}
