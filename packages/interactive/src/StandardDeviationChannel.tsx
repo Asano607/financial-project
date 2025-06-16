@@ -151,4 +151,27 @@ export class StandardDeviationChannel extends React.Component<
                 <MouseLocationIndicator
                     enabled={enabled}
                     snap
-                    snapTo={snapT
+                    snapTo={snapTo}
+                    r={currentPositionRadius}
+                    stroke={currentPositionStroke}
+                    opacity={currentPositionOpacity}
+                    strokeWidth={currentPositionStrokeWidth}
+                    onMouseDown={this.handleStart}
+                    onClick={this.handleEnd}
+                    onMouseMove={this.handleDrawLine}
+                />
+            </g>
+        );
+    }
+
+    private handleEnd = (e: React.MouseEvent, xyValue: any, moreProps: any) => {
+        const { current } = this.state;
+        const { appearance, channels } = this.props;
+
+        if (this.mouseMoved && isDefined(current) && isDefined(current.start)) {
+            const newChannels = [
+                ...channels.map((d) => ({ ...d, selected: false })),
+                {
+                    start: current.start,
+                    end: xyValue,
+                    selected: true
