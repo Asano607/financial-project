@@ -79,4 +79,35 @@ export class StandardDeviationChannel extends React.Component<
 
         this.terminate = terminate.bind(this);
         this.saveNodeType = saveNodeType.bind(this);
-        this.getSelectionState = isHoverForInteract
+        this.getSelectionState = isHoverForInteractiveType("channels").bind(this);
+
+        this.state = {};
+    }
+
+    public render() {
+        const {
+            appearance,
+            channels,
+            currentPositionOpacity,
+            currentPositionRadius = StandardDeviationChannel.defaultProps.currentPositionRadius,
+            currentPositionStroke,
+            currentPositionStrokeWidth,
+            enabled,
+            hoverText,
+            snapTo,
+        } = this.props;
+        const { current, override } = this.state;
+
+        const eachDefaultAppearance = {
+            ...StandardDeviationChannel.defaultProps.appearance,
+            ...appearance,
+        };
+
+        const hoverTextDefault = {
+            ...StandardDeviationChannel.defaultProps.hoverText,
+            ...hoverText,
+        };
+
+        const tempLine =
+            isDefined(current) && isDefined(current.end) ? (
+                <EachLinearRegressionChann
