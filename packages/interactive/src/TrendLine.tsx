@@ -133,4 +133,16 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
                         <EachTrendLine
                             key={idx}
                             ref={this.saveNodeType(idx)}
-             
+                            index={idx}
+                            type={each.type}
+                            selected={each.selected}
+                            x1Value={getValueFromOverride(override, idx, "x1Value", each.start[0])}
+                            y1Value={getValueFromOverride(override, idx, "y1Value", each.start[1])}
+                            x2Value={getValueFromOverride(override, idx, "x2Value", each.end[0])}
+                            y2Value={getValueFromOverride(override, idx, "y2Value", each.end[1])}
+                            strokeStyle={eachAppearance.strokeStyle}
+                            strokeWidth={eachAppearance.strokeWidth}
+                            strokeOpacity={eachAppearance.strokeOpacity}
+                            strokeDasharray={eachAppearance.strokeDasharray}
+                            edgeStroke={eachAppearance.edgeStroke}
+                            edgeFill={eachAppeara
