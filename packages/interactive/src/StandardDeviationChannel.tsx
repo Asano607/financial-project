@@ -47,4 +47,36 @@ export class StandardDeviationChannel extends React.Component<
             strokeWidth: 1,
             fill: "#8AAFE2",
             edgeStrokeWidth: 2,
-            edgeStr
+            edgeStroke: "#000000",
+            edgeFill: "#FFFFFF",
+            r: 5,
+        },
+        currentPositionStroke: "#000000",
+        currentPositionOpacity: 1,
+        currentPositionStrokeWidth: 3,
+        currentPositionRadius: 4,
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: "auto",
+            bgWidth: "auto",
+            text: "Click and drag the edge circles",
+            selectedText: "",
+        },
+        channels: [],
+    };
+
+    // @ts-ignore
+    private getSelectionState: any;
+    private mouseMoved: any;
+    private saveNodeType: any;
+
+    // @ts-ignore
+    private terminate: any;
+
+    public constructor(props: StandardDeviationChannelProps) {
+        super(props);
+
+        this.terminate = terminate.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+        this.getSelectionState = isHoverForInteract
