@@ -133,4 +133,22 @@ export class StandardDeviationChannel extends React.Component<
                     return (
                         <EachLinearRegressionChannel
                             key={idx}
-                            ref={this.saveNodeT
+                            ref={this.saveNodeType(idx)}
+                            index={idx}
+                            selected={each.selected}
+                            x1Value={getValueFromOverride(override, idx, "x1Value", each.start[0])}
+                            x2Value={getValueFromOverride(override, idx, "x2Value", each.end[0])}
+                            appearance={eachAppearance}
+                            snapTo={snapTo}
+                            hoverText={eachHoverText}
+                            onDrag={this.handleDragLine}
+                            onDragComplete={this.handleDragLineComplete}
+                            edgeInteractiveCursor="react-financial-charts-move-cursor"
+                        />
+                    );
+                })}
+                {tempLine}
+                <MouseLocationIndicator
+                    enabled={enabled}
+                    snap
+                    snapTo={snapT
