@@ -174,4 +174,37 @@ export class StandardDeviationChannel extends React.Component<
                 {
                     start: current.start,
                     end: xyValue,
-                    selected: true
+                    selected: true,
+                    appearance,
+                },
+            ];
+
+            this.setState(
+                {
+                    current: null,
+                },
+                () => {
+                    const { onComplete } = this.props;
+                    if (onComplete !== undefined) {
+                        onComplete(e, newChannels, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleStart = (_: React.MouseEvent, xyValue: any) => {
+        const { current } = this.state;
+
+        if (isNotDefined(current) || isNotDefined(current.start)) {
+            this.mouseMoved = false;
+
+            this.setState(
+                {
+                    current: {
+                        start: xyValue,
+                        end: null,
+                    },
+                },
+                () => {
+                    const { o
