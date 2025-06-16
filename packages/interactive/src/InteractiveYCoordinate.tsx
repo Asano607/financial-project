@@ -163,3 +163,37 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
             const newAlertList = yCoordinateList.map((each, idx) => {
                 const selected = idx === override.index;
                 return selected
+                    ? {
+                          ...each,
+                          yValue: override.yValue,
+                          selected,
+                      }
+                    : {
+                          ...each,
+                          selected,
+                      };
+            });
+            const draggedAlert = newAlertList[override.index];
+            this.setState(
+                {
+                    override: null,
+                },
+                () => {
+                    const { onDragComplete } = this.props;
+                    if (onDragComplete !== undefined) {
+                        onDragComplete(e, newAlertList, moreProps, draggedAlert);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleDrag = (_: React.MouseEvent, index: any, yValue: any) => {
+        this.setState({
+            override: {
+                index,
+                yValue,
+            },
+        });
+    };
+}
