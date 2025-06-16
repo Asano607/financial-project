@@ -75,4 +75,37 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
     // @ts-ignore
     private terminate: any;
 
-    public constructor(pr
+    public constructor(props: TrendLineProps) {
+        super(props);
+
+        this.terminate = terminate.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.getSelectionState = isHoverForInteractiveType("trends").bind(this);
+
+        this.state = {};
+    }
+
+    public render() {
+        const {
+            appearance,
+            currentPositionstrokeOpacity,
+            currentPositionRadius = TrendLine.defaultProps.currentPositionRadius,
+            currentPositionStroke,
+            currentPositionStrokeWidth,
+            enabled,
+            hoverText,
+            shouldDisableSnap,
+            snap,
+            snapTo,
+            trends,
+            type,
+        } = this.props;
+
+        const { current, override } = this.state;
+
+        const tempLine =
+            isDefined(current) && isDefined(current.end) ? (
+                <InteractiveStraightLine
+                    type={type}
+                
