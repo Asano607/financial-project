@@ -110,4 +110,27 @@ export class StandardDeviationChannel extends React.Component<
 
         const tempLine =
             isDefined(current) && isDefined(current.end) ? (
-                <EachLinearRegressionChann
+                <EachLinearRegressionChannel
+                    interactive={false}
+                    x1Value={current.start[0]}
+                    x2Value={current.end[0]}
+                    appearance={eachDefaultAppearance}
+                    hoverText={hoverTextDefault}
+                />
+            ) : null;
+
+        return (
+            <g>
+                {channels.map((each, idx) => {
+                    const eachAppearance = isDefined(each.appearance)
+                        ? { ...eachDefaultAppearance, ...each.appearance }
+                        : eachDefaultAppearance;
+
+                    const eachHoverText = isDefined(each.hoverText)
+                        ? { ...hoverTextDefault, ...each.hoverText }
+                        : hoverTextDefault;
+
+                    return (
+                        <EachLinearRegressionChannel
+                            key={idx}
+                            ref={this.saveNodeT
