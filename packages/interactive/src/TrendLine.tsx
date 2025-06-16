@@ -108,4 +108,29 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
             isDefined(current) && isDefined(current.end) ? (
                 <InteractiveStraightLine
                     type={type}
-                
+                    x1Value={current.start[0]}
+                    y1Value={current.start[1]}
+                    x2Value={current.end[0]}
+                    y2Value={current.end[1]}
+                    strokeStyle={appearance.strokeStyle}
+                    strokeWidth={appearance.strokeWidth}
+                />
+            ) : null;
+
+        return (
+            <g>
+                {trends.map((each, idx) => {
+                    const eachAppearance = isDefined(each.appearance)
+                        ? { ...appearance, ...each.appearance }
+                        : appearance;
+
+                    const hoverTextWithDefault = {
+                        ...TrendLine.defaultProps.hoverText,
+                        ...hoverText,
+                    };
+
+                    return (
+                        <EachTrendLine
+                            key={idx}
+                            ref={this.saveNodeType(idx)}
+             
