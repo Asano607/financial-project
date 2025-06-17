@@ -190,4 +190,33 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
                 },
             ];
             this.setState(
-     
+                {
+                    current: null,
+                    trends: newTrends,
+                },
+                () => {
+                    const { onComplete } = this.props;
+                    if (onComplete !== undefined) {
+                        onComplete(e, newTrends, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleStart = (e: React.MouseEvent, xyValue: any, moreProps: any) => {
+        const { current } = this.state;
+
+        if (isNotDefined(current) || isNotDefined(current.start)) {
+            this.mouseMoved = false;
+
+            this.setState(
+                {
+                    current: {
+                        start: xyValue,
+                        end: null,
+                    },
+                },
+                () => {
+                    const { onStart } = this.props;
+                    if (onStart !== undefined
