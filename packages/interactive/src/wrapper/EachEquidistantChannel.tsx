@@ -57,4 +57,31 @@ export class EachEquidistantChannel extends React.Component<EachEquidistantChann
     private saveNodeType: any;
 
     public constructor(props: EachEquidistantChannelProps) {
-        super(pro
+        super(props);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+            hover: false,
+        };
+    }
+
+    public render() {
+        const { startXY, endXY, dy } = this.props;
+        const { interactive, hoverText, appearance } = this.props;
+        const { edgeFill, edgeFill2, stroke, strokeWidth, fill } = appearance;
+        const { selected } = this.props;
+        const { onDragComplete } = this.props;
+        const { hover } = this.state;
+        const { enable: hoverTextEnabled, ...restHoverTextProps } = hoverText;
+
+        const hoverHandler = interactive ? { onHover: this.handleHover, onUnHover: this.handleHover } : {};
+
+        const line1Edge =
+            isDefined(startXY) && isDefined(endXY) ? (
+                <g>
+                    {this.getEdgeCircle({
+                        xy: startXY,
+                        dragHandler: this.handleLine1Edge1Drag,
+                        cursor: "react-financ
