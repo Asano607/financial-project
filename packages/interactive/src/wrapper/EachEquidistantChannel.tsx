@@ -24,4 +24,37 @@ export interface EachEquidistantChannelProps {
     readonly appearance: {
         readonly stroke: string;
         readonly strokeWidth: number;
-        readonly fill
+        readonly fill: string;
+        readonly edgeStroke: string;
+        readonly edgeFill: string;
+        readonly edgeFill2: string;
+        readonly edgeStrokeWidth: number;
+        readonly r: number;
+    };
+    readonly index?: number;
+    readonly onDrag: (e: React.MouseEvent, index: number | undefined, moreProps: any) => void;
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+}
+
+interface EachEquidistantChannelState {
+    hover: boolean;
+}
+
+export class EachEquidistantChannel extends React.Component<EachEquidistantChannelProps, EachEquidistantChannelState> {
+    public static defaultProps = {
+        yDisplayFormat: (d: number) => d.toFixed(2),
+        interactive: true,
+        selected: false,
+        onDrag: noop,
+        hoverText: {
+            enable: false,
+        },
+    };
+
+    private dragStart: any;
+    // @ts-ignore
+    private isHover: any;
+    private saveNodeType: any;
+
+    public constructor(props: EachEquidistantChannelProps) {
+        super(pro
