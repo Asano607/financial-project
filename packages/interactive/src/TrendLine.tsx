@@ -248,4 +248,36 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
                 idx === override.index
                     ? {
                           ...each,
-                          start: [ove
+                          start: [override.x1Value, override.y1Value],
+                          end: [override.x2Value, override.y2Value],
+                          selected: true,
+                      }
+                    : {
+                          ...each,
+                          selected: false,
+                      },
+            );
+
+            this.setState(
+                {
+                    override: null,
+                },
+                () => {
+                    const { onComplete } = this.props;
+                    if (onComplete !== undefined) {
+                        onComplete(e, newTrends, moreProps);
+                    }
+                },
+            );
+        }
+    };
+
+    private readonly handleDragLine = (_: React.MouseEvent, index: number | undefined, newXYValue: any) => {
+        this.setState({
+            override: {
+                index,
+                ...newXYValue,
+            },
+        });
+    };
+}
