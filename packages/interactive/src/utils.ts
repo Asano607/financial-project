@@ -64,4 +64,38 @@ export function isHover(moreProps: any) {
 function getMouseXY(moreProps: any, [ox, oy]: any) {
     if (Array.isArray(moreProps.mouseXY)) {
         const {
-     
+            mouseXY: [x, y],
+        } = moreProps;
+        const mouseXY = [x - ox, y - oy];
+        return mouseXY;
+    }
+    return moreProps.mouseXY;
+}
+
+export function getMorePropsForChart(moreProps: any, chartId: any) {
+    const { chartConfig: chartConfigList } = moreProps;
+    const chartConfig = chartConfigList.find((each: any) => each.id === chartId);
+
+    const { origin } = chartConfig;
+    const mouseXY = getMouseXY(moreProps, origin);
+    return {
+        ...moreProps,
+        chartConfig,
+        mouseXY,
+    };
+}
+
+export function getSelected(interactives: any) {
+    const selected = interactives
+        .map((each: any) => {
+            const objects = each.objects.filter((obj: any) => {
+                return obj.selected;
+            });
+            return {
+                ...each,
+                objects,
+            };
+        })
+        .filter((each: any) => each.objects.length > 0);
+    return selected;
+}
