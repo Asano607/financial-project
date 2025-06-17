@@ -33,4 +33,35 @@ export function saveNodeType(type: any) {
         }
     };
 }
-export function i
+export function isHoverForInteractiveType(interactiveType: any) {
+    return function (moreProps: any) {
+        // this has to be function as it is bound to this
+
+        // @ts-ignore
+        if (isDefined(this.nodes)) {
+            // @ts-ignore
+            const selecedNodes = this.nodes.map((node) => node.isHover(moreProps));
+            // @ts-ignore
+            const interactive = this.props[interactiveType].map((t, idx) => {
+                return {
+                    ...t,
+                    selected: selecedNodes[idx],
+                };
+            });
+            return interactive;
+        }
+    };
+}
+
+export function isHover(moreProps: any) {
+    // @ts-ignore
+    const hovering = mapObject(this.nodes, (node) => node.isHover(moreProps)).reduce((a, b) => {
+        return a || b;
+    });
+    return hovering;
+}
+
+function getMouseXY(moreProps: any, [ox, oy]: any) {
+    if (Array.isArray(moreProps.mouseXY)) {
+        const {
+     
