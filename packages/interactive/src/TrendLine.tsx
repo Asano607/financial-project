@@ -164,4 +164,30 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
                     snapTo={snapTo}
                     r={currentPositionRadius}
                     stroke={currentPositionStroke}
-                    op
+                    opacity={currentPositionstrokeOpacity}
+                    strokeWidth={currentPositionStrokeWidth}
+                    onMouseDown={this.handleStart}
+                    onClick={this.handleEnd}
+                    onMouseMove={this.handleDrawLine}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleEnd = (e: React.MouseEvent, xyValue: any, moreProps: any) => {
+        const { current } = this.state;
+        const { trends, appearance, type } = this.props;
+
+        if (this.mouseMoved && isDefined(current) && isDefined(current.start)) {
+            const newTrends = [
+                ...trends.map((d) => ({ ...d, selected: false })),
+                {
+                    start: current.start,
+                    end: xyValue,
+                    selected: true,
+                    appearance,
+                    type,
+                },
+            ];
+            this.setState(
+     
