@@ -159,4 +159,41 @@ export class EachEquidistantChannel extends React.Component<EachEquidistantChann
                 strokeStyle={edgeStroke}
                 strokeWidth={edgeStrokeWidth}
                 interactiveCursorClass={cursor}
-              
+                onDragStart={this.handleDragStart}
+                onDrag={dragHandler}
+                onDragComplete={onDragComplete}
+            />
+        );
+    };
+
+    private readonly handleChannelHeightChange = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag } = this.props;
+
+        const { startXY, endXY } = this.dragStart;
+
+        const {
+            chartConfig: { yScale },
+        } = moreProps;
+        const { startPos, mouseXY } = moreProps;
+
+        const y2 = yScale(endXY[1]);
+
+        const dy = startPos[1] - mouseXY[1];
+
+        const newY2Value = yScale.invert(y2 - dy);
+
+        const newDy = newY2Value - endXY[1] + this.dragStart.dy;
+
+        onDrag(e, index, {
+            startXY,
+            endXY,
+            dy: newDy,
+        });
+    };
+
+    private readonly handleLine1Edge2Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag } = this.props;
+        const { endXY } = this.dragStart;
+
+        const {
+            start
