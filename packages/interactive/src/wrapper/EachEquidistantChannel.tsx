@@ -131,4 +131,32 @@ export class EachEquidistantChannel extends React.Component<EachEquidistantChann
                     fillStyle={fill}
                     interactiveCursorClass="react-financial-charts-move-cursor"
                     onDragStart={this.handleDragStart}
-                    onDrag={this.handleChan
+                    onDrag={this.handleChannelDrag}
+                    onDragComplete={onDragComplete}
+                />
+                {line1Edge}
+                {line2Edge}
+                <HoverTextNearMouse show={hoverTextEnabled && hover && !selected} {...restHoverTextProps} />
+            </g>
+        );
+    }
+
+    private readonly getEdgeCircle = ({ xy, dragHandler, cursor, fill, edge }: any) => {
+        const { hover } = this.state;
+        const { appearance } = this.props;
+        const { edgeStroke, edgeStrokeWidth, r } = appearance;
+        const { selected } = this.props;
+        const { onDragComplete } = this.props;
+
+        return (
+            <ClickableCircle
+                ref={this.saveNodeType(edge)}
+                show={selected || hover}
+                cx={xy[0]}
+                cy={xy[1]}
+                r={r}
+                fillStyle={fill}
+                strokeStyle={edgeStroke}
+                strokeWidth={edgeStrokeWidth}
+                interactiveCursorClass={cursor}
+              
