@@ -108,4 +108,27 @@ export class EachEquidistantChannel extends React.Component<EachEquidistantChann
                         edge: "line2edge1",
                     })}
                     {this.getEdgeCircle({
-       
+                        xy: [endXY[0], endXY[1] + dy],
+                        dragHandler: this.handleChannelHeightChange,
+                        cursor: "react-financial-charts-ns-resize-cursor",
+                        fill: edgeFill2,
+                        edge: "line2edge2",
+                    })}
+                </g>
+            ) : null;
+
+        return (
+            <g>
+                <ChannelWithArea
+                    ref={this.saveNodeType("channel")}
+                    selected={selected || hover}
+                    {...hoverHandler}
+                    startXY={startXY}
+                    endXY={endXY}
+                    dy={dy}
+                    strokeStyle={stroke}
+                    strokeWidth={hover || selected ? strokeWidth + 1 : strokeWidth}
+                    fillStyle={fill}
+                    interactiveCursorClass="react-financial-charts-move-cursor"
+                    onDragStart={this.handleDragStart}
+                    onDrag={this.handleChan
