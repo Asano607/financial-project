@@ -49,4 +49,42 @@ interface EachFibRetracementState {
 
 export class EachFibRetracement extends React.Component<EachFibRetracementProps, EachFibRetracementState> {
     public static defaultProps = {
-        yDisplayFormat: 
+        yDisplayFormat: (d: number) => d.toFixed(2),
+        interactive: true,
+        appearance: {
+            strokeStyle: "#000000",
+            strokeWidth: 1,
+            fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+            fontSize: 10,
+            fontFill: "#000000",
+            edgeStroke: "#000000",
+            edgeFill: "#FFFFFF",
+            nsEdgeFill: "#000000",
+            edgeStrokeWidth: 1,
+            r: 5,
+        },
+        selected: false,
+        onDrag: noop,
+        hoverText: {
+            enable: false,
+        },
+    };
+
+    private dragStart: any;
+    // @ts-ignore
+    private isHover: any;
+    private saveNodeType: any;
+
+    public constructor(props: EachFibRetracementProps) {
+        super(props);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+            hover: false,
+        };
+    }
+
+    public render() {
+ 
