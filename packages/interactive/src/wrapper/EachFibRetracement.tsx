@@ -21,4 +21,32 @@ export interface EachFibRetracementProps {
         readonly fontFill: string;
         readonly edgeStroke: string;
         readonly edgeFill: string;
-        readonly nsEdgeFil
+        readonly nsEdgeFill: string;
+        readonly edgeStrokeWidth: number;
+        readonly r: number;
+    };
+    readonly interactive: boolean;
+    readonly hoverText: {
+        readonly enable: boolean;
+        readonly fontFamily: string;
+        readonly fontSize: number;
+        readonly fill: string;
+        readonly text: string;
+        readonly bgFill: string;
+        readonly bgOpacity: number;
+        readonly bgWidth: number | string;
+        readonly bgHeight: number | string;
+        readonly selectedText: string;
+    };
+    readonly index?: number;
+    readonly onDrag: (e: React.MouseEvent, index: number | undefined, moreProps: any) => void;
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+}
+
+interface EachFibRetracementState {
+    hover: boolean;
+}
+
+export class EachFibRetracement extends React.Component<EachFibRetracementProps, EachFibRetracementState> {
+    public static defaultProps = {
+        yDisplayFormat: 
