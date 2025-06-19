@@ -110,4 +110,27 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
         return (
             <g>
                 {lines.map((line, j) => {
-      
+                    const text = `${yDisplayFormat(line.y)} (${line.percent.toFixed(2)}%)`;
+
+                    const xyProvider = ({ xScale, chartConfig }: any) => {
+                        const { yScale } = chartConfig;
+                        const {
+                            x1: lineX1,
+                            y1: lineY1,
+                            x2: lineX2,
+                        } = generateLine({
+                            type: lineType,
+                            start: [line.x1, line.y],
+                            end: [line.x2, line.y],
+                            xScale,
+                            yScale,
+                        });
+
+                        const x = xScale(Math.min(lineX1, lineX2)) + 10;
+                        const y = yScale(lineY1) + dir * 4;
+                        return [x, y];
+                    };
+
+                    const firstOrLast = j === 0 || j === lines.length - 1;
+
+             
