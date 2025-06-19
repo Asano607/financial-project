@@ -87,4 +87,27 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
     }
 
     public render() {
- 
+        const { x1, x2, y1, y2 } = this.props;
+        const { interactive, yDisplayFormat, type, appearance } = this.props;
+        const { strokeStyle, strokeWidth } = appearance;
+        const { fontFamily, fontSize, fontFill } = appearance;
+        const { edgeStroke, edgeFill, nsEdgeFill, edgeStrokeWidth, r } = appearance;
+        const { hoverText, selected } = this.props;
+        const { hover } = this.state;
+        const { onDragComplete } = this.props;
+        const lines = helper({ x1, x2, y1, y2 });
+
+        const {
+            enable: hoverTextEnabled,
+            selectedText: hoverTextSelected,
+            text: hoverTextUnselected,
+            ...restHoverTextProps
+        } = hoverText;
+
+        const lineType = type === "EXTEND" ? "XLINE" : type === "BOUND" ? "LINE" : "RAY";
+        const dir = head(lines).y1 > last(lines).y1 ? 3 : -1.3;
+
+        return (
+            <g>
+                {lines.map((line, j) => {
+      
