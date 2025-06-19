@@ -265,4 +265,38 @@ export class EachEquidistantChannel extends React.Component<EachEquidistantChann
         const x1 = xScale(startXY[0]);
         const y1 = yScale(startXY[1]);
         const x2 = xScale(endXY[0]);
-        const y2 = yScale(
+        const y2 = yScale(endXY[1]);
+
+        const dx = startPos[0] - mouseXY[0];
+        const dy = startPos[1] - mouseXY[1];
+
+        const newX1Value = getXValue(xScale, xAccessor, [x1 - dx, y1 - dy], fullData);
+        const newY1Value = yScale.invert(y1 - dy);
+        const newX2Value = getXValue(xScale, xAccessor, [x2 - dx, y2 - dy], fullData);
+        const newY2Value = yScale.invert(y2 - dy);
+
+        onDrag(e, index, {
+            startXY: [newX1Value, newY1Value],
+            endXY: [newX2Value, newY2Value],
+            dy: this.dragStart.dy,
+        });
+    };
+
+    private readonly handleDragStart = () => {
+        const { startXY, endXY, dy } = this.props;
+
+        this.dragStart = {
+            startXY,
+            endXY,
+            dy,
+        };
+    };
+
+    private readonly handleHover = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.hover !== moreProps.hovering) {
+            this.setState({
+                hover: moreProps.hovering,
+            });
+        }
+    };
+}
