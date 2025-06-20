@@ -153,4 +153,23 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
                             ? this.handleLineNSResizeTop
                             : j === lines.length - 1
                             ? this.handleLineNSResizeBottom
-                   
+                            : this.handleEdge1Drag;
+                    const edge2DragHandler =
+                        j === 0
+                            ? this.handleLineNSResizeTop
+                            : j === lines.length - 1
+                            ? this.handleLineNSResizeBottom
+                            : this.handleEdge2Drag;
+
+                    const hoverHandler = interactive ? { onHover: this.handleHover, onUnHover: this.handleHover } : {};
+                    return (
+                        <g key={j}>
+                            <InteractiveStraightLine
+                                ref={this.saveNodeType(`line_${j}`)}
+                                selected={selected || hover}
+                                {...hoverHandler}
+                                type={lineType}
+                                x1Value={line.x1}
+                                y1Value={line.y}
+                                x2Value={line.x2}
+ 
