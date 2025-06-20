@@ -229,3 +229,45 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
 
     private readonly handleEdge2Drag = (e: React.MouseEvent, moreProps: any) => {
         const { index, onDrag, x1, y1, y2 } = this.props;
+
+        const [x2] = getNewXY(moreProps);
+
+        onDrag(e, index, {
+            x1,
+            y1,
+            x2,
+            y2,
+        });
+    };
+
+    private readonly handleEdge1Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, y1, x2, y2 } = this.props;
+
+        const [x1] = getNewXY(moreProps);
+
+        onDrag(e, index, {
+            x1,
+            y1,
+            x2,
+            y2,
+        });
+    };
+
+    private readonly handleLineNSResizeBottom = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, x1, y1, x2 } = this.props;
+
+        const [, y2] = getNewXY(moreProps);
+
+        onDrag(e, index, {
+            x1,
+            y1,
+            x2,
+            y2,
+        });
+    };
+
+    private readonly handleLineNSResizeTop = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, x1, x2, y2 } = this.props;
+
+        const [, y1] = getNewXY(moreProps);
+
