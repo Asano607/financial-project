@@ -172,4 +172,21 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
                                 x1Value={line.x1}
                                 y1Value={line.y}
                                 x2Value={line.x2}
- 
+                                y2Value={line.y}
+                                strokeStyle={strokeStyle}
+                                strokeWidth={hover || selected ? strokeWidth + 1 : strokeWidth}
+                                interactiveCursorClass={interactiveCursorClass}
+                                onDragStart={this.handleLineDragStart}
+                                onDrag={dragHandler}
+                                onDragComplete={onDragComplete}
+                            />
+                            <Text
+                                selected={selected}
+                                xyProvider={xyProvider}
+                                fontFamily={fontFamily}
+                                fontSize={fontSize}
+                                fillStyle={fontFill}
+                            >
+                                {text}
+                            </Text>
+                            <ClickableC
