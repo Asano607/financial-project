@@ -207,4 +207,25 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
                                 show={selected || hover}
                                 cx={line.x2}
                                 cy={line.y}
-  
+                                r={r}
+                                fillStyle={firstOrLast ? nsEdgeFill : edgeFill}
+                                strokeStyle={edgeStroke}
+                                strokeWidth={edgeStrokeWidth}
+                                interactiveCursorClass={interactiveEdgeCursorClass}
+                                onDrag={edge2DragHandler}
+                                onDragComplete={onDragComplete}
+                            />
+                        </g>
+                    );
+                })}
+                <HoverTextNearMouse
+                    show={hoverTextEnabled && hover}
+                    {...restHoverTextProps}
+                    text={selected ? hoverTextSelected : hoverTextUnselected}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleEdge2Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, x1, y1, y2 } = this.props;
