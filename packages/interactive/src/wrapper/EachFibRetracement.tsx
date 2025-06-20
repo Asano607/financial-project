@@ -189,4 +189,22 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
                             >
                                 {text}
                             </Text>
-                            <ClickableC
+                            <ClickableCircle
+                                ref={this.saveNodeType("edge1")}
+                                show={selected || hover}
+                                cx={line.x1}
+                                cy={line.y}
+                                r={r}
+                                fillStyle={firstOrLast ? nsEdgeFill : edgeFill}
+                                strokeStyle={edgeStroke}
+                                strokeWidth={edgeStrokeWidth}
+                                interactiveCursorClass={interactiveEdgeCursorClass}
+                                onDrag={edge1DragHandler}
+                                onDragComplete={onDragComplete}
+                            />
+                            <ClickableCircle
+                                ref={this.saveNodeType("edge2")}
+                                show={selected || hover}
+                                cx={line.x2}
+                                cy={line.y}
+  
