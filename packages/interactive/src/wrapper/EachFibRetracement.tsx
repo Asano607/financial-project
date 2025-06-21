@@ -302,4 +302,45 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
 
         const newX1Value = getXValue(xScale, xAccessor, [x1 - dx, y1 - dy], fullData);
         const newY1Value = yScale.invert(y1 - dy);
-        const newX2Value = getXValue(xScale, xAccessor, [
+        const newX2Value = getXValue(xScale, xAccessor, [x2 - dx, y2 - dy], fullData);
+        const newY2Value = yScale.invert(y2 - dy);
+
+        onDrag(e, index, {
+            x1: newX1Value,
+            y1: newY1Value,
+            x2: newX2Value,
+            y2: newY2Value,
+        });
+    };
+
+    private readonly handleLineDragStart = () => {
+        const { x1, y1, x2, y2 } = this.props;
+
+        this.dragStart = {
+            x1,
+            y1,
+            x2,
+            y2,
+        };
+    };
+
+    private readonly handleHover = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.hover !== moreProps.hovering) {
+            this.setState({
+                hover: moreProps.hovering,
+            });
+        }
+    };
+}
+
+function helper({ x1, y1, x2, y2 }: any) {
+    const dy = y2 - y1;
+    const retracements = [100, 61.8, 50, 38.2, 23.6, 0].map((each) => ({
+        percent: each,
+        x1,
+        x2,
+        y: y2 - (each / 100) * dy,
+    }));
+
+    return retracements;
+}
