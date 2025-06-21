@@ -82,4 +82,32 @@ export class EachGannFan extends React.Component<EachGannFanProps, EachGannFanSt
     // @ts-ignore
     private isHover: any;
     private dragStart: any;
-    private saveNodeType: any
+    private saveNodeType: any;
+
+    public constructor(props: EachGannFanProps) {
+        super(props);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+            hover: false,
+        };
+    }
+
+    public render() {
+        const { startXY, endXY } = this.props;
+        const { interactive, appearance } = this.props;
+        const { edgeFill, stroke, strokeWidth, fill } = appearance;
+        const { fontFamily, fontSize, fontFill } = appearance;
+        const { hoverText, selected } = this.props;
+        const { onDragComplete } = this.props;
+        const { hover } = this.state;
+        const { enable: hoverTextEnabled, ...restHoverTextProps } = hoverText;
+
+        const hoverHandler = interactive ? { onHover: this.handleHover, onUnHover: this.handleHover } : {};
+
+        const line1Edge =
+            isDefined(startXY) && isDefined(endXY) ? (
+                <g>
+                    {this.g
