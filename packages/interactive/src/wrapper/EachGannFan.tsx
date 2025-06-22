@@ -110,4 +110,29 @@ export class EachGannFan extends React.Component<EachGannFanProps, EachGannFanSt
         const line1Edge =
             isDefined(startXY) && isDefined(endXY) ? (
                 <g>
-                    {this.g
+                    {this.getEdgeCircle({
+                        xy: startXY,
+                        dragHandler: this.handleLine1Edge1Drag,
+                        cursor: "react-financial-charts-move-cursor",
+                        fill: edgeFill,
+                        edge: "edge1",
+                    })}
+                    {this.getEdgeCircle({
+                        xy: endXY,
+                        dragHandler: this.handleLine1Edge2Drag,
+                        cursor: "react-financial-charts-move-cursor",
+                        fill: edgeFill,
+                        edge: "edge2",
+                    })}
+                </g>
+            ) : null;
+
+        return (
+            <g>
+                <GannFan
+                    ref={this.saveNodeType("fan")}
+                    selected={hover || selected}
+                    {...hoverHandler}
+                    startXY={startXY}
+                    endXY={endXY}
+                    strokeStyle={st
