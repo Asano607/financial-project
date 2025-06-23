@@ -90,4 +90,31 @@ export class EachLinearRegressionChannel extends React.Component<
         const {
             x1Value,
             x2Value,
-  
+            appearance,
+            edgeInteractiveCursor,
+            hoverText,
+            interactive,
+            selected,
+            onDragComplete,
+        } = this.props;
+        const { stroke, strokeWidth, fill, r, edgeStrokeWidth, edgeFill, edgeStroke } = appearance;
+        const { hover } = this.state;
+
+        const hoverHandler = interactive ? { onHover: this.handleHover, onUnHover: this.handleHover } : {};
+
+        const {
+            enable: hoverTextEnabled,
+            selectedText: hoverTextSelected,
+            text: hoverTextUnselected,
+            ...restHoverTextProps
+        } = hoverText;
+
+        return (
+            <g>
+                <LinearRegressionChannelWithArea
+                    ref={this.saveNodeType("area")}
+                    selected={selected || hover}
+                    {...hoverHandler}
+                    x1Value={x1Value}
+                    x2Value={x2Value}
+   
