@@ -51,4 +51,43 @@ export class EachInteractiveYCoordinate extends React.Component<
     private saveNodeType: any;
 
     public constructor(props: EachInteractiveYCoordinateProps) {
-     
+        super(props);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+            hover: false,
+            closeIconHover: false,
+        };
+    }
+
+    public render() {
+        const {
+            yValue,
+            bgFill,
+            textFill,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            fontStyle,
+            text,
+            selected,
+            onDragComplete,
+            stroke,
+            strokeDasharray,
+            strokeWidth,
+            edge,
+            textBox,
+            draggable,
+        } = this.props;
+
+        const { hover, closeIconHover } = this.state;
+
+        const hoverHandler = {
+            onHover: this.handleHover,
+            onUnHover: this.handleHover,
+        };
+
+        const dragProps = draggable
+      
