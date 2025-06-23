@@ -23,4 +23,32 @@ export interface EachLinearRegressionChannelProps {
         readonly r: number;
     };
     readonly edgeInteractiveCursor?: string;
-    readonly onDrag?: (e: React.MouseEvent, in
+    readonly onDrag?: (e: React.MouseEvent, index: number | undefined, x1y1: { x1Value: any; x2Value: any }) => void;
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly snapTo?: (datum: any) => number;
+    readonly interactive: boolean;
+    readonly selected: boolean;
+    readonly hoverText: {
+        readonly enable: boolean;
+        readonly fontFamily: string;
+        readonly fontSize: number;
+        readonly fill: string;
+        readonly text: string;
+        readonly bgFill: string;
+        readonly bgOpacity: number;
+        readonly bgWidth: number | string;
+        readonly bgHeight: number | string;
+        readonly selectedText: string;
+    };
+}
+
+interface EachLinearRegressionChannelState {
+    hover: boolean;
+}
+
+export class EachLinearRegressionChannel extends React.Component<
+    EachLinearRegressionChannelProps,
+    EachLinearRegressionChannelState
+> {
+    public static defaultProps = {
+        appear
