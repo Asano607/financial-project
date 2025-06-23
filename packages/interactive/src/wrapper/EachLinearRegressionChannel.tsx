@@ -51,4 +51,43 @@ export class EachLinearRegressionChannel extends React.Component<
     EachLinearRegressionChannelState
 > {
     public static defaultProps = {
-        appear
+        appearance: {
+            stroke: "#000000",
+            strokeWidth: 1,
+            fill: "rgba(138, 175, 226, 0.7)",
+            edgeStrokeWidth: 2,
+            edgeStroke: "#000000",
+            edgeFill: "#FFFFFF",
+            r: 5,
+        },
+        interactive: true,
+        selected: false,
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: 18,
+            bgWidth: 175,
+            text: "Click and drag the edge circles",
+        },
+    };
+
+    // @ts-ignore
+    private isHover: any;
+    private saveNodeType: any;
+
+    public constructor(props: EachLinearRegressionChannelProps) {
+        super(props);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+            hover: false,
+        };
+    }
+
+    public render() {
+        const {
+            x1Value,
+            x2Value,
+  
