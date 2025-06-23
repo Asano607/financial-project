@@ -22,4 +22,33 @@ export interface EachInteractiveYCoordinateProps {
     readonly textBox: {
         readonly closeIcon: any;
         readonly left: number;
-        readonly height:
+        readonly height: number;
+        readonly padding: any;
+    };
+    readonly onDrag?: (e: React.MouseEvent, index: number | undefined, moreProps: any) => void;
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDelete?: (e: React.MouseEvent, index: number | undefined, moreProps: any) => void;
+}
+
+interface EachInteractiveYCoordinateState {
+    closeIconHover: boolean;
+    hover: boolean;
+}
+
+export class EachInteractiveYCoordinate extends React.Component<
+    EachInteractiveYCoordinateProps,
+    EachInteractiveYCoordinateState
+> {
+    public static defaultProps = {
+        strokeWidth: 1,
+        selected: false,
+        draggable: false,
+    };
+
+    private dragStartPosition: any;
+    // @ts-ignore
+    private isHover: any;
+    private saveNodeType: any;
+
+    public constructor(props: EachInteractiveYCoordinateProps) {
+     
