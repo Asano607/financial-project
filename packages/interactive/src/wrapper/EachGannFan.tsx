@@ -156,4 +156,37 @@ export class EachGannFan extends React.Component<EachGannFanProps, EachGannFanSt
         const { hover } = this.state;
         const { selected, appearance } = this.props;
         const { edgeStroke, edgeStrokeWidth, r } = appearance;
-        const { onDragComplet
+        const { onDragComplete } = this.props;
+
+        return (
+            <ClickableCircle
+                ref={this.saveNodeType(edge)}
+                show={selected || hover}
+                cx={xy[0]}
+                cy={xy[1]}
+                r={r}
+                fillStyle={fill}
+                strokeStyle={edgeStroke}
+                strokeWidth={edgeStrokeWidth}
+                interactiveCursorClass={cursor}
+                onDragStart={this.handleDragStart}
+                onDrag={dragHandler}
+                onDragComplete={onDragComplete}
+            />
+        );
+    };
+
+    private readonly handleLine1Edge2Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag } = this.props;
+        const { endXY } = this.dragStart;
+
+        const {
+            startPos,
+            mouseXY,
+            xAccessor,
+            xScale,
+            fullData,
+            chartConfig: { yScale },
+        } = moreProps;
+
+        const dx = star
