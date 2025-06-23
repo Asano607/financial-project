@@ -90,4 +90,25 @@ export class EachInteractiveYCoordinate extends React.Component<
         };
 
         const dragProps = draggable
-      
+            ? {
+                  onDragStart: this.handleDragStart,
+                  onDrag: this.handleDrag,
+                  onDragComplete,
+              }
+            : {};
+        return (
+            <g>
+                <InteractiveYCoordinate
+                    ref={this.saveNodeType("priceCoordinate")}
+                    selected={selected && !closeIconHover}
+                    hovering={hover || closeIconHover}
+                    interactiveCursorClass="react-financial-charts-move-cursor"
+                    {...hoverHandler}
+                    {...dragProps}
+                    yValue={yValue}
+                    bgFillStyle={bgFill}
+                    textFill={textFill}
+                    fontFamily={fontFamily}
+                    fontStyle={fontStyle}
+                    fontWeight={fontWeight}
+                    fontSize={fontS
