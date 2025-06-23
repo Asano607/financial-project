@@ -111,4 +111,26 @@ export class EachInteractiveYCoordinate extends React.Component<
                     fontFamily={fontFamily}
                     fontStyle={fontStyle}
                     fontWeight={fontWeight}
-                    fontSize={fontS
+                    fontSize={fontSize}
+                    strokeStyle={stroke}
+                    strokeDasharray={strokeDasharray}
+                    strokeWidth={strokeWidth}
+                    text={text}
+                    textBox={textBox}
+                    edge={edge}
+                />
+                <ClickableShape
+                    show
+                    hovering={closeIconHover}
+                    text={text}
+                    yValue={yValue}
+                    fontFamily={fontFamily}
+                    fontStyle={fontStyle}
+                    fontWeight={fontWeight}
+                    fontSize={fontSize}
+                    textBox={textBox}
+                    strokeStyle={stroke}
+                    onHover={this.handleCloseIconHover}
+                    onUnHover={this.handleCloseIconHover}
+                    onClick={this.handleDelete}
+          
