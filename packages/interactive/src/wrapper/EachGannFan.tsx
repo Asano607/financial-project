@@ -135,4 +135,25 @@ export class EachGannFan extends React.Component<EachGannFanProps, EachGannFanSt
                     {...hoverHandler}
                     startXY={startXY}
                     endXY={endXY}
-                    strokeStyle={st
+                    strokeStyle={stroke}
+                    strokeWidth={hover || selected ? strokeWidth + 1 : strokeWidth}
+                    fillStyle={fill}
+                    fontFamily={fontFamily}
+                    fontSize={fontSize}
+                    fontFill={fontFill}
+                    interactiveCursorClass="react-financial-charts-move-cursor"
+                    onDragStart={this.handleDragStart}
+                    onDrag={this.handleFanDrag}
+                    onDragComplete={onDragComplete}
+                />
+                {line1Edge}
+                <HoverTextNearMouse show={hoverTextEnabled && hover && !selected} {...restHoverTextProps} />
+            </g>
+        );
+    }
+
+    private readonly getEdgeCircle = ({ xy, dragHandler, cursor, fill, edge }: any) => {
+        const { hover } = this.state;
+        const { selected, appearance } = this.props;
+        const { edgeStroke, edgeStrokeWidth, r } = appearance;
+        const { onDragComplet
