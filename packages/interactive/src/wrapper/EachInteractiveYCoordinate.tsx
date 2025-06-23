@@ -133,4 +133,31 @@ export class EachInteractiveYCoordinate extends React.Component<
                     onHover={this.handleCloseIconHover}
                     onUnHover={this.handleCloseIconHover}
                     onClick={this.handleDelete}
-          
+                />
+            </g>
+        );
+    }
+
+    private readonly handleCloseIconHover = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.closeIconHover !== moreProps.hovering) {
+            this.setState({
+                closeIconHover: moreProps.hovering,
+            });
+        }
+    };
+
+    private readonly handleHover = (e: React.MouseEvent, moreProps: any) => {
+        if (this.state.hover !== moreProps.hovering) {
+            this.setState({
+                hover: moreProps.hovering,
+                closeIconHover: moreProps.hovering ? this.state.closeIconHover : false,
+            });
+        }
+    };
+
+    private readonly handleDelete = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDelete } = this.props;
+        if (onDelete !== undefined) {
+            onDelete(e, index, moreProps);
+        }
+    };
