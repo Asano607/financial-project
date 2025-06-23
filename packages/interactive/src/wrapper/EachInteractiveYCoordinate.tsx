@@ -161,3 +161,38 @@ export class EachInteractiveYCoordinate extends React.Component<
             onDelete(e, index, moreProps);
         }
     };
+
+    private readonly handleDrag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag } = this.props;
+        if (onDrag === undefined) {
+            return;
+        }
+
+        const {
+            mouseXY: [, mouseY],
+            chartConfig: { yScale },
+        } = moreProps;
+
+        const { dy } = this.dragStartPosition;
+
+        const newYValue = yScale.invert(mouseY - dy);
+
+        onDrag(e, index, newYValue);
+    };
+
+    private readonly handleDragStart = (_: React.MouseEvent, moreProps: any) => {
+        const { yValue } = this.props;
+        const { mouseXY } = moreProps;
+        const {
+            chartConfig: { yScale },
+        } = moreProps;
+        const [, mouseY] = mouseXY;
+
+        const dy = mouseY - yScale(yValue);
+
+        this.dragStartPosition = {
+            yValue,
+            dy,
+        };
+    };
+}
