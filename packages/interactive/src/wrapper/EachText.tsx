@@ -21,4 +21,40 @@ export interface EachTextProps {
     readonly hoverText: {
         readonly enable: boolean;
         readonly fontFamily: string;
-     
+        readonly fontSize: number;
+        readonly fill: string;
+        readonly text: string;
+        readonly selectedText: string;
+        readonly bgFill: string;
+        readonly bgOpacity: number;
+        readonly bgWidth: number | string;
+        readonly bgHeight: number | string;
+    };
+}
+
+interface EachTextState {
+    hover: boolean;
+}
+
+export class EachText extends React.Component<EachTextProps, EachTextState> {
+    public static defaultProps = {
+        bgStrokeWidth: 1,
+        selected: false,
+        hoverText: {
+            ...HoverTextNearMouse.defaultProps,
+            enable: true,
+            bgHeight: "auto",
+            bgWidth: "auto",
+            text: "Click to select object",
+        },
+    };
+
+    private dragStartPosition: any;
+    // @ts-ignore
+    private isHover: any;
+    private saveNodeType: any;
+
+    public constructor(props: EachTextProps) {
+        super(props);
+
+        thi
