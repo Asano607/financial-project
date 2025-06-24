@@ -117,4 +117,24 @@ export class EachLinearRegressionChannel extends React.Component<
                     {...hoverHandler}
                     x1Value={x1Value}
                     x2Value={x2Value}
-   
+                    fillStyle={fill}
+                    strokeStyle={stroke}
+                    strokeWidth={hover || selected ? strokeWidth + 1 : strokeWidth}
+                />
+                <ClickableCircle
+                    ref={this.saveNodeType("edge1")}
+                    show={selected || hover}
+                    xyProvider={edge1Provider(this.props)}
+                    r={r}
+                    fillStyle={edgeFill}
+                    strokeStyle={edgeStroke}
+                    strokeWidth={edgeStrokeWidth}
+                    interactiveCursorClass={edgeInteractiveCursor}
+                    onDrag={this.handleEdge1Drag}
+                    onDragComplete={onDragComplete}
+                />
+                <ClickableCircle
+                    ref={this.saveNodeType("edge2")}
+                    show={selected || hover}
+                    xyProvider={edge2Provider(this.props)}
+                
