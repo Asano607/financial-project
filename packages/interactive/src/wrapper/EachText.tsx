@@ -118,4 +118,35 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
                     fontFamily={fontFamily}
                     fontStyle={fontStyle}
                     fontWeight={fontWeight}
-   
+                    fontSize={fontSize}
+                    text={text}
+                />
+                <HoverTextNearMouse
+                    show={hoverTextEnabled && hover}
+                    {...restHoverTextProps}
+                    text={selected ? hoverTextSelected : hoverTextUnselected}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleHover = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.hover !== moreProps.hovering) {
+            this.setState({
+                hover: moreProps.hovering,
+            });
+        }
+    };
+
+    private readonly handleDrag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag } = this.props;
+        if (onDrag === undefined) {
+            return;
+        }
+
+        const {
+            mouseXY: [, mouseY],
+            chartConfig: { yScale },
+            xAccessor,
+            mouseXY,
+        
