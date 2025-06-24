@@ -95,4 +95,27 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
 
         const {
             enable: hoverTextEnabled,
-            sel
+            selectedText: hoverTextSelected,
+            text: hoverTextUnselected,
+            ...restHoverTextProps
+        } = hoverText;
+
+        return (
+            <g>
+                <InteractiveText
+                    ref={this.saveNodeType("text")}
+                    selected={selected || hover}
+                    interactiveCursorClass="react-financial-charts-move-cursor"
+                    {...hoverHandler}
+                    onDragStart={this.handleDragStart}
+                    onDrag={this.handleDrag}
+                    onDragComplete={onDragComplete}
+                    position={position}
+                    bgFillStyle={bgFill}
+                    bgStroke={bgStroke || textFill}
+                    bgStrokeWidth={bgStrokeWidth}
+                    textFill={textFill}
+                    fontFamily={fontFamily}
+                    fontStyle={fontStyle}
+                    fontWeight={fontWeight}
+   
