@@ -137,4 +137,30 @@ export class EachLinearRegressionChannel extends React.Component<
                     ref={this.saveNodeType("edge2")}
                     show={selected || hover}
                     xyProvider={edge2Provider(this.props)}
-                
+                    r={r}
+                    fillStyle={edgeFill}
+                    strokeStyle={edgeStroke}
+                    strokeWidth={edgeStrokeWidth}
+                    interactiveCursorClass={edgeInteractiveCursor}
+                    onDrag={this.handleEdge2Drag}
+                    onDragComplete={onDragComplete}
+                />
+                <HoverTextNearMouse
+                    show={hoverTextEnabled && hover}
+                    {...restHoverTextProps}
+                    text={selected ? hoverTextSelected : hoverTextUnselected}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleHover = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.hover !== moreProps.hovering) {
+            this.setState({
+                hover: moreProps.hovering,
+            });
+        }
+    };
+
+    private readonly handleEdge2Drag = (e: React.MouseEvent, moreProps: any) => {
+    
