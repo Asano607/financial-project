@@ -57,4 +57,42 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
     public constructor(props: EachTextProps) {
         super(props);
 
-        thi
+        this.handleHover = this.handleHover.bind(this);
+
+        this.handleDragStart = this.handleDragStart.bind(this);
+        this.handleDrag = this.handleDrag.bind(this);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+            hover: false,
+        };
+    }
+
+    public render() {
+        const {
+            position,
+            bgFill,
+            bgStroke,
+            bgStrokeWidth,
+            textFill,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            fontStyle,
+            text,
+            hoverText,
+            selected,
+            onDragComplete,
+        } = this.props;
+        const { hover } = this.state;
+
+        const hoverHandler = {
+            onHover: this.handleHover,
+            onUnHover: this.handleHover,
+        };
+
+        const {
+            enable: hoverTextEnabled,
+            sel
