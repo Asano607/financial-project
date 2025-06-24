@@ -163,4 +163,40 @@ export class EachLinearRegressionChannel extends React.Component<
     };
 
     private readonly handleEdge2Drag = (e: React.MouseEvent, moreProps: any) => {
-    
+        const { index, onDrag, snapTo, x1Value } = this.props;
+        if (onDrag === undefined) {
+            return;
+        }
+
+        const [x2Value] = getNewXY(moreProps, snapTo);
+
+        onDrag(e, index, {
+            x1Value,
+            x2Value,
+        });
+    };
+
+    private readonly handleEdge1Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, snapTo, x2Value } = this.props;
+        if (onDrag === undefined) {
+            return;
+        }
+
+        const [x1Value] = getNewXY(moreProps, snapTo);
+
+        onDrag(e, index, {
+            x1Value,
+            x2Value,
+        });
+    };
+}
+
+export function getNewXY(moreProps: any, snapTo: any) {
+    const { xScale, xAccessor, plotData, mouseXY } = moreProps;
+
+    const currentItem = getCurrentItem(xScale, xAccessor, mouseXY, plotData);
+    const x = xAccessor(currentItem);
+    const y = snapTo(currentItem);
+
+    return [x, y];
+}
