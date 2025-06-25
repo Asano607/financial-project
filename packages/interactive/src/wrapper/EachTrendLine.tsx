@@ -41,4 +41,44 @@ export interface EachTrendLineProps {
         readonly selectedText: string;
         readonly bgFill: string;
         readonly bgOpacity: number;
-        readonly bgWidth: 
+        readonly bgWidth: number | string;
+        readonly bgHeight: number | string;
+    };
+}
+
+interface EachTrendLineState {
+    anchor?: string;
+    hover?: any;
+}
+
+export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrendLineState> {
+    public static defaultProps = {
+        onDrag: noop,
+        onEdge1Drag: noop,
+        onEdge2Drag: noop,
+        onSelect: noop,
+        selected: false,
+        edgeStroke: "#000000",
+        edgeFill: "#FFFFFF",
+        edgeStrokeWidth: 2,
+        r: 5,
+        strokeWidth: 1,
+        strokeDasharray: "Solid",
+        hoverText: {
+            enable: false,
+        },
+    };
+
+    private dragStart: any;
+    // @ts-ignore
+    private isHover: any;
+    private saveNodeType: any;
+
+    public constructor(props: EachTrendLineProps) {
+        super(props);
+
+        this.isHover = isHover.bind(this);
+        this.saveNodeType = saveNodeType.bind(this);
+
+        this.state = {
+    
