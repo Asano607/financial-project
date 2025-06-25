@@ -81,4 +81,42 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
         this.saveNodeType = saveNodeType.bind(this);
 
         this.state = {
-    
+            hover: false,
+        };
+    }
+
+    public render() {
+        const {
+            x1Value,
+            y1Value,
+            x2Value,
+            y2Value,
+            type,
+            strokeStyle,
+            strokeWidth,
+            strokeDasharray,
+            r,
+            edgeStrokeWidth,
+            edgeFill,
+            edgeStroke,
+            edgeInteractiveCursor,
+            lineInteractiveCursor,
+            hoverText,
+            selected,
+            onDragComplete,
+        } = this.props;
+
+        const {
+            enable: hoverTextEnabled,
+            selectedText: hoverTextSelected,
+            text: hoverTextUnselected,
+            ...restHoverTextProps
+        } = hoverText;
+
+        const { hover, anchor } = this.state;
+
+        return (
+            <g>
+                <InteractiveStraightLine
+                    ref={this.saveNodeType("line")}
+                    selected={selected 
