@@ -149,4 +149,35 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
             chartConfig: { yScale },
             xAccessor,
             mouseXY,
-        
+            plotData,
+            xScale,
+        } = moreProps;
+
+        const { dx, dy } = this.dragStartPosition;
+        const xValue = xScale.invert(xScale(getXValue(xScale, xAccessor, mouseXY, plotData)) - dx);
+        // xScale.invert(xScale(xAccessor(currentItem)) - dx);
+        const xyValue = [xValue, yScale.invert(mouseY - dy)];
+
+        onDrag(e, index, xyValue);
+    };
+
+    private readonly handleDragStart = (_: React.MouseEvent, moreProps: any) => {
+        const { position } = this.props;
+        const { mouseXY } = moreProps;
+        const {
+            chartConfig: { yScale },
+            xScale,
+        } = moreProps;
+        const [mouseX, mouseY] = mouseXY;
+
+        const [textCX, textCY] = position;
+        const dx = mouseX - xScale(textCX);
+        const dy = mouseY - yScale(textCY);
+
+        this.dragStartPosition = {
+            position,
+            dx,
+            dy,
+        };
+    };
+}
