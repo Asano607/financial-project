@@ -119,4 +119,25 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
             <g>
                 <InteractiveStraightLine
                     ref={this.saveNodeType("line")}
-                    selected={selected 
+                    selected={selected || hover}
+                    onHover={this.handleHover}
+                    onUnHover={this.handleHover}
+                    x1Value={x1Value}
+                    y1Value={y1Value}
+                    x2Value={x2Value}
+                    y2Value={y2Value}
+                    type={type}
+                    strokeStyle={strokeStyle}
+                    strokeWidth={hover || selected ? strokeWidth + 1 : strokeWidth}
+                    strokeDasharray={strokeDasharray}
+                    interactiveCursorClass={lineInteractiveCursor}
+                    onDragStart={this.handleLineDragStart}
+                    onDrag={this.handleLineDrag}
+                    onDragComplete={onDragComplete}
+                />
+                <ClickableCircle
+                    ref={this.saveNodeType("edge1")}
+                    show={selected || hover}
+                    cx={x1Value}
+                    cy={y1Value}
+         
