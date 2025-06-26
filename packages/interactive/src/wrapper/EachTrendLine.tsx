@@ -159,4 +159,31 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
                     strokeStyle={anchor === "edge2" ? strokeStyle : edgeStroke}
                     strokeWidth={edgeStrokeWidth}
                     interactiveCursorClass={edgeInteractiveCursor}
-                    
+                    onDragStart={this.handleEdge2DragStart}
+                    onDrag={this.handleEdge2Drag}
+                    onDragComplete={this.handleDragComplete}
+                />
+                <HoverTextNearMouse
+                    show={hoverTextEnabled && hover}
+                    {...restHoverTextProps}
+                    text={selected ? hoverTextSelected : hoverTextUnselected}
+                />
+            </g>
+        );
+    }
+
+    private readonly handleHover = (_: React.MouseEvent, moreProps: any) => {
+        if (this.state.hover !== moreProps.hovering) {
+            this.setState({
+                hover: moreProps.hovering,
+            });
+        }
+    };
+
+    private readonly handleEdge2Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, x1Value, y1Value } = this.props;
+
+        const [x2Value, y2Value] = getNewXY(moreProps);
+
+        onDrag(e, index, {
+            x1Value,
