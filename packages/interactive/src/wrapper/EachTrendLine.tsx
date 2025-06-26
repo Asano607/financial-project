@@ -140,4 +140,23 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
                     show={selected || hover}
                     cx={x1Value}
                     cy={y1Value}
-         
+                    r={r}
+                    fillStyle={edgeFill}
+                    strokeStyle={anchor === "edge1" ? strokeStyle : edgeStroke}
+                    strokeWidth={edgeStrokeWidth}
+                    interactiveCursorClass={edgeInteractiveCursor}
+                    onDragStart={this.handleEdge1DragStart}
+                    onDrag={this.handleEdge1Drag}
+                    onDragComplete={this.handleDragComplete}
+                />
+                <ClickableCircle
+                    ref={this.saveNodeType("edge2")}
+                    show={selected || hover}
+                    cx={x2Value}
+                    cy={y2Value}
+                    r={r}
+                    fillStyle={edgeFill}
+                    strokeStyle={anchor === "edge2" ? strokeStyle : edgeStroke}
+                    strokeWidth={edgeStrokeWidth}
+                    interactiveCursorClass={edgeInteractiveCursor}
+                    
