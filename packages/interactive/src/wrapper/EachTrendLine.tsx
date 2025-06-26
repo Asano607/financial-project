@@ -187,3 +187,43 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
 
         onDrag(e, index, {
             x1Value,
+            y1Value,
+            x2Value,
+            y2Value,
+        });
+    };
+
+    private readonly handleEdge1Drag = (e: React.MouseEvent, moreProps: any) => {
+        const { index, onDrag, x2Value, y2Value } = this.props;
+
+        const [x1Value, y1Value] = getNewXY(moreProps);
+
+        onDrag(e, index, {
+            x1Value,
+            y1Value,
+            x2Value,
+            y2Value,
+        });
+    };
+
+    private readonly handleDragComplete = (e: React.MouseEvent, moreProps: any) => {
+        this.setState({
+            anchor: undefined,
+        });
+
+        const { onDragComplete } = this.props;
+        if (onDragComplete === undefined) {
+            return;
+        }
+
+        onDragComplete(e, moreProps);
+    };
+
+    private readonly handleEdge2DragStart = () => {
+        this.setState({
+            anchor: "edge1",
+        });
+    };
+
+    private readonly handleEdge1DragStart = () => {
+        th
