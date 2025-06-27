@@ -255,4 +255,43 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
         const newX1Value = getXValue(xScale, xAccessor, [x1 - dx, y1 - dy], fullData);
         const newY1Value = yScale.invert(y1 - dy);
         const newX2Value = getXValue(xScale, xAccessor, [x2 - dx, y2 - dy], fullData);
-        con
+        const newY2Value = yScale.invert(y2 - dy);
+
+        onDrag(e, index, {
+            x1Value: newX1Value,
+            y1Value: newY1Value,
+            x2Value: newX2Value,
+            y2Value: newY2Value,
+        });
+    };
+
+    private readonly handleLineDragStart = () => {
+        const { x1Value, y1Value, x2Value, y2Value } = this.props;
+
+        this.dragStart = {
+            x1Value,
+            y1Value,
+            x2Value,
+            y2Value,
+        };
+    };
+}
+
+export function getNewXY(moreProps: any) {
+    const {
+        xScale,
+        chartConfig: { yScale },
+        xAccessor,
+        plotData,
+        mouseXY,
+    } = moreProps;
+    const mouseY = mouseXY[1];
+
+    const x = getXValue(xScale, xAccessor, mouseXY, plotData);
+
+    const [small, big] = yScale.domain().slice().sort(d3Ascending);
+    const y = yScale.invert(mouseY);
+    const newY = Math.min(Math.max(y, small), big);
+
+    return [x, newY];
+}
