@@ -56,4 +56,25 @@ export class ZoomButtons extends React.Component<ZoomButtonsProps> {
                     strokeWidth={strokeWidth}
                     r={r}
                 />
-                <g transform={`t
+                <g transform={`translate (${zoomOutX - 20}, ${y - 8 + r / 4})`}>
+                    <path d="M19,13H5V11H19V13Z" fill={textFill} />
+                </g>
+                <circle
+                    className="react-financial-charts-button"
+                    cx={zoomInX - r / 2}
+                    cy={y + r / 2}
+                    fill={fill}
+                    fillOpacity={fillOpacity}
+                    stroke={stroke}
+                    strokeWidth={strokeWidth}
+                    r={r}
+                />
+                <g transform={`translate (${zoomInX - 20}, ${y - 8 + r / 4})`}>
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z" fill={textFill} />
+                </g>
+                <circle
+                    className="react-financial-charts-button"
+                    cx={resetX - r / 2}
+                    cy={y + r / 2}
+                    fill={fill}
+                   
