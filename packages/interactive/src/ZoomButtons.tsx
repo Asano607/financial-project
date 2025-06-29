@@ -31,4 +31,29 @@ export class ZoomButtons extends React.Component<ZoomButtonsProps> {
     private interval?: number;
 
     public render() {
-     
+        const { chartConfig } = this.context;
+
+        const { width, height } = chartConfig;
+
+        const { heightFromBase, r, fill, fillOpacity, onReset, stroke, strokeWidth, textFill } = this.props;
+
+        const centerX = Math.round(width / 2);
+        const y = height - heightFromBase;
+
+        const zoomOutX = centerX - 16 - r * 2;
+        const zoomInX = centerX - 8;
+        const resetX = centerX + 16 + r * 2;
+
+        return (
+            <g className="react-financial-charts-zoom-buttons">
+                <circle
+                    className="react-financial-charts-button"
+                    cx={zoomOutX - r / 2}
+                    cy={y + r / 2}
+                    fill={fill}
+                    fillOpacity={fillOpacity}
+                    stroke={stroke}
+                    strokeWidth={strokeWidth}
+                    r={r}
+                />
+                <g transform={`t
