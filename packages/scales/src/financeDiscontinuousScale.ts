@@ -58,4 +58,28 @@ export default function financeDiscontinuousScale(index: any[], backingLinearSca
         const [domainStart, domainEnd] = backingLinearScale.domain();
 
         const dStart = Math.ceil(domainStart);
-  
+        const dHead = index[0]?.index;
+        const start = Math.max(dStart, dHead) + Math.abs(dHead);
+        const end = Math.min(Math.floor(domainEnd), index[index.length - 1]?.index) + Math.abs(dHead);
+
+        const desiredTickCount = Math.ceil(((end - start) / (domainEnd - domainStart)) * backingTicks.length);
+
+        for (let i = MAX_LEVEL; i >= 0; i--) {
+            const ticksAtLevel = ticksMap.get(i);
+            const temp = ticksAtLevel === undefined ? [] : ticksAtLevel.slice();
+
+            for (let j = start; j <= end; j++) {
+                if (index[j].level === i) {
+                    temp.push(index[j]);
+                }
+            }
+
+            ticksMap.set(i, temp);
+        }
+
+        let unsortedTicks: number[] = [];
+        for (let k = MAX_LEVEL; k >= 0; k--) {
+            const selectedTicks = ticksMap.get(k) ?? [];
+            if (selectedTicks.length + unsortedTicks.length > desiredTickCount * 1.5) {
+                break;
+         
