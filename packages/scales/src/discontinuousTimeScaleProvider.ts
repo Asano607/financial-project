@@ -231,4 +231,29 @@ export function discontinuousTimeScaleProviderBuilder() {
     discontinuousTimeScaleProvider.utc = () => {
         realDateAccessor = (dateAccessor) => (d: any) => {
             const date = dateAccessor(d);
-            // Th
+            // The getTimezoneOffset() method returns the time-zone offset from UTC, in minutes, for the current locale.
+            const offsetInMillis = date.getTimezoneOffset() * 60 * 1000;
+            return new Date(date.getTime() + offsetInMillis);
+        };
+
+        return discontinuousTimeScaleProvider;
+    };
+    discontinuousTimeScaleProvider.setLocale = (locale?: any, formatters?: IFormatters) => {
+        if (locale !== undefined) {
+            timeFormatDefaultLocale(locale);
+        }
+        if (formatters !== undefined) {
+            currentFormatters = formatters;
+        }
+
+        return discontinuousTimeScaleProvider;
+    };
+
+    discontinuousTimeScaleProvider.indexCalculator = function () {
+        return createIndex(realDateAccessor, inputDateAccessor, initialIndex, currentFormatters);
+    };
+
+    return discontinuousTimeScaleProvider as DiscontinuousTimeScaleProviderBuilder;
+}
+
+export default discontinuousTimeScaleProviderBuilder();
