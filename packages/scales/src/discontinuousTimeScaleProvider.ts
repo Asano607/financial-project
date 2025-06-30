@@ -22,4 +22,32 @@ const discontinuousIndexCalculator = slidingWindow()
         (d: Date, idx: number, { initialIndex, formatters }: { initialIndex: number; formatters: IFormatters }) => {
             const i = initialIndex;
             const row = {
-      
+                date: d.getTime(),
+                startOfSecond: false,
+                startOf5Seconds: false,
+                startOf15Seconds: false,
+                startOf30Seconds: false,
+                startOfMinute: false,
+                startOf5Minutes: false,
+                startOf15Minutes: false,
+                startOf30Minutes: false,
+                startOfHour: false,
+                startOfEighthOfADay: false,
+                startOfQuarterDay: false,
+                startOfHalfDay: false,
+                startOfDay: true,
+                startOfWeek: false,
+                startOfMonth: false,
+                startOfQuarter: false,
+                startOfYear: false,
+            };
+
+            const level = evaluateLevel(row, d, i, formatters);
+
+            return { ...row, index: i, ...level };
+        },
+    );
+
+const discontinuousIndexCalculatorLocalTime = discontinuousIndexCalculator.accumulator(
+    (
+        [prevDate,
