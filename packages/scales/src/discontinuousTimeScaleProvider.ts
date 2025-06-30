@@ -69,4 +69,21 @@ const discontinuousIndexCalculatorLocalTime = discontinuousIndexCalculator.accum
         const startOfMinute = nowMinutes !== prevDate.getMinutes();
         const startOf5Minutes = startOfMinute && nowMinutes % 5 <= prevDate.getMinutes() % 5;
         const startOf15Minutes = startOfMinute && nowMinutes % 15 <= prevDate.getMinutes() % 15;
-        const 
+        const startOf30Minutes = startOfMinute && nowMinutes % 30 <= prevDate.getMinutes() % 30;
+
+        const startOfHour = nowHours !== prevDate.getHours();
+
+        const startOfEighthOfADay = startOfHour && nowHours % 3 === 0;
+        const startOfQuarterDay = startOfHour && nowHours % 6 === 0;
+        const startOfHalfDay = startOfHour && nowHours % 12 === 0;
+
+        const startOfDay = nowDay !== prevDate.getDay();
+        // According to ISO calendar
+        // Sunday = 0, Monday = 1, ... Saturday = 6
+        // day of week of today < day of week of yesterday then today is start of week
+        const startOfWeek = nowDay < prevDate.getDay();
+        // month of today != month of yesterday then today is start of month
+        const startOfMonth = nowMonth !== prevDate.getMonth();
+        // if start of month and month % 3 === 0 then it is start of quarter
+        const startOfQuarter = startOfMonth && nowMonth % 3 <= prevDate.getMonth() % 3;
+      
