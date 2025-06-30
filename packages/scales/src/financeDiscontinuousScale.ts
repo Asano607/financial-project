@@ -109,4 +109,41 @@ export default function financeDiscontinuousScale(index: any[], backingLinearSca
             }
 
             // @ts-ignore
-            const tickV
+            const tickValues = [...ticksSet.values()].map((i) => parseInt(i, 10));
+
+            return tickValues;
+        }
+
+        return ticks;
+    };
+    scale.tickFormat = () => {
+        return function (x: any) {
+            const d = Math.abs(index[0].index);
+            const { format, date } = index[Math.floor(x + d)];
+            return format(date);
+        };
+    };
+    scale.value = (x: any) => {
+        const d = Math.abs(index[0].index);
+        const row = index[Math.floor(x + d)];
+        if (row !== undefined) {
+            const { date } = row;
+            return date;
+        }
+    };
+    scale.nice = (count?: number) => {
+        backingLinearScale.nice(count);
+        return scale;
+    };
+    scale.index = (x?: any[]) => {
+        if (x === undefined) {
+            return index;
+        }
+        index = x;
+        return scale;
+    };
+    scale.copy = () => {
+        return financeDiscontinuousScale(index, backingLinearScale.copy());
+    };
+    return scale;
+}
