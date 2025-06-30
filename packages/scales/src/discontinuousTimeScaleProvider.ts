@@ -50,4 +50,23 @@ const discontinuousIndexCalculator = slidingWindow()
 
 const discontinuousIndexCalculatorLocalTime = discontinuousIndexCalculator.accumulator(
     (
-        [prevDate,
+        [prevDate, nowDate]: [Date, Date],
+        i: number,
+        idx: number,
+        { initialIndex, formatters }: { initialIndex: number; formatters: IFormatters },
+    ) => {
+        const nowSeconds = nowDate.getSeconds();
+        const nowMinutes = nowDate.getMinutes();
+        const nowHours = nowDate.getHours();
+        const nowDay = nowDate.getDay();
+        const nowMonth = nowDate.getMonth();
+
+        const startOfSecond = nowSeconds !== prevDate.getSeconds();
+        const startOf5Seconds = startOfSecond && nowSeconds % 5 === 0;
+        const startOf15Seconds = startOfSecond && nowSeconds % 15 === 0;
+        const startOf30Seconds = startOfSecond && nowSeconds % 30 === 0;
+
+        const startOfMinute = nowMinutes !== prevDate.getMinutes();
+        const startOf5Minutes = startOfMinute && nowMinutes % 5 <= prevDate.getMinutes() % 5;
+        const startOf15Minutes = startOfMinute && nowMinutes % 15 <= prevDate.getMinutes() % 15;
+        const 
