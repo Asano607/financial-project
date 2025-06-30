@@ -97,4 +97,40 @@ export class ZoomButtons extends React.Component<ZoomButtonsProps> {
                     fill="none"
                 />
                 <circle
-                    className="react-financial-ch
+                    className="react-financial-charts-enable-interaction in"
+                    onClick={this.handleZoomIn}
+                    cx={zoomInX - r / 2}
+                    cy={y + r / 2}
+                    r={r}
+                    fill="none"
+                />
+                <circle
+                    className="react-financial-charts-enable-interaction reset"
+                    onClick={onReset}
+                    cx={resetX - r / 2}
+                    cy={y + r / 2}
+                    r={r}
+                    fill="none"
+                />
+            </g>
+        );
+    }
+
+    private readonly handleZoomIn = () => {
+        if (this.interval) {
+            return;
+        }
+
+        this.zoom(-1);
+    };
+
+    private readonly handleZoomOut = () => {
+        if (this.interval) {
+            return;
+        }
+
+        this.zoom(1);
+    };
+
+    private readonly zoom = (direction: number) => {
+        const { xAxi
