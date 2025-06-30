@@ -202,4 +202,33 @@ export function discontinuousTimeScaleProviderBuilder() {
     };
     discontinuousTimeScaleProvider.inputDateAccessor = function (x: any) {
         if (!arguments.length) {
-            retur
+            return inputDateAccessor;
+        }
+        inputDateAccessor = x;
+        return discontinuousTimeScaleProvider;
+    };
+    discontinuousTimeScaleProvider.indexAccessor = function (x: any) {
+        if (!arguments.length) {
+            return indexAccessor;
+        }
+        indexAccessor = x;
+        return discontinuousTimeScaleProvider;
+    };
+    discontinuousTimeScaleProvider.indexMutator = function (x: any) {
+        if (!arguments.length) {
+            return indexMutator;
+        }
+        indexMutator = x;
+        return discontinuousTimeScaleProvider;
+    };
+    discontinuousTimeScaleProvider.withIndex = function (x: any) {
+        if (!arguments.length) {
+            return withIndex;
+        }
+        withIndex = x;
+        return discontinuousTimeScaleProvider;
+    };
+    discontinuousTimeScaleProvider.utc = () => {
+        realDateAccessor = (dateAccessor) => (d: any) => {
+            const date = dateAccessor(d);
+            // Th
