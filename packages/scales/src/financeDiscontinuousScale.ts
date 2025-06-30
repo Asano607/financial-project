@@ -25,4 +25,37 @@ export default function financeDiscontinuousScale(index: any[], backingLinearSca
         return scale;
     };
     scale.range = (range?: number[]) => {
-        if (range === undefined
+        if (range === undefined) {
+            return backingLinearScale.range();
+        }
+
+        backingLinearScale.range(range);
+        return scale;
+    };
+    scale.rangeRound = (range: number[]) => {
+        return backingLinearScale.rangeRound(range);
+    };
+    scale.clamp = (clamp?: boolean) => {
+        if (clamp === undefined) {
+            return backingLinearScale.clamp();
+        }
+
+        backingLinearScale.clamp(clamp);
+        return scale;
+    };
+    scale.interpolate = (interpolate?: InterpolatorFactory<number, number>) => {
+        if (interpolate === undefined) {
+            return backingLinearScale.interpolate();
+        }
+
+        backingLinearScale.interpolate(interpolate);
+        return scale;
+    };
+    scale.ticks = (m?: number) => {
+        const backingTicks = backingLinearScale.ticks(m);
+        const ticksMap = new Map<number, any[]>();
+
+        const [domainStart, domainEnd] = backingLinearScale.domain();
+
+        const dStart = Math.ceil(domainStart);
+  
