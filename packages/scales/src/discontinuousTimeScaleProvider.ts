@@ -117,4 +117,33 @@ const discontinuousIndexCalculatorLocalTime = discontinuousIndexCalculator.accum
 );
 
 function createIndex(realDateAccessor: any, inputDateAccessor: any, initialIndex: number, formatters: IFormatters) {
-   
+    return function (data: any[]) {
+        const dateAccessor = realDateAccessor(inputDateAccessor);
+
+        const calculate = discontinuousIndexCalculatorLocalTime.source(dateAccessor).misc({ initialIndex, formatters });
+
+        const index = calculate(data).map((each) => {
+            const { format } = each;
+            return {
+                index: each.index,
+                level: each.level,
+                date: new Date(each.date),
+                format: timeFormat(format),
+            };
+        });
+
+        return { index };
+    };
+}
+
+export interface DiscontinuousTimeScaleProviderBuilder {
+    (data: any[]): {
+        data: any[];
+        xScale: any;
+        xAccessor: (data: any) => number;
+        displayXAccessor: (data: any) => number;
+    };
+    initialIndex(): any;
+    initialIndex(x: any): DiscontinuousTimeScaleProviderBuilder;
+    inputDateAccessor(): any;
+    inputDateAccessor(accessor: (data: any) => Date): Discont
