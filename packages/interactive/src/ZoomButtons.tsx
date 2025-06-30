@@ -77,4 +77,24 @@ export class ZoomButtons extends React.Component<ZoomButtonsProps> {
                     cx={resetX - r / 2}
                     cy={y + r / 2}
                     fill={fill}
-                   
+                    fillOpacity={fillOpacity}
+                    stroke={stroke}
+                    strokeWidth={strokeWidth}
+                    r={r}
+                />
+                <g transform={`translate (${resetX - r}, ${y - 4 + r / 4})`}>
+                    <path
+                        d="M2.35 2.35A7.958 7.958 0 018 0a8 8 0 110 16c-3.73 0-6.84-2.55-7.73-6h2.08c.82 2.33 3.04 4 5.65 4A6 6 0 108 2c-1.66 0-3.14.69-4.22 1.78L7 7H0V0l2.35 2.35z"
+                        fill={textFill}
+                    />
+                </g>
+                <circle
+                    className="react-financial-charts-enable-interaction out"
+                    onClick={this.handleZoomOut}
+                    cx={zoomOutX - r / 2}
+                    cy={y + r / 2}
+                    r={r}
+                    fill="none"
+                />
+                <circle
+                    className="react-financial-ch
