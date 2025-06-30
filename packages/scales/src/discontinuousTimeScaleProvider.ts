@@ -86,4 +86,35 @@ const discontinuousIndexCalculatorLocalTime = discontinuousIndexCalculator.accum
         const startOfMonth = nowMonth !== prevDate.getMonth();
         // if start of month and month % 3 === 0 then it is start of quarter
         const startOfQuarter = startOfMonth && nowMonth % 3 <= prevDate.getMonth() % 3;
-      
+        // year of today != year of yesterday then today is start of year
+        const startOfYear = nowDate.getFullYear() !== prevDate.getFullYear();
+
+        const row = {
+            date: nowDate.getTime(),
+            startOfSecond,
+            startOf5Seconds,
+            startOf15Seconds,
+            startOf30Seconds,
+            startOfMinute,
+            startOf5Minutes,
+            startOf15Minutes,
+            startOf30Minutes,
+            startOfHour,
+            startOfEighthOfADay,
+            startOfQuarterDay,
+            startOfHalfDay,
+            startOfDay,
+            startOfWeek,
+            startOfMonth,
+            startOfQuarter,
+            startOfYear,
+        };
+
+        const level = evaluateLevel(row, nowDate, i, formatters);
+
+        return { ...row, index: i + initialIndex, ...level };
+    },
+);
+
+function createIndex(realDateAccessor: any, inputDateAccessor: any, initialIndex: number, formatters: IFormatters) {
+   
