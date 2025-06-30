@@ -146,4 +146,29 @@ export interface DiscontinuousTimeScaleProviderBuilder {
     initialIndex(): any;
     initialIndex(x: any): DiscontinuousTimeScaleProviderBuilder;
     inputDateAccessor(): any;
-    inputDateAccessor(accessor: (data: any) => Date): Discont
+    inputDateAccessor(accessor: (data: any) => Date): DiscontinuousTimeScaleProviderBuilder;
+    indexAccessor(): any;
+    indexAccessor(x: any): DiscontinuousTimeScaleProviderBuilder;
+    indexMutator(): any;
+    indexMutator(x: any): DiscontinuousTimeScaleProviderBuilder;
+    withIndex(): any;
+    withIndex(x: any): DiscontinuousTimeScaleProviderBuilder;
+    utc(): DiscontinuousTimeScaleProviderBuilder;
+    setLocale(locale?: any, formatters?: IFormatters): DiscontinuousTimeScaleProviderBuilder;
+    indexCalculator(): any;
+}
+
+export function discontinuousTimeScaleProviderBuilder() {
+    let initialIndex = 0;
+    let realDateAccessor = (d: any) => d;
+    let inputDateAccessor = (d: any) => d.date;
+    let indexAccessor = (d: any) => d.idx;
+    let indexMutator = (d: any, idx: any) => ({ ...d, idx });
+    let withIndex: any;
+
+    let currentFormatters = defaultFormatters;
+
+    const discontinuousTimeScaleProvider = function (data: any[]) {
+        let index = withIndex;
+
+        if (index === undefine
