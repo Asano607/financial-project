@@ -171,4 +171,35 @@ export function discontinuousTimeScaleProviderBuilder() {
     const discontinuousTimeScaleProvider = function (data: any[]) {
         let index = withIndex;
 
-        if (index === undefine
+        if (index === undefined) {
+            const response = createIndex(realDateAccessor, inputDateAccessor, initialIndex, currentFormatters)(data);
+
+            index = response.index;
+        }
+
+        const inputIndex = index;
+
+        const xScale = financeDiscontinuousScale(inputIndex);
+
+        const mergedData = zipper().combine(indexMutator);
+
+        const finalData = mergedData(data, inputIndex);
+
+        return {
+            data: finalData,
+            xScale,
+            xAccessor: (d: any) => d && indexAccessor(d)?.index,
+            displayXAccessor: realDateAccessor(inputDateAccessor),
+        };
+    };
+
+    discontinuousTimeScaleProvider.initialIndex = function (x: any) {
+        if (!arguments.length) {
+            return initialIndex;
+        }
+        initialIndex = x;
+        return discontinuousTimeScaleProvider;
+    };
+    discontinuousTimeScaleProvider.inputDateAccessor = function (x: any) {
+        if (!arguments.length) {
+            retur
