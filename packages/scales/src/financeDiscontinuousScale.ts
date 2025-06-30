@@ -82,4 +82,31 @@ export default function financeDiscontinuousScale(index: any[], backingLinearSca
             const selectedTicks = ticksMap.get(k) ?? [];
             if (selectedTicks.length + unsortedTicks.length > desiredTickCount * 1.5) {
                 break;
-         
+            }
+            unsortedTicks = unsortedTicks.concat(selectedTicks.map((d) => d.index));
+        }
+
+        const ticks = unsortedTicks.sort(ascending);
+
+        if (end - start > ticks.length) {
+            const ticksSet = new Set(ticks);
+
+            const d = Math.abs(index[0].index);
+
+            // ignore ticks within this distance
+            const distance = Math.ceil(
+                (backingTicks.length > 0
+                    ? (backingTicks[backingTicks.length - 1] - backingTicks[0]) / backingTicks.length / 4
+                    : 1) * 1.5,
+            );
+
+            for (let i = 0; i < ticks.length - 1; i++) {
+                for (let j = i + 1; j < ticks.length; j++) {
+                    if (ticks[j] - ticks[i] <= distance) {
+                        ticksSet.delete(index[ticks[i] + d].level >= index[ticks[j] + d].level ? ticks[j] : ticks[i]);
+                    }
+                }
+            }
+
+            // @ts-ignore
+            const tickV
