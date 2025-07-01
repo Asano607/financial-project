@@ -26,4 +26,15 @@ export const defaultFormatters: IFormatters = {
 
 export const levelDefinition = [
     /* 22 */ (d: any, date: Date, i: number) => d.startOfYear && date.getFullYear() % 12 === 0 && "yearFormat",
-    /* 21 */ (d: any, date: Date, i: number) => d.startOfYear && date.getFullYear() % 4 === 0 && "year
+    /* 21 */ (d: any, date: Date, i: number) => d.startOfYear && date.getFullYear() % 4 === 0 && "yearFormat",
+    /* 20 */ (d: any, date: Date, i: number) => d.startOfYear && date.getFullYear() % 2 === 0 && "yearFormat",
+    /* 19 */ (d: any, date: Date, i: number) => d.startOfYear && "yearFormat",
+    /* 18 */ (d: any, date: Date, i: number) => d.startOfQuarter && "quarterFormat",
+    /* 17 */ (d: any, date: Date, i: number) => d.startOfMonth && "monthFormat",
+    /* 16 */ (d: any, date: Date, i: number) => d.startOfWeek && "weekFormat",
+    /* 15 */ (d: any, date: Date, i: number) => d.startOfDay && i % 2 === 0 && "dayFormat",
+    /* 14 */ (d: any, date: Date, i: number) => d.startOfDay && "dayFormat",
+    /* 13 */ (d: any, date: Date, i: number) => d.startOfHalfDay && "hourFormat", // 12h
+    /* 12 */ (d: any, date: Date, i: number) => d.startOfQuarterDay && "hourFormat", // 6h
+    /* 11 */ (d: any, date: Date, i: number) => d.startOfEighthOfADay && "hourFormat", // 3h
+    /* 10 */ (d: any, date: Date, i: num
