@@ -60,4 +60,28 @@ export class AlternatingFillAreaSeries extends React.Component<AlternatingFillAr
             bottom: "rgba(239, 83, 80, 0.1)",
         },
         strokeStyle: {
-      
+            top: "#26a69a",
+            bottom: "#ef5350",
+        },
+        strokeWidth: {
+            top: 2,
+            bottom: 2,
+        },
+        strokeDasharray: {
+            top: "Solid" as strokeDashTypes,
+            bottom: "Solid" as strokeDashTypes,
+        },
+    };
+
+    private clipPathId1 = `alternating-area-clip-${String(Math.round(Math.random() * 10000 * 10000))}`;
+    private clipPathId2 = `alternating-area-clip-${String(Math.round(Math.random() * 10000 * 10000))}`;
+
+    public render() {
+        const {
+            connectNulls,
+            yAccessor,
+            curve,
+            strokeStyle = AlternatingFillAreaSeries.defaultProps.strokeStyle,
+            strokeWidth = AlternatingFillAreaSeries.defaultProps.strokeWidth,
+            strokeDasharray = AlternatingFillAreaSeries.defaultProps.strokeDasharray,
+            fi
