@@ -130,4 +130,30 @@ export class AlternatingFillAreaSeries extends React.Component<AlternatingFillAr
                 <clipPath id={this.clipPathId1}>
                     <rect x={0} y={0} width={width} height={yScale(baseAt)} />
                 </clipPath>
-                <clipPath i
+                <clipPath id={this.clipPathId2}>
+                    <rect x={0} y={yScale(baseAt)} width={width} height={height - yScale(baseAt)} />
+                </clipPath>
+            </defs>
+        );
+    };
+
+    private readonly bottomClip = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { chartConfig } = moreProps;
+        const { baseAt } = this.props;
+        const { yScale, width, height } = chartConfig;
+
+        ctx.beginPath();
+        ctx.rect(0, yScale(baseAt), width, height - yScale(baseAt));
+        ctx.clip();
+    };
+
+    private readonly topClip = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { chartConfig } = moreProps;
+        const { baseAt } = this.props;
+        const { yScale, width } = chartConfig;
+
+        ctx.beginPath();
+        ctx.rect(0, 0, width, yScale(baseAt));
+        ctx.clip();
+    };
+}
