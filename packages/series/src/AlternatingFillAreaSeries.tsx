@@ -26,4 +26,38 @@ export interface AlternatingFillAreaSeriesProps {
      * Color, gradient, or pattern to use for the stroke.
      */
     readonly strokeStyle?: {
-        top:
+        top: string;
+        bottom: string;
+    };
+    /**
+     * Stroke dash.
+     */
+    readonly strokeDasharray?: {
+        top: strokeDashTypes;
+        bottom: strokeDashTypes;
+    };
+    /**
+     * Stroke width.
+     */
+    readonly strokeWidth?: {
+        top: number;
+        bottom: number;
+    };
+    /**
+     * Selector for data to plot.
+     */
+    readonly yAccessor: (data: any) => number | undefined;
+}
+
+/**
+ * `AlternatingFillAreaSeries` component is similar to a `AreaSeries` but with different colors above and below the base.
+ */
+export class AlternatingFillAreaSeries extends React.Component<AlternatingFillAreaSeriesProps> {
+    public static defaultProps = {
+        connectNulls: false,
+        fillStyle: {
+            top: "rgba(38, 166, 154, 0.1)",
+            bottom: "rgba(239, 83, 80, 0.1)",
+        },
+        strokeStyle: {
+      
