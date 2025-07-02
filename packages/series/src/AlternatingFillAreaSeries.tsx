@@ -84,4 +84,26 @@ export class AlternatingFillAreaSeries extends React.Component<AlternatingFillAr
             strokeStyle = AlternatingFillAreaSeries.defaultProps.strokeStyle,
             strokeWidth = AlternatingFillAreaSeries.defaultProps.strokeWidth,
             strokeDasharray = AlternatingFillAreaSeries.defaultProps.strokeDasharray,
-            fi
+            fillStyle = AlternatingFillAreaSeries.defaultProps.fillStyle,
+        } = this.props;
+
+        return (
+            <g>
+                <SVGComponent>{this.renderClip}</SVGComponent>
+                <AreaSeries
+                    canvasClip={this.topClip}
+                    connectNulls={connectNulls}
+                    yAccessor={yAccessor}
+                    curve={curve}
+                    baseAt={this.baseAt}
+                    fillStyle={fillStyle.top}
+                    strokeStyle={strokeStyle.top}
+                    strokeDasharray={strokeDasharray.top}
+                    strokeWidth={strokeWidth.top}
+                />
+                <AreaSeries
+                    canvasClip={this.bottomClip}
+                    connectNulls={connectNulls}
+                    yAccessor={yAccessor}
+                    curve={curve}
+       
