@@ -106,4 +106,28 @@ export class AlternatingFillAreaSeries extends React.Component<AlternatingFillAr
                     connectNulls={connectNulls}
                     yAccessor={yAccessor}
                     curve={curve}
-       
+                    baseAt={this.baseAt}
+                    fillStyle={fillStyle.bottom}
+                    strokeStyle={strokeStyle.bottom}
+                    strokeDasharray={strokeDasharray.bottom}
+                    strokeWidth={strokeWidth.bottom}
+                />
+            </g>
+        );
+    }
+
+    private readonly baseAt = (yScale: ScaleContinuousNumeric<number, number>) => {
+        return yScale(this.props.baseAt);
+    };
+
+    private readonly renderClip = (moreProps: any) => {
+        const { chartConfig } = moreProps;
+        const { baseAt } = this.props;
+        const { yScale, width, height } = chartConfig;
+
+        return (
+            <defs>
+                <clipPath id={this.clipPathId1}>
+                    <rect x={0} y={0} width={width} height={yScale(baseAt)} />
+                </clipPath>
+                <clipPath i
