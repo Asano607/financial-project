@@ -42,4 +42,34 @@ export class AreaOnlySeries extends React.Component<AreaOnlySeriesProps> {
     public static defaultProps = {
         connectNulls: false,
         defined: (d: number | undefined) => d !== undefined && !isNaN(d),
-        base: (yScale: ScaleContinuousNumeric<n
+        base: (yScale: ScaleContinuousNumeric<number, number>) => first(yScale.range()),
+    };
+
+    public render() {
+        return <GenericChartComponent canvasDraw={this.drawOnCanvas} canvasToDraw={getAxisCanvas} drawOn={["pan"]} />;
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const {
+            connectNulls,
+            fillStyle,
+            curve,
+            canvasClip,
+            yAccessor,
+            defined = AreaOnlySeries.defaultProps.defined,
+            base,
+        } = this.props;
+
+        const {
+            xScale,
+            chartConfig: { yScale },
+            plotData,
+            xAccessor,
+        } = moreProps;
+
+        if (canvasClip !== undefined) {
+            ctx.save();
+            canvasClip(ctx, moreProps);
+        }
+
+        if (fillStyle !== undef
