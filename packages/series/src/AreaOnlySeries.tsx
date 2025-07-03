@@ -72,4 +72,35 @@ export class AreaOnlySeries extends React.Component<AreaOnlySeriesProps> {
             canvasClip(ctx, moreProps);
         }
 
-        if (fillStyle !== undef
+        if (fillStyle !== undefined) {
+            if (typeof fillStyle === "string") {
+                ctx.fillStyle = fillStyle;
+            } else {
+                ctx.fillStyle = fillStyle(ctx, moreProps);
+            }
+        }
+
+        const newBase = functor(base);
+
+        const areaSeries = area()
+            .x((d) => Math.round(xScale(xAccessor(d))))
+            .y0((d) => newBase(yScale, d, moreProps))
+            .y1((d) => Math.round(yScale(yAccessor(d))));
+
+        if (curve !== undefined) {
+            areaSeries.curve(curve);
+        }
+
+        if (!connectNulls) {
+            areaSeries.defined((d) => defined(yAccessor(d)));
+        }
+
+        ctx.beginPath();
+        areaSeries.context(ctx)(plotData);
+        ctx.fill();
+
+        if (canvasClip !== undefined) {
+            ctx.restore();
+        }
+    };
+}
