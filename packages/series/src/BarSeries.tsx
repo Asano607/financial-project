@@ -59,4 +59,33 @@ export class BarSeries extends React.Component<BarSeriesProps> {
             <GenericChartComponent
                 clip={clip}
                 canvasToDraw={getAxisCanvas}
-                canvasDraw={this.drawOnCanvas
+                canvasDraw={this.drawOnCanvas}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        if (this.props.swapScales) {
+            const { xAccessor } = moreProps;
+
+            drawOnCanvasHelper(ctx, this.props, moreProps, xAccessor, identityStack);
+        } else {
+            const bars = this.getBars(moreProps);
+
+            const { strokeStyle } = this.props;
+
+            const nest = group(bars, (d: any) => d.fillStyle);
+
+            nest.forEach((values, key) => {
+                if (strokeStyle !== undefined) {
+                    if (head(values).width > 1) {
+                        ctx.strokeStyle = strokeStyle;
+                    }
+                }
+                ctx.fillStyle = key;
+
+                values.forEach((d) => {
+                    if (d.width <= 1) {
+                        ctx.fillRect(d.x - 0.5, d.y, 1, d.height);
+               
