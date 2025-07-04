@@ -118,4 +118,40 @@ export class BarSeries extends React.Component<BarSeriesProps> {
         const getBase = functor(baseAt);
         const getWidth = functor(width);
 
-        const barWidth = getWidth(this.p
+        const barWidth = getWidth(this.props, {
+            xScale,
+            xAccessor,
+            plotData,
+        });
+
+        const offset = 0.5 * barWidth;
+
+        return plotData
+            .map((d) => {
+                const yValue = yAccessor(d);
+                if (yValue === undefined) {
+                    return undefined;
+                }
+
+                const xValue = xAccessor(d);
+                const x = xScale(xValue) - offset;
+
+                let y = yScale(yValue);
+
+                let h = getBase(xScale, yScale, d) - yScale(yValue);
+                if (h < 0) {
+                    y = y + h;
+                    h = -h;
+                }
+
+                return {
+                    x,
+                    y: Math.round(y),
+                    height: Math.round(h),
+                    width: offset * 2,
+                    fillStyle: getFill(d),
+                };
+            })
+            .filter((d) => d !== undefined) as IBar[];
+    };
+}
