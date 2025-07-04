@@ -88,4 +88,34 @@ export class BarSeries extends React.Component<BarSeriesProps> {
                 values.forEach((d) => {
                     if (d.width <= 1) {
                         ctx.fillRect(d.x - 0.5, d.y, 1, d.height);
-               
+                    } else {
+                        ctx.fillRect(d.x + 0.5, d.y + 0.5, d.width, d.height);
+                        if (strokeStyle !== undefined) {
+                            ctx.strokeRect(d.x, d.y, d.width, d.height);
+                        }
+                    }
+                });
+            });
+        }
+    };
+
+    private readonly getBars = (moreProps: {
+        chartConfig: any;
+        xAccessor: (data: any) => number | Date;
+        xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+        plotData: any[];
+    }) => {
+        const { baseAt, fillStyle, width, yAccessor } = this.props;
+
+        const {
+            xScale,
+            xAccessor,
+            plotData,
+            chartConfig: { yScale },
+        } = moreProps;
+
+        const getFill = functor(fillStyle);
+        const getBase = functor(baseAt);
+        const getWidth = functor(width);
+
+        const barWidth = getWidth(this.p
