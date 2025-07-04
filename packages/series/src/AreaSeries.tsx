@@ -60,4 +60,36 @@ export class AreaSeries extends Component<AreaSeriesProps> {
         const {
             baseAt,
             connectNulls,
-   
+            strokeStyle,
+            strokeWidth,
+            strokeDasharray,
+            fillStyle,
+            curve,
+            canvasClip,
+            yAccessor,
+        } = this.props;
+
+        return (
+            <g>
+                <AreaOnlySeries
+                    connectNulls={connectNulls}
+                    yAccessor={yAccessor}
+                    curve={curve}
+                    base={baseAt}
+                    fillStyle={fillStyle}
+                    canvasClip={canvasClip}
+                />
+                <LineSeries
+                    connectNulls={connectNulls}
+                    yAccessor={yAccessor}
+                    strokeStyle={strokeStyle}
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={strokeDasharray}
+                    curve={curve}
+                    canvasClip={canvasClip}
+                    highlightOnHover={false}
+                />
+            </g>
+        );
+    }
+}
