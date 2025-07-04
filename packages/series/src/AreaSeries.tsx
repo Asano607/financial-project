@@ -22,4 +22,42 @@ export interface AreaSeriesProps {
      */
     readonly fillStyle?:
         | string
-        | ((context: CanvasRenderingContext2D, moreProps: any) => string | CanvasGradient | CanvasPattern)
+        | ((context: CanvasRenderingContext2D, moreProps: any) => string | CanvasGradient | CanvasPattern);
+    /**
+     * A factory for a curve generator for the area and line.
+     */
+    readonly curve?: CurveFactory;
+    /**
+     * Color, gradient, or pattern to use for the stroke.
+     */
+    readonly strokeStyle?: string;
+    /**
+     * Stroke dash.
+     */
+    readonly strokeDasharray?: strokeDashTypes;
+    /**
+     * Stroke width.
+     */
+    readonly strokeWidth?: number;
+    /**
+     * Selector for data to plot.
+     */
+    readonly yAccessor: (data: any) => number | undefined;
+}
+
+/**
+ * `AreaSeries` component is similar to a `LineSeries` but with the area between the line and base filled.
+ */
+export class AreaSeries extends Component<AreaSeriesProps> {
+    public static defaultProps: Partial<AreaSeriesProps> = {
+        fillStyle: "rgba(33, 150, 243, 0.1)",
+        strokeStyle: "#2196f3",
+        strokeWidth: 3,
+        strokeDasharray: "Solid",
+    };
+
+    public render() {
+        const {
+            baseAt,
+            connectNulls,
+   
