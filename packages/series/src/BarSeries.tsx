@@ -29,4 +29,34 @@ export interface BarSeriesProps {
           ) => number);
     readonly clip?: boolean;
     readonly fillStyle?: string | ((data: any) => string);
-    readonly strokeStyle?:
+    readonly strokeStyle?: string;
+    readonly swapScales?: boolean;
+    readonly width?: number | ((props: { widthRatio: number }, moreProps: any) => number);
+    readonly widthRatio?: number;
+    readonly yAccessor: (data: any) => number | undefined;
+}
+
+/**
+ * A `BarSeries` component.
+ */
+export class BarSeries extends React.Component<BarSeriesProps> {
+    public static defaultProps = {
+        baseAt: (
+            xScale: ScaleContinuousNumeric<number, number>,
+            yScale: ScaleContinuousNumeric<number, number> /* , d*/,
+        ) => head(yScale.range()),
+        clip: true,
+        fillStyle: "rgba(70, 130, 180, 0.5)",
+        swapScales: false,
+        width: plotDataLengthBarWidth,
+        widthRatio: 0.8,
+    };
+
+    public render() {
+        const { clip } = this.props;
+
+        return (
+            <GenericChartComponent
+                clip={clip}
+                canvasToDraw={getAxisCanvas}
+                canvasDraw={this.drawOnCanvas
