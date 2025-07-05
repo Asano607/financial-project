@@ -25,4 +25,24 @@ export interface CandlestickSeriesProps {
     readonly candleStrokeWidth?: number;
     readonly clip?: boolean;
     readonly fill?: string | ((data: any) => string);
-    readonly stroke?: str
+    readonly stroke?: string | ((data: any) => string);
+    readonly wickStroke?: string | ((data: any) => string);
+    readonly width?: number | ((props: CandlestickSeriesProps, moreProps: any) => number);
+    readonly widthRatio?: number;
+    readonly yAccessor: (data: any) => { open: number; high: number; low: number; close: number } | undefined;
+}
+
+export class CandlestickSeries extends React.Component<CandlestickSeriesProps> {
+    public static defaultProps = {
+        candleStrokeWidth: 0.5,
+        clip: true,
+        fill: (d: any) => (d.close > d.open ? "#26a69a" : "#ef5350"),
+        stroke: "none",
+        wickStroke: (d: any) => (d.close > d.open ? "#26a69a" : "#ef5350"),
+        width: plotDataLengthBarWidth,
+        widthRatio: 0.8,
+        yAccessor: (d: any) => ({ open: d.open, high: d.high, low: d.low, close: d.close }),
+    };
+
+    public render() {
+        con
