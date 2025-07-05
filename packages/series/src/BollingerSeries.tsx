@@ -48,4 +48,43 @@ export class BollingerSeries extends React.Component<BollingerSeriesProps> {
         const { yAccessor = BollingerSeries.defaultProps.yAccessor } = this.props;
 
         const bb = yAccessor(d);
-        
+        if (bb === undefined) {
+            return undefined;
+        }
+
+        return scale(bb.bottom);
+    };
+
+    private readonly yAccessorForBottom = (d: any) => {
+        const { yAccessor = BollingerSeries.defaultProps.yAccessor } = this.props;
+
+        const bb = yAccessor(d);
+        if (bb === undefined) {
+            return undefined;
+        }
+
+        return bb.bottom;
+    };
+
+    private readonly yAccessorForMiddle = (d: any) => {
+        const { yAccessor = BollingerSeries.defaultProps.yAccessor } = this.props;
+
+        const bb = yAccessor(d);
+        if (bb === undefined) {
+            return undefined;
+        }
+
+        return bb.middle;
+    };
+
+    private readonly yAccessorForTop = (d: any) => {
+        const { yAccessor = BollingerSeries.defaultProps.yAccessor } = this.props;
+
+        const bb = yAccessor(d);
+        if (bb === undefined) {
+            return undefined;
+        }
+
+        return bb.top;
+    };
+}
