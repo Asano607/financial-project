@@ -27,4 +27,25 @@ export class BollingerSeries extends React.Component<BollingerSeriesProps> {
         yAccessor: (data: any) => data.bb,
     };
 
-    public r
+    public render() {
+        const { className, strokeStyle = BollingerSeries.defaultProps.strokeStyle, fillStyle } = this.props;
+
+        return (
+            <g className={className}>
+                <LineSeries yAccessor={this.yAccessorForTop} strokeStyle={strokeStyle.top} />
+                <LineSeries yAccessor={this.yAccessorForMiddle} strokeStyle={strokeStyle.middle} />
+                <LineSeries yAccessor={this.yAccessorForBottom} strokeStyle={strokeStyle.bottom} />
+                <AreaOnlySeries
+                    yAccessor={this.yAccessorForTop}
+                    base={this.yAccessorForScaledBottom}
+                    fillStyle={fillStyle}
+                />
+            </g>
+        );
+    }
+
+    private readonly yAccessorForScaledBottom = (scale: ScaleContinuousNumeric<number, number>, d: any) => {
+        const { yAccessor = BollingerSeries.defaultProps.yAccessor } = this.props;
+
+        const bb = yAccessor(d);
+        
