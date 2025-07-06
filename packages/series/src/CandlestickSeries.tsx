@@ -45,4 +45,32 @@ export class CandlestickSeries extends React.Component<CandlestickSeriesProps> {
     };
 
     public render() {
-        con
+        const { clip } = this.props;
+
+        return (
+            <GenericChartComponent
+                clip={clip}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getAxisCanvas}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { candleStrokeWidth = CandlestickSeries.defaultProps.candleStrokeWidth } = this.props;
+        const {
+            xScale,
+            chartConfig: { yScale },
+            plotData,
+            xAccessor,
+        } = moreProps;
+
+        const candleData = this.getCandleData(xAccessor, xScale, yScale, plotData);
+
+        const wickNest = group(candleData, (d) => d.wick.stroke);
+
+        wickNest.forEach((values, key) => {
+            ctx.fillStyle = key;
+            values.forEach((each) => {
+ 
