@@ -48,4 +48,28 @@ export class ElderRaySeries extends React.Component<ElderRaySeriesProps> {
                     stroke={stroke}
                     fillStyle={this.fillForEachBar}
                     widthRatio={widthRatio}
-             
+                    clip={clip}
+                    yAccessor={[
+                        this.yAccessorBullTop,
+                        this.yAccessorBearTop,
+                        this.yAccessorBullBottom,
+                        this.yAccessorBearBottom,
+                    ]}
+                />
+                <StraightLine yValue={0} strokeStyle={straightLineStrokeStyle} lineDash={straightLineStrokeDasharray} />
+            </g>
+        );
+    }
+
+    private readonly yAccessorBullTop = (d: any) => {
+        const { yAccessor } = this.props;
+        return yAccessor(d) && (yAccessor(d).bullPower > 0 ? yAccessor(d).bullPower : undefined);
+    };
+
+    private readonly yAccessorBearTop = (d: any) => {
+        const { yAccessor } = this.props;
+        return yAccessor(d) && (yAccessor(d).bearPower > 0 ? yAccessor(d).bearPower : undefined);
+    };
+
+    private readonly yAccessorBullBottom = (d: any) => {
+        const { yAcces
