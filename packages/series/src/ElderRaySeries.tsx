@@ -72,4 +72,28 @@ export class ElderRaySeries extends React.Component<ElderRaySeriesProps> {
     };
 
     private readonly yAccessorBullBottom = (d: any) => {
-        const { yAcces
+        const { yAccessor } = this.props;
+        return yAccessor(d) && (yAccessor(d).bullPower < 0 ? 0 : undefined);
+    };
+
+    private readonly yAccessorBearBottom = (d: any) => {
+        const { yAccessor } = this.props;
+        return (
+            yAccessor(d) &&
+            (yAccessor(d).bullPower < 0 || yAccessor(d).bullPower * yAccessor(d).bearPower < 0 // bullPower is +ve and bearPower is -ve
+                ? Math.min(0, yAccessor(d).bullPower)
+                : undefined)
+        );
+    };
+
+    private readonly yAccessorForBarBase = (_: any, yScale: any, d: any) => {
+        const { yAccessor } = this.props;
+        const y = yAccessor(d) && Math.min(yAccessor(d).bearPower, 0);
+        return yScale(y);
+    };
+
+    private readonly fillForEachBar = (_: any, yAccessorNumber: number) => {
+        const { fillStyle } = this.props;
+        return yAccessorNumber % 2 === 0 ? fillStyle!.bullPower : fillStyle!.bearPower;
+    };
+}
