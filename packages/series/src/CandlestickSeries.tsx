@@ -151,4 +151,27 @@ export class CandlestickSeries extends React.Component<CandlestickSeriesProps> {
 
                 const xValue = xAccessor(d);
                 const x = xScale(xValue);
-                const
+                const y = Math.round(yScale(Math.max(ohlc.open, ohlc.close)));
+                const height = Math.max(1, Math.round(Math.abs(yScale(ohlc.open) - yScale(ohlc.close))));
+
+                return {
+                    x: x - offset,
+                    y,
+                    wick: {
+                        stroke: wickStroke(ohlc),
+                        x,
+                        y1: Math.round(yScale(ohlc.high)),
+                        y2: y,
+                        y3: y + height,
+                        y4: Math.round(yScale(ohlc.low)),
+                    },
+                    height,
+                    width: offset * 2,
+                    fill: fill(ohlc),
+                    stroke: stroke(ohlc),
+                    direction: ohlc.close - ohlc.open,
+                };
+            })
+            .filter((d) => d !== undefined) as ICandle[];
+    };
+}
