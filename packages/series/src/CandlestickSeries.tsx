@@ -122,4 +122,33 @@ export class CandlestickSeries extends React.Component<CandlestickSeriesProps> {
     ) => {
         const { fill: fillProp, stroke: strokeProp, yAccessor, wickStroke: wickStrokeProp } = this.props;
 
- 
+        const fill = functor(fillProp);
+        const stroke = functor(strokeProp);
+        const wickStroke = functor(wickStrokeProp);
+        const widthFunctor = functor(this.props.width);
+        const width = widthFunctor(this.props, {
+            xScale,
+            xAccessor,
+            plotData,
+        });
+
+        const offset = 0.5 * width;
+
+        return plotData
+            .filter((d) => {
+                const ohlc = yAccessor(d);
+                if (ohlc === undefined) {
+                    return false;
+                }
+
+                return true;
+            })
+            .map((d) => {
+                const ohlc = yAccessor(d);
+                if (ohlc === undefined) {
+                    return undefined;
+                }
+
+                const xValue = xAccessor(d);
+                const x = xScale(xValue);
+                const
