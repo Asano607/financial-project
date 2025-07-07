@@ -100,4 +100,26 @@ export class CandlestickSeries extends React.Component<CandlestickSeriesProps> {
                 // @ts-ignore
                 values.forEach((d) => {
                     if (d.width <= 1) {
-                   
+                        ctx.fillRect(d.x - 0.5, d.y, 1, d.height);
+                    } else if (d.height === 0) {
+                        ctx.fillRect(d.x - 0.5, d.y, d.width, 1);
+                    } else {
+                        ctx.fillRect(d.x - 0.5, d.y, d.width, d.height);
+                        if (strokeKey !== "none") {
+                            ctx.strokeRect(d.x, d.y, d.width, d.height);
+                        }
+                    }
+                });
+            });
+        });
+    };
+
+    private readonly getCandleData = (
+        xAccessor: (data: any) => number | Date,
+        xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        yScale: ScaleContinuousNumeric<number, number>,
+        plotData: any[],
+    ) => {
+        const { fill: fillProp, stroke: strokeProp, yAccessor, wickStroke: wickStrokeProp } = this.props;
+
+ 
