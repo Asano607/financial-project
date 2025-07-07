@@ -73,4 +73,31 @@ export class CandlestickSeries extends React.Component<CandlestickSeriesProps> {
         wickNest.forEach((values, key) => {
             ctx.fillStyle = key;
             values.forEach((each) => {
- 
+                const d = each.wick;
+
+                ctx.fillRect(d.x - 0.5, d.y1, 1, d.y2 - d.y1);
+                ctx.fillRect(d.x - 0.5, d.y3, 1, d.y4 - d.y3);
+            });
+        });
+
+        const candleNest = group(
+            candleData,
+            (d) => d.stroke,
+            // @ts-ignore typings are incorrect for d3-array
+            (d) => d.fill,
+        );
+
+        candleNest.forEach((strokeValues, strokeKey) => {
+            if (strokeKey !== "none") {
+                // @ts-ignore
+                ctx.strokeStyle = strokeKey;
+                ctx.lineWidth = candleStrokeWidth;
+            }
+            strokeValues.forEach((values, key) => {
+                // @ts-ignore
+                ctx.fillStyle = key;
+
+                // @ts-ignore
+                values.forEach((d) => {
+                    if (d.width <= 1) {
+                   
