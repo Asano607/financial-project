@@ -63,4 +63,31 @@ export class KagiSeries extends React.Component<KagiSeriesProps> {
         paths.forEach((each) => {
             // @ts-ignore
             ctx.strokeStyle = stroke[each.type];
-            if (strokeWidth !== undef
+            if (strokeWidth !== undefined) {
+                ctx.lineWidth = strokeWidth;
+            }
+
+            ctx.beginPath();
+            let prevX: any;
+            each.plot.forEach((d: any) => {
+                const [x1, y] = [xScale(d[0]), yScale(d[1])];
+                if (begin) {
+                    ctx.moveTo(x1, y);
+                    begin = false;
+                } else {
+                    if (isDefined(prevX)) {
+                        ctx.lineTo(prevX, y);
+                    }
+                    ctx.lineTo(x1, y);
+                }
+                prevX = x1;
+            });
+            ctx.stroke();
+        });
+
+        const lastPlot = paths[paths.length - 1].plot;
+        const last = lastPlot[lastPlot.length - 1];
+        ctx.beginPath();
+        ctx.lineWidth = 1;
+
+        const [x, y1, y2] = [xScale(last[0]), yScale(la
