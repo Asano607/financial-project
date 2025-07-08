@@ -34,4 +34,33 @@ export class KagiSeries extends React.Component<KagiSeriesProps> {
         currentValueStroke: "#000000",
         fill: {
             yang: "none",
-         
+            yin: "none",
+        },
+        stroke: {
+            yang: "#26a69a",
+            yin: "#ef5350",
+        },
+        strokeWidth: 2,
+    };
+
+    public render() {
+        return <GenericChartComponent canvasToDraw={getAxisCanvas} canvasDraw={this.drawOnCanvas} drawOn={["pan"]} />;
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { stroke, strokeWidth, currentValueStroke } = this.props;
+        const {
+            xAccessor,
+            xScale,
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        const paths = this.helper(plotData, xAccessor);
+
+        let begin = true;
+
+        paths.forEach((each) => {
+            // @ts-ignore
+            ctx.strokeStyle = stroke[each.type];
+            if (strokeWidth !== undef
