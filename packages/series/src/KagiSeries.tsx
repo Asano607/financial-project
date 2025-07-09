@@ -90,4 +90,35 @@ export class KagiSeries extends React.Component<KagiSeriesProps> {
         ctx.beginPath();
         ctx.lineWidth = 1;
 
-        const [x, y1, y2] = [xScale(last[0]), yScale(la
+        const [x, y1, y2] = [xScale(last[0]), yScale(last[2]), yScale(last[3])];
+        ctx.moveTo(x, y1);
+        ctx.lineTo(x + 10, y1);
+        ctx.stroke();
+
+        ctx.beginPath();
+        if (currentValueStroke !== undefined) {
+            ctx.strokeStyle = currentValueStroke;
+        }
+        ctx.moveTo(x - 10, y2);
+        ctx.lineTo(x, y2);
+        ctx.stroke();
+    };
+
+    private readonly helper = (plotData: any[], xAccessor: any) => {
+        const kagiLine: any[] = [];
+        let kagi: {
+            added?: boolean;
+            plot?: any;
+            type?: any;
+        } = {};
+        let d = plotData[0];
+        let idx = xAccessor(d);
+
+        // tslint:disable-next-line: prefer-for-of
+        for (let i = 0; i < plotData.length; i++) {
+            d = plotData[i];
+
+            if (isNotDefined(d.close)) {
+                continue;
+            }
+  
