@@ -121,4 +121,35 @@ export class KagiSeries extends React.Component<KagiSeriesProps> {
             if (isNotDefined(d.close)) {
                 continue;
             }
-  
+            if (isNotDefined(kagi.type)) {
+                kagi.type = d.startAs;
+            }
+            if (isNotDefined(kagi.plot)) {
+                kagi.plot = [];
+            }
+
+            idx = xAccessor(d);
+            kagi.plot.push([idx, d.open]);
+
+            if (isDefined(d.changeTo)) {
+                kagi.plot.push([idx, d.changePoint]);
+                kagi.added = true;
+                kagiLine.push(kagi);
+
+                kagi = {
+                    type: d.changeTo,
+                    plot: [],
+                    added: false,
+                };
+                kagi.plot.push([idx, d.changePoint]);
+            }
+        }
+
+        if (!kagi.added) {
+            kagi.plot.push([idx, d.close, d.current, d.reverseAt]);
+            kagiLine.push(kagi);
+        }
+
+        return kagiLine;
+    };
+}
