@@ -29,4 +29,38 @@ export interface LineSeriesProps {
      */
     readonly highlightOnHover?: boolean;
     /**
-     * Width t
+     * Width to increase the line to on hover.
+     */
+    readonly hoverStrokeWidth?: number;
+    /**
+     * The distance between the cursor and the closest point in the line.
+     */
+    readonly hoverTolerance?: number;
+    /**
+     * Click handler.
+     */
+    readonly onClick?: (e: React.MouseEvent, moreProps: any) => void;
+    /**
+     * Double click handler.
+     */
+    readonly onDoubleClick?: (e: React.MouseEvent, moreProps: any) => void;
+    /**
+     * Hover handler.
+     */
+    readonly onHover?: (e: React.MouseEvent, moreProps: any) => void;
+    /**
+     * Unhover handler.
+     */
+    readonly onUnHover?: (e: React.MouseEvent, moreProps: any) => void;
+    /**
+     * Context menu handler.
+     */
+    readonly onContextMenu?: (e: React.MouseEvent, moreProps: any) => void;
+    /**
+     * Color, gradient, or pattern to use for the stroke.
+     */
+    readonly strokeStyle?: string;
+    /**
+     * Stroke dash.
+     */
+    readonly strokeDasharray?: strokeD
