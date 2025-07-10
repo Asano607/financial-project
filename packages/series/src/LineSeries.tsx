@@ -193,4 +193,31 @@ export class LineSeries extends React.Component<LineSeriesProps> {
         const [x, y] = mouseXY;
         const radius = hoverTolerance;
 
-        const { left, right } = getClosestItemIndexes(plotData, xScale.inv
+        const { left, right } = getClosestItemIndexes(plotData, xScale.invert(x), xAccessor);
+        if (left === right) {
+            const cy = yScale(yAccessor(currentItem)) + origin[1];
+            const cx = xScale(xAccessor(currentItem)) + origin[0];
+
+            const hovering1 = Math.pow(x - cx, 2) + Math.pow(y - cy, 2) < Math.pow(radius, 2);
+
+            return hovering1;
+        } else {
+            const l = plotData[left];
+            const r = plotData[right];
+            const x1 = xScale(xAccessor(l)) + origin[0];
+            const y1 = yScale(yAccessor(l)) + origin[1];
+            const x2 = xScale(xAccessor(r)) + origin[0];
+            const y2 = yScale(yAccessor(r)) + origin[1];
+
+            // y = m * x + b
+            const m /* slope */ = (y2 - y1) / (x2 - x1);
+            const b /* y intercept */ = -1 * m * x1 + y1;
+
+            const desiredY = Math.round(m * x + b);
+
+            const hovering2 = y >= desiredY - radius && y <= desiredY + radius;
+
+            return hovering2;
+        }
+    };
+}
