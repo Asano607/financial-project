@@ -97,4 +97,32 @@ export class LineSeries extends React.Component<LineSeriesProps> {
             highlightOnHover || onHover || onUnHover
                 ? {
                       isHover: this.isHover,
-                      drawOn: ["mous
+                      drawOn: ["mousemove", "pan"],
+                      canvasToDraw: getMouseCanvas,
+                  }
+                : {
+                      drawOn: ["pan"],
+                      canvasToDraw: getAxisCanvas,
+                  };
+
+        const lineDash = getStrokeDasharrayCanvas(strokeDasharray);
+
+        return (
+            <GenericChartComponent
+                canvasDraw={this.drawOnCanvas(lineDash)}
+                onClickWhenHover={onClick}
+                onDoubleClickWhenHover={onDoubleClick}
+                onContextMenuWhenHover={onContextMenu}
+                onHover={onHover}
+                onUnHover={onUnHover}
+                {...hoverProps}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (lineDash?: number[]) => (ctx: CanvasRenderingContext2D, moreProps: MoreProps) => {
+        const {
+            connectNulls,
+            yAccessor,
+            hoverStrokeWidth = LineSeries.defaultProps.hoverStrokeWidth,
+            defi
