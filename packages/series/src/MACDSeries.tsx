@@ -50,3 +50,24 @@ export class MACDSeries extends React.Component<MACDSeriesProps> {
             widthRatio,
             width,
         } = this.props;
+
+        return (
+            <g className={className}>
+                <BarSeries
+                    baseAt={this.yAccessorForDivergenceBase}
+                    width={width}
+                    widthRatio={widthRatio}
+                    fillStyle={fillStyle.divergence}
+                    clip={clip}
+                    yAccessor={this.yAccessorForDivergence}
+                />
+                <LineSeries yAccessor={this.yAccessorForMACD} strokeStyle={strokeStyle.macd} />
+                <LineSeries yAccessor={this.yAccessorForSignal} strokeStyle={strokeStyle.signal} />
+                <StraightLine strokeStyle={strokeStyle.zero} yValue={0} />
+            </g>
+        );
+    }
+
+    private readonly yAccessorForDivergenceBase = (
+        xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        yScale: ScaleCon
