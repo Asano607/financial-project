@@ -23,4 +23,30 @@ export interface MACDSeriesProps {
 }
 
 /**
- * The MACD turns two trend-following indicators,
+ * The MACD turns two trend-following indicators, moving averages, into a momentum oscillator by subtracting the longer moving average from the shorter one.
+ */
+export class MACDSeries extends React.Component<MACDSeriesProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-macd-series",
+        clip: true,
+        fillStyle: {
+            divergence: "rgba(70, 130, 180, 0.6)",
+        },
+        strokeStyle: {
+            macd: "#0093FF",
+            signal: "#D84315",
+            zero: "rgba(0, 0, 0, 0.3)",
+        },
+        widthRatio: 0.5,
+        width: BarSeries.defaultProps.width,
+    };
+
+    public render() {
+        const {
+            className,
+            clip,
+            fillStyle = MACDSeries.defaultProps.fillStyle,
+            strokeStyle = MACDSeries.defaultProps.strokeStyle,
+            widthRatio,
+            width,
+        } = this.props;
