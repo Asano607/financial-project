@@ -125,4 +125,35 @@ export class LineSeries extends React.Component<LineSeriesProps> {
             connectNulls,
             yAccessor,
             hoverStrokeWidth = LineSeries.defaultProps.hoverStrokeWidth,
-            defi
+            defined = LineSeries.defaultProps.defined,
+            curve,
+            canvasClip,
+            strokeStyle,
+            strokeWidth = LineSeries.defaultProps.strokeWidth,
+        } = this.props;
+
+        const { xAccessor, xScale, chartConfig, plotData, hovering } = moreProps;
+        if (!chartConfig) {
+            console.warn("LineSeries received no chartConfig, is it inside of a Chart?");
+            return;
+        }
+        const { yScale } = chartConfig;
+
+        if (canvasClip !== undefined) {
+            ctx.save();
+            canvasClip(ctx, moreProps);
+        }
+
+        ctx.lineWidth = hovering ? hoverStrokeWidth : strokeWidth;
+
+        if (strokeStyle !== undefined) {
+            ctx.strokeStyle = strokeStyle;
+        }
+
+        if (lineDash !== undefined) {
+            ctx.setLineDash(lineDash);
+        }
+
+        const dataSeries = line()
+            .x((d) => Math.round(xScale(xAccessor(d))))
+            .y((d) => Math.round(yScale(
