@@ -63,4 +63,38 @@ export interface LineSeriesProps {
     /**
      * Stroke dash.
      */
-    readonly strokeDasharray?: strokeD
+    readonly strokeDasharray?: strokeDashTypes;
+    /**
+     * Stroke width.
+     */
+    readonly strokeWidth?: number;
+    /**
+     * Selector for data to plot.
+     */
+    readonly yAccessor: (data: any) => number | undefined;
+}
+
+/**
+ * `LineSeries` component.
+ */
+export class LineSeries extends React.Component<LineSeriesProps> {
+    public static defaultProps = {
+        connectNulls: false,
+        defined: (d: number | undefined) => d !== undefined && !isNaN(d),
+        hoverStrokeWidth: 4,
+        hoverTolerance: 6,
+        highlightOnHover: false,
+        strokeDasharray: "Solid",
+        strokeStyle: "#2196f3",
+        strokeWidth: 1,
+    };
+
+    public render() {
+        const { highlightOnHover, onClick, onContextMenu, onDoubleClick, onHover, onUnHover, strokeDasharray } =
+            this.props;
+
+        const hoverProps =
+            highlightOnHover || onHover || onUnHover
+                ? {
+                      isHover: this.isHover,
+                      drawOn: ["mous
