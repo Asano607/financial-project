@@ -156,4 +156,41 @@ export class LineSeries extends React.Component<LineSeriesProps> {
 
         const dataSeries = line()
             .x((d) => Math.round(xScale(xAccessor(d))))
-            .y((d) => Math.round(yScale(
+            .y((d) => Math.round(yScale(yAccessor(d)!)));
+
+        if (curve !== undefined) {
+            dataSeries.curve(curve);
+        }
+
+        if (!connectNulls) {
+            dataSeries.defined((d) => defined(yAccessor(d)));
+        }
+
+        ctx.beginPath();
+        dataSeries.context(ctx)(plotData);
+        ctx.stroke();
+
+        if (canvasClip !== undefined) {
+            ctx.restore();
+        }
+    };
+
+    private readonly isHover = (moreProps: any) => {
+        const { highlightOnHover, yAccessor, hoverTolerance = LineSeries.defaultProps.hoverTolerance } = this.props;
+        if (!highlightOnHover) {
+            return false;
+        }
+
+        const {
+            chartConfig: { yScale, origin },
+            xAccessor,
+            mouseXY,
+            currentItem,
+            xScale,
+            plotData,
+        } = moreProps;
+
+        const [x, y] = mouseXY;
+        const radius = hoverTolerance;
+
+        const { left, right } = getClosestItemIndexes(plotData, xScale.inv
