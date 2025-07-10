@@ -70,4 +70,41 @@ export class MACDSeries extends React.Component<MACDSeriesProps> {
 
     private readonly yAccessorForDivergenceBase = (
         xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
-        yScale: ScaleCon
+        yScale: ScaleContinuousNumeric<number, number>,
+    ) => {
+        return yScale(0);
+    };
+
+    private readonly yAccessorForDivergence = (d: any) => {
+        const { yAccessor } = this.props;
+
+        const dataItem = yAccessor(d);
+        if (dataItem !== undefined) {
+            return dataItem.divergence;
+        }
+
+        return undefined;
+    };
+
+    private readonly yAccessorForSignal = (d: any) => {
+        const { yAccessor } = this.props;
+
+        const dataItem = yAccessor(d);
+        if (dataItem !== undefined) {
+            return dataItem.signal;
+        }
+
+        return undefined;
+    };
+
+    private readonly yAccessorForMACD = (d: any) => {
+        const { yAccessor } = this.props;
+
+        const dataItem = yAccessor(d);
+        if (dataItem !== undefined) {
+            return dataItem.macd;
+        }
+
+        return undefined;
+    };
+}
