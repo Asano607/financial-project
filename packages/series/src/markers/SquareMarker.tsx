@@ -31,3 +31,41 @@ export class Square extends React.Component<SquareProps> {
             ctx.strokeStyle = strokeStyle;
         }
         if (strokeWidth !== undefined) {
+            ctx.lineWidth = strokeWidth;
+        }
+        if (fillStyle !== undefined) {
+            ctx.fillStyle = fillStyle;
+        }
+
+        const w = functor(width)(point.datum);
+        const x = point.x - w / 2;
+        const y = point.y - w / 2;
+        ctx.beginPath();
+        ctx.rect(x, y, w, w);
+        ctx.fill();
+
+        if (strokeStyle !== undefined) {
+            ctx.stroke();
+        }
+    };
+
+    public render() {
+        const { className, strokeStyle, strokeWidth, fillStyle, point, width } = this.props;
+        const w = functor(width)(point.datum);
+        const x = point.x - w / 2;
+        const y = point.y - w / 2;
+
+        return (
+            <rect
+                className={className}
+                x={x}
+                y={y}
+                stroke={strokeStyle}
+                strokeWidth={strokeWidth}
+                fill={fillStyle}
+                width={w}
+                height={w}
+            />
+        );
+    }
+}
