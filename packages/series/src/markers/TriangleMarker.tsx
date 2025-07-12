@@ -45,4 +45,29 @@ export class Triangle extends React.Component<TriangleProps> {
         const rotationDeg = getRotationInDegrees(props, point);
 
         ctx.beginPath();
-        ctx.moveT
+        ctx.moveTo(x, y - innerHypotenuse);
+        ctx.lineTo(x + w / 2, y + innerOpposite);
+        ctx.lineTo(x - w / 2, y + innerOpposite);
+
+        // TODO: rotation does not work
+        // example: https://gist.github.com/geoffb/6392450
+        if (rotationDeg !== null && rotationDeg !== 0) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate((rotationDeg * Math.PI) / 180); // 45 degrees
+            ctx.fill();
+            ctx.restore();
+        }
+        ctx.fill();
+
+        if (strokeStyle !== undefined) {
+            ctx.stroke();
+        }
+    };
+
+    public render() {
+        const { className, fillStyle, strokeStyle, strokeWidth, point, width } = this.props;
+
+        const rotation = getRotationInDegrees(this.props, point);
+        if (rotation == null) {
+        
