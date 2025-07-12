@@ -70,4 +70,32 @@ export class Triangle extends React.Component<TriangleProps> {
 
         const rotation = getRotationInDegrees(this.props, point);
         if (rotation == null) {
-        
+            return null;
+        }
+
+        const fillColor = functor(fillStyle)(point.datum);
+        const strokeColor = functor(strokeStyle)(point.datum);
+
+        const w = functor(width)(point.datum);
+        const { x, y } = point;
+        const { innerOpposite, innerHypotenuse } = getTrianglePoints(w);
+        const points = `
+		${x} ${y - innerHypotenuse},
+		${x + w / 2} ${y + innerOpposite},
+		${x - w / 2} ${y + innerOpposite}
+	    `;
+
+        return (
+            <polygon
+                className={className}
+                points={points}
+                stroke={strokeColor}
+                strokeWidth={strokeWidth}
+                fill={fillColor}
+                transform={rotation !== 0 ? `rotate(${rotation}, ${x}, ${y})` : undefined}
+            />
+        );
+    }
+}
+
+const getTri
