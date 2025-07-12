@@ -22,4 +22,27 @@ export class Triangle extends React.Component<TriangleProps> {
         className: "react-financial-charts-marker-triangle",
     };
 
-    public static draw
+    public static drawOnCanvas = (
+        props: TriangleProps,
+        point: { x: number; y: number; datum: unknown },
+        ctx: CanvasRenderingContext2D,
+    ) => {
+        const { fillStyle, strokeStyle, strokeWidth, width } = props;
+
+        if (strokeStyle !== undefined) {
+            ctx.strokeStyle = functor(strokeStyle)(point.datum);
+        }
+        if (strokeWidth !== undefined) {
+            ctx.lineWidth = strokeWidth;
+        }
+        if (fillStyle !== undefined) {
+            ctx.fillStyle = functor(fillStyle)(point.datum);
+        }
+
+        const w = functor(width)(point.datum);
+        const { x, y } = point;
+        const { innerOpposite, innerHypotenuse } = getTrianglePoints(w);
+        const rotationDeg = getRotationInDegrees(props, point);
+
+        ctx.beginPath();
+        ctx.moveT
