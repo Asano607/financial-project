@@ -98,4 +98,34 @@ export class Triangle extends React.Component<TriangleProps> {
     }
 }
 
-const getTri
+const getTrianglePoints = (width: number) => {
+    const innerHypotenuse = (width / 2) * (1 / Math.cos((30 * Math.PI) / 180));
+    const innerOpposite = (width / 2) * (1 / Math.tan((60 * Math.PI) / 180));
+    return {
+        innerOpposite,
+        innerHypotenuse,
+    };
+};
+
+const getRotationInDegrees = (props: TriangleProps, point: any) => {
+    const { direction = Triangle.defaultProps.direction } = props;
+
+    const directionVal = functor(direction)(point.datum);
+    if (directionVal === "hide") {
+        return null;
+    }
+
+    let rotate = 0;
+    switch (directionVal) {
+        case "bottom":
+            rotate = 180;
+            break;
+        case "left":
+            rotate = -90;
+            break;
+        case "right":
+            rotate = 90;
+            break;
+    }
+    return rotate;
+};
