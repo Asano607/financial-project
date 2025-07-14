@@ -80,4 +80,37 @@ export class OHLCSeries extends React.Component<OHLCSeriesProps> {
                 const openY = yScale(ohlc.open);
                 const closeX1 = x - strokeWidth / 2;
                 const closeX2 = x + barWidth;
-                const closeY = yScale(ohlc.
+                const closeY = yScale(ohlc.close);
+                const stroke = strokeFunc(d);
+
+                return { x, y1, y2, openX1, openX2, openY, closeX1, closeX2, closeY, stroke };
+            });
+
+        return { barWidth, strokeWidth, bars };
+    };
+
+    private readonly drawBarDataOnCanvas = (ctx: CanvasRenderingContext2D, barData: any) => {
+        const { strokeWidth, bars } = barData;
+
+        const wickNest = group(bars, (d: any) => d.stroke);
+
+        ctx.lineWidth = strokeWidth;
+
+        wickNest.forEach((values, key) => {
+            ctx.strokeStyle = key;
+            values.forEach((d) => {
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y1);
+                ctx.lineTo(d.x, d.y2);
+
+                ctx.moveTo(d.openX1, d.openY);
+                ctx.lineTo(d.openX2, d.openY);
+
+                ctx.moveTo(d.closeX1, d.closeY);
+                ctx.lineTo(d.closeX2, d.closeY);
+
+                ctx.stroke();
+            });
+        });
+    };
+}
