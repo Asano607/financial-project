@@ -87,4 +87,35 @@ export class OverlayBarSeries extends React.Component<OverlayBarSeriesProps> {
                     }
 
                     const xValue = xAccessor(d);
-                    c
+                    const x = Math.round(xScale(xValue)) - offset;
+                    const y = yScale(yValue);
+
+                    return {
+                        height: 0,
+                        width: offset * 2,
+                        x,
+                        y,
+                        stroke: stroke ? getFill(d, i) : "none",
+                        fillStyle: getFill(d, i),
+                        i,
+                    };
+                })
+                .filter((yValue: any) => yValue !== undefined);
+
+            let b = getBase(xScale, yScale, d);
+            let h;
+            for (let i = innerBars.length - 1; i >= 0; i--) {
+                h = b - innerBars[i]!.y;
+                if (h < 0) {
+                    innerBars[i]!.y = b;
+                    h = -1 * h;
+                }
+                innerBars[i]!.height = h;
+                b = innerBars[i]!.y;
+            }
+            return innerBars;
+        });
+
+        return merge(bars);
+    };
+}
