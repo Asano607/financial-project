@@ -56,4 +56,35 @@ export class OverlayBarSeries extends React.Component<OverlayBarSeriesProps> {
     }
 
     private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
-        const bars = this.getBar
+        const bars = this.getBars(moreProps);
+
+        drawOnCanvas2(this.props, ctx, bars);
+    };
+
+    private readonly getBars = (moreProps: any) => {
+        const {
+            xScale,
+            xAccessor,
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        const { baseAt, fillStyle, stroke, yAccessor } = this.props;
+
+        const getFill = functor(fillStyle);
+        const getBase = functor(baseAt);
+        const widthFunctor = functor(this.props.width);
+
+        const width = widthFunctor(this.props, moreProps);
+        const offset = Math.floor(0.5 * width);
+
+        const bars = plotData.map((d: any) => {
+            const innerBars = yAccessor
+                .map((eachYAccessor: any, i: number) => {
+                    const yValue = eachYAccessor(d);
+                    if (yValue === undefined) {
+                        return undefined;
+                    }
+
+                    const xValue = xAccessor(d);
+                    c
