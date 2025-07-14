@@ -58,4 +58,26 @@ export class OHLCSeries extends React.Component<OHLCSeriesProps> {
         yScale: any,
         plotData: any,
     ) => {
-        const { stroke: strokeProp, strokeWidth: strokeWidthPr
+        const { stroke: strokeProp, strokeWidth: strokeWidthProp = 1, yAccessor } = props;
+
+        const strokeFunc = functor(strokeProp);
+
+        const width = xScale(xAccessor(plotData[plotData.length - 1])) - xScale(xAccessor(plotData[0]));
+
+        const barWidth = Math.max(1, Math.round(width / (plotData.length - 1) / 2) - 1.5);
+
+        const strokeWidth = Math.min(barWidth, strokeWidthProp);
+
+        const bars = plotData
+            .filter((d: any) => yAccessor(d).close !== undefined)
+            .map((d: any) => {
+                const ohlc = yAccessor(d);
+                const x = Math.round(xScale(xAccessor(d)));
+                const y1 = yScale(ohlc.high);
+                const y2 = yScale(ohlc.low);
+                const openX1 = x - barWidth;
+                const openX2 = x + strokeWidth / 2;
+                const openY = yScale(ohlc.open);
+                const closeX1 = x - strokeWidth / 2;
+                const closeX2 = x + barWidth;
+                const closeY = yScale(ohlc.
