@@ -25,4 +25,35 @@ export interface OverlayBarSeriesProps {
     readonly fillStyle?: string | ((data: any, y: number) => string);
     readonly yAccessor: ((datum: any) => number | undefined)[];
     readonly xScale?: ScaleContinuousNumeric<number, number>;
-    readonly ySc
+    readonly yScale?: ScaleContinuousNumeric<number, number>;
+    readonly plotData?: number[];
+    readonly clip?: boolean;
+}
+
+export class OverlayBarSeries extends React.Component<OverlayBarSeriesProps> {
+    public static defaultProps = {
+        baseAt: (xScale: ScaleContinuousNumeric<number, number>, yScale: ScaleContinuousNumeric<number, number>) =>
+            first(yScale.range()),
+        clip: true,
+        direction: "up",
+        stroke: false,
+        fillStyle: "#4682B4",
+        widthRatio: 0.5,
+        width: plotDataLengthBarWidth,
+    };
+
+    public render() {
+        const { clip } = this.props;
+
+        return (
+            <GenericChartComponent
+                canvasToDraw={getAxisCanvas}
+                canvasDraw={this.drawOnCanvas}
+                clip={clip}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const bars = this.getBar
