@@ -60,4 +60,30 @@ export class PointAndFigureSeries extends React.Component<PointAndFigureSeriesPr
     private readonly getColumns = (
         xScale: ScaleContinuousNumeric<number, number>,
         xAccessor: any,
-        yScale: ScaleCo
+        yScale: ScaleContinuousNumeric<number, number>,
+        plotData: any[],
+    ) => {
+        const width = xScale(xAccessor(plotData[plotData.length - 1])) - xScale(xAccessor(plotData[0]));
+
+        const columnWidth = width / (plotData.length - 1);
+
+        let anyBox;
+        let j = 0;
+        while (isNotDefined(anyBox)) {
+            if (isDefined(plotData[j].close)) {
+                anyBox = plotData[j].boxes[0];
+            } else {
+                break;
+            }
+            j++;
+        }
+
+        const boxHeight = Math.abs(yScale(anyBox.open) - yScale(anyBox.close));
+
+        const columns = plotData
+            .filter((d) => isDefined(d.close))
+            .map((d) => {
+                const boxes = d.boxes.map((box: any) => ({
+                    columnWidth,
+                    boxHeight,
+                    open: yScale(box.open),
