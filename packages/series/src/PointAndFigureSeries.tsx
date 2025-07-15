@@ -87,3 +87,29 @@ export class PointAndFigureSeries extends React.Component<PointAndFigureSeriesPr
                     columnWidth,
                     boxHeight,
                     open: yScale(box.open),
+                    close: yScale(box.close),
+                }));
+
+                const xOffset = xScale(xAccessor(d)) - columnWidth / 2;
+                return {
+                    boxes,
+                    direction: d.direction,
+                    offset: [xOffset, 0],
+                };
+            });
+        return columns;
+    };
+
+    private readonly drawOnCanvasPrivate = (ctx: CanvasRenderingContext2D, props: any, columns: any[]) => {
+        const { stroke, fill, strokeWidth } = props;
+
+        ctx.lineWidth = strokeWidth;
+
+        columns.forEach((col) => {
+            const [offsetX, offsetY] = col.offset;
+            col.boxes.forEach((box: any) => {
+                if (col.direction > 0) {
+                    ctx.fillStyle = fill.up;
+                    ctx.strokeStyle = stroke.up;
+
+                    ctx.beginPath()
