@@ -27,4 +27,37 @@ export class PointAndFigureSeries extends React.Component<PointAndFigureSeriesPr
         fill: {
             up: "none",
             down: "none",
-      
+        },
+        clip: true,
+    };
+
+    public render() {
+        const { clip } = this.props;
+
+        return (
+            <GenericChartComponent
+                clip={clip}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getAxisCanvas}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const {
+            xAccessor,
+            xScale,
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        const columns = this.getColumns(xScale, xAccessor, yScale, plotData);
+
+        this.drawOnCanvasPrivate(ctx, this.props, columns);
+    };
+
+    private readonly getColumns = (
+        xScale: ScaleContinuousNumeric<number, number>,
+        xAccessor: any,
+        yScale: ScaleCo
