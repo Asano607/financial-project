@@ -112,4 +112,29 @@ export class PointAndFigureSeries extends React.Component<PointAndFigureSeriesPr
                     ctx.fillStyle = fill.up;
                     ctx.strokeStyle = stroke.up;
 
-                    ctx.beginPath()
+                    ctx.beginPath();
+
+                    ctx.moveTo(offsetX, offsetY + box.open);
+                    ctx.lineTo(offsetX + box.columnWidth, offsetY + box.close);
+                    ctx.moveTo(offsetX, offsetY + box.close);
+                    ctx.lineTo(offsetX + box.columnWidth, offsetY + box.open);
+
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = fill.down;
+                    ctx.strokeStyle = stroke.down;
+
+                    ctx.beginPath();
+
+                    const [x, y] = [offsetX + box.columnWidth / 2, offsetY + box.open + box.boxHeight / 2];
+                    const [rx, ry] = [box.columnWidth / 2, box.boxHeight / 2];
+
+                    ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+                    ctx.stroke();
+                }
+            });
+        });
+
+        ctx.stroke();
+    };
+}
