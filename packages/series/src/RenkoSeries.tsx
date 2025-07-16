@@ -58,4 +58,30 @@ export class RenkoSeries extends React.Component<RenkoSeriesProps> {
             const { fillStyle, strokeStyle } = d;
             ctx.beginPath();
 
-            if (strokeStyl
+            if (strokeStyle !== undefined) {
+                ctx.strokeStyle = strokeStyle;
+            }
+            if (fillStyle !== undefined) {
+                ctx.fillStyle = fillStyle;
+            }
+
+            ctx.rect(d.x, d.y, d.width, d.height);
+            ctx.closePath();
+            ctx.fill();
+        });
+    };
+
+    private readonly getRenko = (
+        plotData: any[],
+        xScale: ScaleContinuousNumeric<number, number>,
+        xAccessor: any,
+        yScale: ScaleContinuousNumeric<number, number>,
+    ) => {
+        const { fill, stroke, yAccessor = RenkoSeries.defaultProps.yAccessor } = this.props;
+
+        const width = xScale(xAccessor(plotData[plotData.length - 1])) - xScale(xAccessor(plotData[0]));
+
+        const candleWidth = width / (plotData.length - 1);
+
+        return plotData
+            .fil
