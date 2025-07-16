@@ -84,4 +84,24 @@ export class RenkoSeries extends React.Component<RenkoSeriesProps> {
         const candleWidth = width / (plotData.length - 1);
 
         return plotData
-            .fil
+            .filter((d) => isDefined(yAccessor(d).close))
+            .map((d) => {
+                const ohlc = yAccessor(d);
+                const x = xScale(xAccessor(d)) - 0.5 * candleWidth;
+                const y = yScale(Math.max(ohlc.open, ohlc.close));
+                const height = Math.abs(yScale(ohlc.open) - yScale(ohlc.close));
+
+                const fillStyle = d.fullyFormed ? (ohlc.open <= ohlc.close ? fill?.up : fill?.down) : fill?.partial;
+                const strokeStyle = d.fullyFormed ? (ohlc.open <= ohlc.close ? stroke?.up : stroke?.down) : undefined;
+
+                return {
+                    fillStyle,
+                    height,
+                    strokeStyle,
+                    width: candleWidth,
+                    x,
+                    y,
+                };
+            });
+    };
+}
