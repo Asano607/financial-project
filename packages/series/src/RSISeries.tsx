@@ -30,3 +30,32 @@ export interface RSISeriesProps {
     };
     readonly overSold?: number;
     readonly middle?: number;
+    readonly overBought?: number;
+}
+
+/**
+ * The Relative Strength Index (RSI) is a momentum oscillator that measures the speed and change of price movements.
+ */
+export class RSISeries extends React.Component<RSISeriesProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-rsi-series",
+        strokeStyle: {
+            line: "#000000",
+            top: "#B8C2CC",
+            middle: "#8795A1",
+            bottom: "#B8C2CC",
+            outsideThreshold: "#b300b3",
+            insideThreshold: "#ffccff",
+        },
+        strokeDasharray: {
+            line: "Solid" as strokeDashTypes,
+            top: "ShortDash" as strokeDashTypes,
+            middle: "ShortDash" as strokeDashTypes,
+            bottom: "ShortDash" as strokeDashTypes,
+        },
+        strokeWidth: {
+            outsideThreshold: 1,
+            insideThreshold: 1,
+            top: 1,
+            middle: 1,
+            bottom:
