@@ -58,4 +58,30 @@ export class RSISeries extends React.Component<RSISeriesProps> {
             insideThreshold: 1,
             top: 1,
             middle: 1,
-            bottom:
+            bottom: 1,
+        },
+        overSold: 70,
+        middle: 50,
+        overBought: 30,
+    };
+
+    private clipPathId1 = `rsi-clip-${String(Math.round(Math.random() * 10000 * 10000))}`;
+    private clipPathId2 = `rsi-clip-${String(Math.round(Math.random() * 10000 * 10000))}`;
+
+    public render() {
+        const {
+            className,
+            strokeStyle = RSISeries.defaultProps.strokeStyle,
+            strokeDasharray = RSISeries.defaultProps.strokeDasharray,
+            strokeWidth = RSISeries.defaultProps.strokeWidth,
+        } = this.props;
+        const { yAccessor } = this.props;
+        const { overSold, middle, overBought } = this.props;
+
+        return (
+            <g className={className}>
+                <SVGComponent>{this.renderClip}</SVGComponent>
+                <StraightLine
+                    strokeStyle={strokeStyle.top}
+                    yValue={overSold}
+                    lineDash={strokeDasharray.to
