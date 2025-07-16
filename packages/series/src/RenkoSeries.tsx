@@ -28,4 +28,34 @@ export class RenkoSeries extends React.Component<RenkoSeriesProps> {
             up: "none",
             down: "none",
         },
-        yAccessor: (d: any) => 
+        yAccessor: (d: any) => ({ open: d.open, high: d.high, low: d.low, close: d.close }),
+    };
+
+    public render() {
+        const { clip } = this.props;
+
+        return (
+            <GenericChartComponent
+                clip={clip}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getAxisCanvas}
+                drawOn={["pan"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const {
+            xAccessor,
+            xScale,
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        const renko = this.getRenko(plotData, xScale, xAccessor, yScale);
+
+        renko.forEach((d) => {
+            const { fillStyle, strokeStyle } = d;
+            ctx.beginPath();
+
+            if (strokeStyl
