@@ -51,4 +51,32 @@ export class SARSeries extends React.Component<SARSeriesProps> {
                 canvasDraw={this.drawOnCanvas}
                 onClickWhenHover={onClick}
                 onDoubleClickWhenHover={onDoubleClick}
-                onContextMenuWhenHover
+                onContextMenuWhenHover={onContextMenu}
+                {...hoverProps}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { yAccessor, fillStyle = SARSeries.defaultProps.fillStyle, strokeStyle } = this.props;
+        const {
+            xAccessor,
+            plotData,
+            xScale,
+            chartConfig: { yScale },
+            hovering,
+        } = moreProps;
+
+        const width = xScale(xAccessor(last(plotData))) - xScale(xAccessor(first(plotData)));
+
+        const d = ((width / plotData.length) * 0.5) / 2;
+        const radius = Math.min(2, Math.max(0.5, d)) + (hovering ? 2 : 0);
+
+        (plotData as any[]).forEach((each) => {
+            const yValue = yAccessor(each);
+            if (yValue === undefined) {
+                return;
+            }
+
+            const centerX = xScale(xAccessor(each));
+            const centerY = yScale(
