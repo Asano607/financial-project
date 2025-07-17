@@ -107,4 +107,26 @@ export class RSISeries extends React.Component<RSISeriesProps> {
                     strokeDasharray={strokeDasharray.line}
                 />
                 <LineSeries
-     
+                    canvasClip={this.mainClip}
+                    yAccessor={yAccessor}
+                    strokeStyle={strokeStyle.outsideThreshold || strokeStyle.line}
+                    strokeWidth={strokeWidth.outsideThreshold}
+                    strokeDasharray={strokeDasharray.line}
+                />
+            </g>
+        );
+    }
+
+    private readonly renderClip = (moreProps: any) => {
+        const { chartConfig } = moreProps;
+        const { overSold, overBought } = this.props;
+        const { yScale, width, height } = chartConfig;
+
+        return (
+            <defs>
+                <clipPath id={this.clipPathId1}>
+                    <rect x={0} y={yScale(overSold)} width={width} height={yScale(overBought) - yScale(overSold)} />
+                </clipPath>
+                <clipPath id={this.clipPathId2}>
+                    <rect x={0} y={0} width={width} height={yScale(overSold)} />
+                    <rect x=
