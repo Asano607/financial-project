@@ -129,4 +129,30 @@ export class RSISeries extends React.Component<RSISeriesProps> {
                 </clipPath>
                 <clipPath id={this.clipPathId2}>
                     <rect x={0} y={0} width={width} height={yScale(overSold)} />
-                    <rect x=
+                    <rect x={0} y={yScale(overBought)} width={width} height={height - yScale(overBought)} />
+                </clipPath>
+            </defs>
+        );
+    };
+
+    private readonly mainClip = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { chartConfig } = moreProps;
+        const { overSold, overBought } = this.props;
+        const { yScale, width, height } = chartConfig;
+
+        ctx.beginPath();
+        ctx.rect(0, 0, width, yScale(overSold));
+        ctx.rect(0, yScale(overBought), width, height - yScale(overBought));
+        ctx.clip();
+    };
+
+    private readonly topAndBottomClip = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { chartConfig } = moreProps;
+        const { overSold, overBought } = this.props;
+        const { yScale, width } = chartConfig;
+
+        ctx.beginPath();
+        ctx.rect(0, yScale(overSold), width, yScale(overBought) - yScale(overSold));
+        ctx.clip();
+    };
+}
