@@ -1,0 +1,27 @@
+import { functor, getAxisCanvas, GenericChartComponent } from "@react-financial-charts/core";
+import { group } from "d3-array";
+import { ScaleContinuousNumeric, ScaleTime } from "d3-scale";
+import * as React from "react";
+
+export interface ScatterSeriesProps {
+    /**
+     * A Marker to draw.
+     */
+    readonly marker?: any;
+    /**
+     * Given the data point return a Marker.
+     */
+    readonly markerProvider?: (datum: any) => any;
+    /**
+     * Props to pass to the marker.
+     */
+    readonly markerProps?: object;
+    /**
+     * Accessor for y value.
+     */
+    readonly yAccessor: (data: any) => number | undefined;
+}
+
+export class ScatterSeries extends React.Component<ScatterSeriesProps> {
+    public render() {
+        return <GenericChartComponent canvasDraw={this.drawOnCanvas} can
