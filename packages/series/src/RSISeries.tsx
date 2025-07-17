@@ -84,4 +84,27 @@ export class RSISeries extends React.Component<RSISeriesProps> {
                 <StraightLine
                     strokeStyle={strokeStyle.top}
                     yValue={overSold}
-                    lineDash={strokeDasharray.to
+                    lineDash={strokeDasharray.top}
+                    lineWidth={strokeWidth.top}
+                />
+                <StraightLine
+                    strokeStyle={strokeStyle.middle}
+                    yValue={middle}
+                    lineDash={strokeDasharray.middle}
+                    lineWidth={strokeWidth.middle}
+                />
+                <StraightLine
+                    strokeStyle={strokeStyle.bottom}
+                    yValue={overBought}
+                    lineDash={strokeDasharray.bottom}
+                    lineWidth={strokeWidth.bottom}
+                />
+                <LineSeries
+                    canvasClip={this.topAndBottomClip}
+                    yAccessor={yAccessor}
+                    strokeStyle={strokeStyle.insideThreshold || strokeStyle.line}
+                    strokeWidth={strokeWidth.insideThreshold}
+                    strokeDasharray={strokeDasharray.line}
+                />
+                <LineSeries
+     
