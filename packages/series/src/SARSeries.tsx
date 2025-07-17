@@ -79,4 +79,33 @@ export class SARSeries extends React.Component<SARSeriesProps> {
             }
 
             const centerX = xScale(xAccessor(each));
-            const centerY = yScale(
+            const centerY = yScale(yValue);
+            const color = yValue > each.close ? fillStyle.falling : fillStyle.rising;
+
+            ctx.fillStyle = color;
+            if (strokeStyle !== undefined) {
+                ctx.strokeStyle = yValue > each.close ? strokeStyle.falling : strokeStyle.rising;
+            }
+
+            ctx.beginPath();
+            ctx.ellipse(centerX, centerY, radius, radius, 0, 0, 2 * Math.PI);
+            ctx.closePath();
+            ctx.fill();
+            if (strokeStyle !== undefined) {
+                ctx.stroke();
+            }
+        });
+    };
+
+    private readonly isHover = (moreProps: any) => {
+        const {
+            mouseXY,
+            currentItem,
+            chartConfig: { yScale },
+        } = moreProps;
+        const { yAccessor } = this.props;
+        const y = mouseXY[1];
+        const currentY = yScale(yAccessor(currentItem));
+        return y < currentY + 5 && y > currentY - 5;
+    };
+}
