@@ -96,4 +96,41 @@ export function drawOnCanvasHelper(
     props: any,
     moreProps: any,
     xAccessor: any,
-    stackFn: an
+    stackFn: any,
+    defaultPostAction = identity,
+    postRotateAction = rotateXY,
+) {
+    const {
+        xScale,
+        chartConfig: { yScale },
+        plotData,
+    } = moreProps;
+
+    const bars = doStuff(props, xAccessor, plotData, xScale, yScale, stackFn, postRotateAction, defaultPostAction);
+
+    drawOnCanvas2(props, ctx, bars);
+}
+
+function convertToArray(item: any) {
+    return Array.isArray(item) ? item : [item];
+}
+
+const doStuff = (
+    props: StackedBarSeriesProps,
+    xAccessor: any,
+    plotData: any[],
+    xScale: any,
+    yScale: any,
+    stackFn: any,
+    postRotateAction: any,
+    defaultPostAction: any,
+) => {
+    const { yAccessor, swapScales } = props;
+
+    const modifiedYAccessor = swapScales ? convertToArray(xAccessor) : convertToArray(yAccessor);
+    const modifiedXAccessor = swapScales ? yAccessor : xAccessor;
+
+    const modifiedXScale = swapScales ? yScale : xScale;
+    const modifiedYScale = swapScales ? xScale : yScale;
+
+    con
