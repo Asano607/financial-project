@@ -75,4 +75,31 @@ export class ScatterSeries extends React.Component<ScatterSeriesProps> {
         return plotData
             .map((d: any) => {
                 const yValue = yAccessor(d);
-                if (yValue === u
+                if (yValue === undefined) {
+                    return undefined;
+                }
+
+                const xValue = xAccessor(d);
+
+                if (markerProvider) {
+                    Marker = markerProvider(d);
+                }
+
+                const mProps = { ...Marker.defaultProps, ...markerProps };
+
+                const fill = functor(mProps.fillStyle);
+                const stroke = functor(mProps.strokeStyle);
+
+                return {
+                    x: xScale(xValue),
+                    y: yScale(yValue),
+                    fillStyle: fill(d),
+                    strokeStyle: stroke(d),
+                    datum: d,
+                    marker: Marker,
+                };
+            })
+            .filter((marker) => marker !== undefined)
+            .map((marker) => marker!);
+    };
+}
