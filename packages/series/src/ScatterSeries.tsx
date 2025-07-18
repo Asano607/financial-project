@@ -48,4 +48,31 @@ export class ScatterSeries extends React.Component<ScatterSeriesProps> {
                     const { marker } = point;
                     marker.drawOnCanvas({ ...marker.defaultProps, ...markerProps, fillStyle: fillKey }, point, ctx);
                 });
-          
+            });
+        });
+    };
+
+    private readonly getMarkers = (moreProps: {
+        xAccessor: (data: any) => number | Date;
+        xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>;
+        chartConfig: any;
+        plotData: any[];
+    }) => {
+        const { yAccessor, markerProvider, markerProps } = this.props;
+
+        const {
+            xAccessor,
+            xScale,
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        let { marker: Marker } = this.props;
+        if (!(markerProvider || Marker)) {
+            throw new Error("required prop, either marker or markerProvider missing");
+        }
+
+        return plotData
+            .map((d: any) => {
+                const yValue = yAccessor(d);
+                if (yValue === u
