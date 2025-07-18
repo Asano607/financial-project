@@ -24,4 +24,28 @@ export interface ScatterSeriesProps {
 
 export class ScatterSeries extends React.Component<ScatterSeriesProps> {
     public render() {
-        return <GenericChartComponent canvasDraw={this.drawOnCanvas} can
+        return <GenericChartComponent canvasDraw={this.drawOnCanvas} canvasToDraw={getAxisCanvas} drawOn={["pan"]} />;
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const points = this.getMarkers(moreProps);
+
+        const { markerProps } = this.props;
+
+        const nest = group(
+            points,
+            (d) => d.fillStyle,
+            (d) => d.strokeStyle,
+        );
+
+        nest.forEach((fillValues, fillKey) => {
+            if (fillKey !== "none") {
+                ctx.fillStyle = fillKey;
+            }
+
+            fillValues.forEach((strokeValues) => {
+                strokeValues.forEach((point) => {
+                    const { marker } = point;
+                    marker.drawOnCanvas({ ...marker.defaultProps, ...markerProps, fillStyle: fillKey }, point, ctx);
+                });
+          
