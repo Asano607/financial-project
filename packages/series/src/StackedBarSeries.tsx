@@ -57,4 +57,43 @@ export class StackedBarSeries extends React.Component<StackedBarSeriesProps> {
         );
     }
 
-    private readonly drawOnCanvas = (ctx: Canva
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { xAccessor } = moreProps;
+
+        drawOnCanvasHelper(ctx, this.props, moreProps, xAccessor, d3Stack);
+    };
+}
+
+export function identityStack() {
+    let keys: any[] = [];
+    function stack(data: any) {
+        const response = keys.map((key, i) => {
+            const arrays = data.map((d: any) => {
+                const array = [0, d[key]];
+
+                // @ts-ignore
+                array.data = d;
+                return array;
+            });
+            arrays.key = key;
+            arrays.index = i;
+            return arrays;
+        });
+        return response;
+    }
+    stack.keys = function (x: any) {
+        if (!arguments.length) {
+            return keys;
+        }
+        keys = x;
+        return stack;
+    };
+    return stack;
+}
+
+export function drawOnCanvasHelper(
+    ctx: CanvasRenderingContext2D,
+    props: any,
+    moreProps: any,
+    xAccessor: any,
+    stackFn: an
