@@ -243,4 +243,37 @@ export function getBars(
         return each.map((d: any) => {
             const array = [d[0], d[1]];
 
-            // @ts-igno
+            // @ts-ignore
+            array.data = {
+                x: d.data.x,
+                i,
+                appearance: d.data.appearance[key],
+            };
+            return array;
+        });
+    });
+
+    const bars = merge<any>(newData)
+        .map((d) => {
+            let y = yScale(d[1]);
+            let h = getBase(xScale, yScale, d.data) - yScale(d[1] - d[0]);
+            if (h < 0) {
+                y = y + h;
+                h = -h;
+            }
+
+            return {
+                ...d.data.appearance,
+                x: Math.round(xScale(d.data.x) - width / 2),
+                y,
+                groupOffset: Math.round(offset - (d.data.i > 0 ? (eachBarWidth + spaceBetweenBar) * d.data.i : 0)),
+                groupWidth: Math.round(eachBarWidth),
+                offset: Math.round(offset),
+                height: h,
+                width: barWidth,
+            };
+        })
+        .filter((bar) => !isNaN(bar.y));
+
+    return after(bars);
+}
