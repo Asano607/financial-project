@@ -210,4 +210,37 @@ export function getBars(
 
     const barWidth = Math.round(width);
 
-    const eachBarWidth = (barWidth - spaceBetweenBar * (yAccessor.le
+    const eachBarWidth = (barWidth - spaceBetweenBar * (yAccessor.length - 1)) / yAccessor.length;
+
+    const offset = barWidth === 1 ? 0 : 0.5 * width;
+
+    const ds = plotData.map((each) => {
+        const d = {
+            appearance: {},
+            x: xAccessor(each),
+        };
+        yAccessor.forEach((eachYAccessor: any, i: number) => {
+            const key = `y${i}`;
+            // @ts-ignore
+            d[key] = eachYAccessor(each);
+            const appearance = {
+                stroke: stroke ? getFill(each, i) : "none",
+                fillStyle: getFill(each, i),
+            };
+            // @ts-ignore
+            d.appearance[key] = appearance;
+        });
+        return d;
+    });
+
+    const keys = yAccessor.map((_: any, i: number) => `y${i}`);
+
+    // @ts-ignore
+    const data = stack().keys(keys)(ds);
+
+    const newData = data.map((each: any, i: number) => {
+        const key = each.key;
+        return each.map((d: any) => {
+            const array = [d[0], d[1]];
+
+            // @ts-igno
