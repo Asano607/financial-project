@@ -173,4 +173,41 @@ export const drawOnCanvas2 = (props: { stroke?: boolean }, ctx: CanvasRenderingC
         }
         ctx.fillStyle = key;
 
-        values.forEach(
+        values.forEach((d) => {
+            if (d.width <= 1) {
+                ctx.fillRect(d.x - 0.5, d.y, 1, d.height);
+            } else {
+                ctx.fillRect(d.x + 0.5, d.y + 0.5, d.width, d.height);
+                if (stroke) {
+                    ctx.strokeRect(d.x, d.y, d.width, d.height);
+                }
+            }
+        });
+    });
+};
+
+export function getBars(
+    props: StackedBarSeriesProps,
+    xAccessor: any,
+    yAccessor: any,
+    xScale: any,
+    yScale: any,
+    plotData: any[],
+    stack = identityStack,
+    after = identity,
+) {
+    const { baseAt, fillStyle, stroke, spaceBetweenBar = 0 } = props;
+
+    const getFill = functor(fillStyle);
+    const getBase = functor(baseAt);
+
+    const widthFunctor = functor(props.width);
+    const width = widthFunctor(props, {
+        xScale,
+        xAccessor,
+        plotData,
+    });
+
+    const barWidth = Math.round(width);
+
+    const eachBarWidth = (barWidth - spaceBetweenBar * (yAccessor.le
