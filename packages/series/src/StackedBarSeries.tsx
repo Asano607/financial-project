@@ -133,4 +133,44 @@ const doStuff = (
     const modifiedXScale = swapScales ? yScale : xScale;
     const modifiedYScale = swapScales ? xScale : yScale;
 
-    con
+    const postProcessor = swapScales ? postRotateAction : defaultPostAction;
+
+    const bars = getBars(
+        props,
+        modifiedXAccessor,
+        modifiedYAccessor,
+        modifiedXScale,
+        modifiedYScale,
+        plotData,
+        stackFn,
+        postProcessor,
+    );
+
+    return bars;
+};
+
+export const rotateXY = (array: any[]) =>
+    array.map((each) => {
+        return {
+            ...each,
+            x: each.y,
+            y: each.x,
+            height: each.width,
+            width: each.height,
+        };
+    });
+
+export const drawOnCanvas2 = (props: { stroke?: boolean }, ctx: CanvasRenderingContext2D, bars: any) => {
+    const { stroke } = props;
+
+    const nest = group(bars, (d: any) => d.fillStyle);
+
+    nest.forEach((values, key) => {
+        if (head(values).width > 1) {
+            if (key !== undefined) {
+                ctx.strokeStyle = key;
+            }
+        }
+        ctx.fillStyle = key;
+
+        values.forEach(
