@@ -144,4 +144,25 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
             })
             .accumulator(identity);
 
-        const dx = pl
+        const dx = plotData.length > 1 ? realXScale(xAccessor(plotData[1])) - realXScale(xAccessor(head(plotData))) : 0;
+
+        const sessions = bySession ? sessionBuilder(plotData) : [plotData];
+
+        const allRects = sessions.map((session: any) => {
+            const begin = bySession ? realXScale(xAccessor(head(session))) : 0;
+            const finish = bySession ? realXScale(xAccessor(last(session))) : width;
+            const sessionWidth = finish - begin + dx;
+
+            const histogram2 = d3Histogram().value(source).thresholds(bins);
+
+            const rolledup = (data: any[]) => {
+                const sortFunction = orient === "right" ? descending : ascending;
+
+                const sortedData = data.sort((a, b) => sortFunction(a.direction, b.direction));
+
+                return rollup(
+                    sortedData,
+                    (leaves) => sum<any>(leaves, (d) => d.volume),
+                    (d) => d.direction,
+                );
+        
