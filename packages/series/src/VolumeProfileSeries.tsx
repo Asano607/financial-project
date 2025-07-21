@@ -23,4 +23,29 @@ export interface VolumeProfileSeriesProps {
     readonly sessionBackGround?: string;
     readonly sessionStart: ({ d, i, plotData }: any) => boolean;
     readonly showSessionBackground?: boolean;
-    readonly source: (d: number, i: number, data: ArrayLike<
+    readonly source: (d: number, i: number, data: ArrayLike<number>) => number;
+    readonly stroke?: string;
+    readonly volume: (datum: any) => number;
+}
+
+export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProps> {
+    public static defaultProps = {
+        absoluteChange: (d: any) => d.absoluteChange,
+        bins: 20,
+        bySession: false,
+        fill: ({ type }: { type: "up" | "down"; width: number }) =>
+            type === "up" ? "rgba(38, 166, 154, 0.5)" : "rgba(239, 83, 80, 0.5)",
+        maxProfileWidthPercent: 50,
+        orient: "left",
+        partialStartOK: true,
+        partialEndOK: true,
+        sessionBackGround: "rgba(70, 130, 180, 0.3)",
+        sessionStart: ({ d, i, plotData }: any) => i > 0 && plotData[i - 1].date.getMonth() !== d.date.getMonth(),
+        showSessionBackground: false,
+        source: (d: any) => d.close,
+        stroke: "#FFFFFF",
+        volume: (d: any) => d.volume,
+    };
+
+    public render() {
+        return <GenericChartComponen
