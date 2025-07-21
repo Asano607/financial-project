@@ -47,4 +47,24 @@ export class StochasticSeries extends React.Component<StochasticSeriesProps> {
 
         return (
             <g className={className}>
-                <LineSeries yAccessor={t
+                <LineSeries yAccessor={this.yAccessorForD} strokeStyle={strokeStyle.dLine} />
+                <LineSeries yAccessor={this.yAccessorForK} strokeStyle={strokeStyle.kLine} />
+                <StraightLine strokeStyle={strokeStyle.top} yValue={overSold} />
+                <StraightLine strokeStyle={strokeStyle.middle} yValue={middle} />
+                <StraightLine strokeStyle={strokeStyle.bottom} yValue={overBought} />
+            </g>
+        );
+    }
+
+    private readonly yAccessorForK = (d: any) => {
+        const { yAccessor } = this.props;
+
+        return yAccessor(d) && yAccessor(d).K;
+    };
+
+    private readonly yAccessorForD = (d: any) => {
+        const { yAccessor } = this.props;
+
+        return yAccessor(d) && yAccessor(d).D;
+    };
+}
