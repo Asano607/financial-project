@@ -25,4 +25,31 @@ export class StraightLine extends React.Component<StraightLineProps> {
     };
 
     public render() {
-        return <GenericChartComponent canvasDraw={th
+        return <GenericChartComponent canvasDraw={this.drawOnCanvas} canvasToDraw={getAxisCanvas} drawOn={["pan"]} />;
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { type, strokeStyle, lineWidth, lineDash, yValue, xValue } = this.props;
+
+        const {
+            xScale,
+            chartConfig: { yScale, width, height },
+        } = moreProps;
+
+        ctx.beginPath();
+
+        if (strokeStyle !== undefined) {
+            ctx.strokeStyle = strokeStyle;
+        }
+        if (lineWidth !== undefined) {
+            ctx.lineWidth = lineWidth;
+        }
+        if (lineDash !== undefined) {
+            if (typeof lineDash === "string") {
+                ctx.setLineDash(getStrokeDasharrayCanvas(lineDash));
+            } else {
+                ctx.setLineDash(lineDash);
+            }
+        }
+
+ 
