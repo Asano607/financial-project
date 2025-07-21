@@ -165,4 +165,29 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
                     (leaves) => sum<any>(leaves, (d) => d.volume),
                     (d) => d.direction,
                 );
-        
+            };
+
+            const values = histogram2(session);
+
+            const volumeInBins = values
+                .map((arr) =>
+                    arr.map((d) => {
+                        return absoluteChange(d) > 0
+                            ? { direction: "up", volume: volume(d) }
+                            : { direction: "down", volume: volume(d) };
+                    }),
+                )
+                .map((arr) => Array.from(rolledup(arr)));
+
+            const volumeValues = volumeInBins.map((each) => sum(each.map((d) => d[1])));
+
+            const base = (xScaleD: any) => head(xScaleD.range());
+
+            const [start, end] =
+                orient === "right"
+                    ? [begin, begin + (sessionWidth * maxProfileWidthPercent) / 100]
+                    : [finish, finish - (sessionWidth * (100 - maxProfileWidthPercent)) / 100];
+
+            const xScale = scaleLinear()
+                .domain([0, max(volumeValues)!])
+   
