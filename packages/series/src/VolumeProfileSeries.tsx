@@ -214,3 +214,34 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
                 .map(([d, { x, ws }]) => {
                     const w1 = ws[0] || { type: "up", width: 0 };
                     const w2 = ws[1] || { type: "down", width: 0 };
+
+                    return {
+                        y: yScale(d.x1),
+                        height: yScale(d.x1) - yScale(d.x0),
+                        x,
+                        width,
+                        w1: w1.width,
+                        w2: w2.width,
+                        stroke1: functor(stroke)(w1),
+                        stroke2: functor(stroke)(w2),
+                        fill1: functor(fill)(w1),
+                        fill2: functor(fill)(w2),
+                    };
+                });
+
+            const sessionBg = {
+                x: begin,
+                y: last(rects).y,
+                height: head(rects).y - last(rects).y + head(rects).height,
+                width: sessionWidth,
+            };
+
+            return { rects, sessionBg };
+        });
+
+        return {
+            rects: merge<any>(allRects.map((d: any) => d.rects)),
+            sessionBg: allRects.map((d: any) => d.sessionBg),
+        };
+    };
+}
