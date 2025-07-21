@@ -73,4 +73,39 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
                 ctx.beginPath();
                 ctx.rect(x, y, width, height);
                 ctx.closePath();
-                ctx
+                ctx.fill();
+            });
+        }
+
+        rects.forEach((each: any) => {
+            const { x, y, height, w1, w2, stroke1, stroke2, fill1, fill2 } = each;
+
+            if (w1 > 0) {
+                ctx.fillStyle = fill1;
+                if (stroke1 !== "none") {
+                    ctx.strokeStyle = stroke1;
+                }
+
+                ctx.beginPath();
+                ctx.rect(x, y, w1, height);
+                ctx.closePath();
+                ctx.fill();
+
+                if (stroke1 !== "none") {
+                    ctx.stroke();
+                }
+            }
+
+            if (w2 > 0) {
+                ctx.fillStyle = fill2;
+                if (stroke2 !== "none") {
+                    ctx.strokeStyle = stroke2;
+                }
+
+                ctx.beginPath();
+                ctx.rect(x + w1, y, w2, height);
+                ctx.closePath();
+                ctx.fill();
+
+                if (stroke2 !== "none") {
+                    
