@@ -108,4 +108,40 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
                 ctx.fill();
 
                 if (stroke2 !== "none") {
-                    
+                    ctx.stroke();
+                }
+            }
+        });
+    };
+
+    private readonly helper = (props: VolumeProfileSeriesProps, moreProps: any, xAccessor: any, width: number) => {
+        const {
+            xScale: realXScale,
+            chartConfig: { yScale },
+            plotData,
+        } = moreProps;
+
+        const {
+            sessionStart,
+            bySession,
+            partialStartOK,
+            partialEndOK,
+            bins,
+            maxProfileWidthPercent,
+            source,
+            volume,
+            absoluteChange,
+            orient,
+            fill,
+            stroke,
+        } = props;
+
+        const sessionBuilder = accumulatingWindow()
+            .discardTillStart(!partialStartOK)
+            .discardTillEnd(!partialEndOK)
+            .accumulateTill((d: any, i: any) => {
+                return sessionStart({ d, i, ...moreProps });
+            })
+            .accumulator(identity);
+
+        const dx = pl
