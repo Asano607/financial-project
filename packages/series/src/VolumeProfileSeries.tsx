@@ -190,4 +190,27 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
 
             const xScale = scaleLinear()
                 .domain([0, max(volumeValues)!])
-   
+                .range([start, end]);
+
+            const totalVolumes = volumeInBins.map((volumes) => {
+                const totalVolume = sum<any>(volumes, (d) => d[1]);
+                const totalVolumeX = xScale(totalVolume);
+                const widthLocal = base(xScale) - totalVolumeX;
+                const x = widthLocal < 0 ? totalVolumeX + widthLocal : totalVolumeX;
+
+                const ws = volumes.map((d) => {
+                    return {
+                        type: d[0],
+                        width: (d[1] * Math.abs(widthLocal)) / totalVolume,
+                    };
+                });
+
+                return { x, ws, totalVolumeX };
+            });
+
+            // @ts-ignore
+            const rects = zip(values, totalVolumes)
+                // @ts-ignore
+                .map(([d, { x, ws }]) => {
+                    const w1 = ws[0] || { type: "up", width: 0 };
+                    const w2 = ws[1] || { type: "down", width: 0 };
