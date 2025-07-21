@@ -52,4 +52,24 @@ export class StraightLine extends React.Component<StraightLineProps> {
             }
         }
 
- 
+        const { x1, y1, x2, y2 } = this.getLineCoordinates(type, xScale, yScale, xValue, yValue, width, height);
+
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    };
+
+    private readonly getLineCoordinates = (
+        type: "horizontal" | "vertical" | undefined,
+        xScale: ScaleContinuousNumeric<number, number> | ScaleTime<number, number>,
+        yScale: ScaleContinuousNumeric<number, number>,
+        xValue: number | undefined,
+        yValue: number | undefined,
+        width: number,
+        height: number,
+    ) => {
+        return type === "horizontal"
+            ? { x1: 0, y1: Math.round(yScale(yValue!)), x2: width, y2: Math.round(yScale(yValue!)) }
+            : { x1: Math.round(xScale(xValue!)), y1: 0, x2: Math.round(xScale(xValue!)), y2: height };
+    };
+}
