@@ -48,4 +48,29 @@ export class VolumeProfileSeries extends React.Component<VolumeProfileSeriesProp
     };
 
     public render() {
-        return <GenericChartComponen
+        return <GenericChartComponent canvasDraw={this.drawOnCanvas} canvasToDraw={getAxisCanvas} drawOn={["pan"]} />;
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { xAccessor, width } = moreProps;
+
+        const { rects, sessionBg } = this.helper(this.props, moreProps, xAccessor, width);
+
+        this.drawOnCanvasContext(ctx, rects, sessionBg);
+    };
+
+    private readonly drawOnCanvasContext = (ctx: CanvasRenderingContext2D, rects: any[], sessionBg: any[]) => {
+        const { sessionBackGround, showSessionBackground } = this.props;
+
+        if (showSessionBackground) {
+            if (sessionBackGround !== undefined) {
+                ctx.fillStyle = sessionBackGround;
+            }
+
+            sessionBg.forEach((each: any) => {
+                const { x, y, height, width } = each;
+
+                ctx.beginPath();
+                ctx.rect(x, y, width, height);
+                ctx.closePath();
+                ctx
