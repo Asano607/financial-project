@@ -30,4 +30,23 @@ interface WithOHLCDataProps {
 
 interface WithOHLCState {
     data?: IOHLCData[];
-    mess
+    message: string;
+}
+
+export function withOHLCData(dataSet = "DAILY") {
+    return <TProps extends WithOHLCDataProps>(OriginalComponent: React.ComponentClass<TProps>) => {
+        return class WithOHLCData extends React.Component<Omit<TProps, "data">, WithOHLCState> {
+            public constructor(props: Omit<TProps, "data">) {
+                super(props);
+
+                this.state = {
+                    message: `Loading ${dataSet} data...`,
+                };
+            }
+
+            public componentDidMount() {
+                fetch(
+                    `https://raw.githubusercontent.com/reactivemarkets/react-financial-charts/master/packages/stories/src/data/${dataSet}.tsv`,
+                )
+                    .then((response) => response.text())
+ 
