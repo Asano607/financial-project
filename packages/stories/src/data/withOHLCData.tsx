@@ -49,4 +49,27 @@ export function withOHLCData(dataSet = "DAILY") {
                     `https://raw.githubusercontent.com/reactivemarkets/react-financial-charts/master/packages/stories/src/data/${dataSet}.tsv`,
                 )
                     .then((response) => response.text())
- 
+                    .then((data) => tsvParse(data, parseData()))
+                    .then((data) => {
+                        this.setState({
+                            data,
+                        });
+                    })
+                    .catch(() => {
+                        this.setState({
+                            message: `Failed to fetch data.`,
+                        });
+                    });
+            }
+
+            public render() {
+                const { data, message } = this.state;
+                if (data === undefined) {
+                    return <div className="center">{message}</div>;
+                }
+
+                return <OriginalComponent {...(this.props as TProps)} data={data} />;
+            }
+        };
+    };
+}
