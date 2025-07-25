@@ -77,4 +77,27 @@ class Annotated extends React.Component<ChartProps> {
                 xExtents={xExtents}
             >
                 <Chart id={1} yExtents={this.yExtents}>
-         
+                    <XAxis showGridLines />
+                    <YAxis showGridLines />
+                    <CandlestickSeries />
+                    {labelAnnotation && (
+                        <Annotate with={LabelAnnotation} usingProps={this.labelAnnotation} when={this.when} />
+                    )}
+                    {svgAnnotation && (
+                        <Annotate with={SvgPathAnnotation} usingProps={this.svgAnnotation} when={this.when} />
+                    )}
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly when = (data: IOHLCData) => {
+        return data.date.getDay() === 1;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Annotated)));
