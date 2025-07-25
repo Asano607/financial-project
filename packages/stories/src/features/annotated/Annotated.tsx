@@ -51,4 +51,30 @@ class Annotated extends React.Component<ChartProps> {
             .id(1)
             .options({ windowSize: 12 })
             .merge((d: any, c: any) => {
-                d.ema12 = 
+                d.ema12 = c;
+            })
+            .accessor((d: any) => d.ema12);
+
+        const calculatedData = ema12(initialData);
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+         
