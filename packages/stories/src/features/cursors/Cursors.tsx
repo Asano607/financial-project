@@ -28,3 +28,28 @@ class Cursors extends React.Component<ChartProps> {
     private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
         (d: IOHLCData) => d.date,
     );
+
+    public render() {
+        const { crosshair, data: initialData, height, ratio, width, ...rest } = this.props;
+
+        const { margin, xScaleProvider } = this;
+
+        const { data, xScale, xAccessor, displayXAccessor } = xScaleProvider(initialData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        const { customX, ...cursorProps } = rest;
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccess
