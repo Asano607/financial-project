@@ -56,4 +56,27 @@ class Annotations extends React.Component<ChartProps> {
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
                 xScale={xScale}
-               
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <XAxis showGridLines />
+                    <YAxis showGridLines />
+                    <Label
+                        text="MSFT"
+                        {...rest}
+                        x={(width - this.margin.left - this.margin.right) / 2}
+                        y={(height - this.margin.top - this.margin.bottom) / 2}
+                    />
+                    <LineSeries yAccessor={ema12.accessor()} strokeStyle={ema12.stroke()} />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Annotations)));
