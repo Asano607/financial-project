@@ -52,4 +52,28 @@ class Cursors extends React.Component<ChartProps> {
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
                 xScale={xScale}
-                xAccess
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <CurrentCoordinate yAccessor={this.yAccessor} />
+                    <LineSeries yAccessor={this.yAccessor} />
+                    <XAxis ticks={6} />
+                    <YAxis ticks={5} />
+                </Chart>
+                {crosshair && <CrossHairCursor />}
+                {!crosshair && <Cursor {...cursorProps} />}
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yAccessor = (data: IOHLCData) => {
+        return data.close;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Cursors)));
