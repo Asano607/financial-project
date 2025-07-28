@@ -46,4 +46,25 @@ class AxisExample extends React.Component<ChartProps> {
                 ratio={ratio}
                 width={width}
                 margin={margin}
-  
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <XAxis />
+                    <YAxis axisAt={axisAt} {...rest} />
+                    <CandlestickSeries />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(AxisExample)));
