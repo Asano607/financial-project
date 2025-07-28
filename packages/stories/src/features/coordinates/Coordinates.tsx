@@ -46,4 +46,25 @@ class Coordinates extends React.Component<ChartProps> {
                 width={width}
                 margin={margin}
                 data={data}
-                displayXAcces
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <CandlestickSeries />
+                    <MouseCoordinateY arrowWidth={arrowWidth} displayFormat={this.pricesDisplayFormat} />
+                    <XAxis ticks={6} />
+                    <YAxis ticks={5} />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Coordinates)));
