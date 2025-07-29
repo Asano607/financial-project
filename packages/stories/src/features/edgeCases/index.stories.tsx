@@ -21,4 +21,24 @@ export const twoDataPoint = () => (
 );
 
 export const threeDataPoint = () => (
-    <BasicLineSerie
+    <BasicLineSeries
+        data={[
+            { close: 120, open: 120, high: 140, low: 100, date: new Date(2020, 7, 8, 10, 0, 0, 0), volume: 1_000_000 },
+            { close: 140, open: 120, high: 150, low: 100, date: new Date(2020, 7, 8, 10, 1, 0, 0), volume: 1_000_000 },
+            { close: 120, open: 120, high: 140, low: 100, date: new Date(2020, 7, 8, 10, 2, 0, 0), volume: 1_000_000 },
+        ]}
+    />
+);
+
+export const emptyThenThreeAsync = () => {
+    const [data, setData] = useState<any[]>([]);
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            console.log("Set data");
+            setData([
+                {
+                    close: 120,
+                    open: 120,
+                    high: 140,
+                    low: 100,
+          
