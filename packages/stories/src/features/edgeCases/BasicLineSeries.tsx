@@ -31,4 +31,33 @@ class BasicLineSeries extends React.Component<ChartProps> {
 
         return (
             <ChartCanvas
-        
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                minPointsPerPxThreshold={0.0025}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <LineSeries yAccessor={this.yAccessor} strokeWidth={3} />
+                    <XAxis />
+                    <YAxis />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yAccessor = (data: IOHLCData) => {
+        return data.close;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.low, data.high];
+    };
+}
+
+export default withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicLineSeries));
