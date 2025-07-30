@@ -58,4 +58,29 @@ class Interaction extends React.Component<ChartProps> {
                 ratio={ratio}
                 width={width}
                 margin={margin}
- 
+                data={data}
+                disableInteraction={disableInteraction}
+                disablePan={disablePan}
+                disableZoom={disableZoom}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+                zoomAnchor={zoomAnchor}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <CandlestickSeries />
+                    <XAxis ticks={6} />
+                    <YAxis ticks={5} />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Interaction)));
