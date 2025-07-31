@@ -91,4 +91,20 @@ class StockChart extends React.Component<StockChartProps> {
                 width={width}
                 margin={margin}
                 data={data}
-                displayXAccessor={displayXAc
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+                zoomAnchor={lastVisibleItemBasedZoomAnchor}
+            >
+                <Chart id={2} height={barChartHeight} origin={barChartOrigin} yExtents={this.barChartExtents}>
+                    <BarSeries fillStyle={this.volumeColor} yAccessor={this.volumeSeries} />
+                </Chart>
+                <Chart id={3} height={chartHeight} yExtents={this.candleChartExtents}>
+                    <XAxis showGridLines showTicks={false} showTickLabel={false} />
+                    <YAxis showGridLines tickFormat={this.pricesDisplayFormat} />
+                    <CandlestickSeries />
+                    <LineSeries yAccessor={ema26.accessor()} strokeStyle={ema26.stroke()} />
+                    <CurrentCoordinate yAccessor={ema26.accessor()} fillStyle={ema26.stroke()} />
+       
