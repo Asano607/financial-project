@@ -107,4 +107,21 @@ class StockChart extends React.Component<StockChartProps> {
                     <CandlestickSeries />
                     <LineSeries yAccessor={ema26.accessor()} strokeStyle={ema26.stroke()} />
                     <CurrentCoordinate yAccessor={ema26.accessor()} fillStyle={ema26.stroke()} />
-       
+                    <LineSeries yAccessor={ema12.accessor()} strokeStyle={ema12.stroke()} />
+                    <CurrentCoordinate yAccessor={ema12.accessor()} fillStyle={ema12.stroke()} />
+                    <MouseCoordinateY rectWidth={margin.right} displayFormat={this.pricesDisplayFormat} />
+                    <EdgeIndicator
+                        itemType="last"
+                        rectWidth={margin.right}
+                        fill={this.openCloseColor}
+                        lineStroke={this.openCloseColor}
+                        displayFormat={this.pricesDisplayFormat}
+                        yAccessor={this.yEdgeIndicator}
+                    />
+                    <MovingAverageTooltip
+                        origin={[8, 24]}
+                        options={[
+                            {
+                                yAccessor: ema26.accessor(),
+                                type: "EMA",
+                       
