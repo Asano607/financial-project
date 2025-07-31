@@ -147,4 +147,29 @@ class StockChart extends React.Component<StockChartProps> {
                     padding={{ top: 8, bottom: 8 }}
                 >
                     <XAxis showGridLines gridLinesStrokeStyle="#e0e3eb" />
-            
+                    <YAxis ticks={4} tickFormat={this.pricesDisplayFormat} />
+
+                    <MouseCoordinateX displayFormat={timeDisplayFormat} />
+                    <MouseCoordinateY rectWidth={margin.right} displayFormat={this.pricesDisplayFormat} />
+
+                    <ElderRaySeries yAccessor={elder.accessor()} />
+
+                    <SingleValueTooltip
+                        yAccessor={elder.accessor()}
+                        yLabel="Elder Ray"
+                        yDisplayFormat={(d: any) =>
+                            `${this.pricesDisplayFormat(d.bullPower)}, ${this.pricesDisplayFormat(d.bearPower)}`
+                        }
+                        origin={[8, 16]}
+                    />
+                </Chart>
+                <CrossHairCursor />
+            </ChartCanvas>
+        );
+    }
+
+    private readonly barChartExtents = (data: IOHLCData) => {
+        return data.volume;
+    };
+
+    private readonly candleCha
