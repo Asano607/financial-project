@@ -30,4 +30,33 @@ class Scales extends React.Component<ChartProps> {
 
         const xAccessor = (d: IOHLCData) => d.date;
         const max = xAccessor(data[data.length - 1]);
- 
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents} yScale={yScale}>
+                    <CandlestickSeries />
+                    <XAxis tickFormat={timeFormat} />
+                    <YAxis tickFormat={format(".2f")} />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export const Daily = withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Scales)));
