@@ -68,4 +68,27 @@ class StockChart extends React.Component<StockChartProps> {
 
         const { margin, xScaleProvider } = this;
 
-    
+        const { data, xScale, xAccessor, displayXAccessor } = xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max + 5];
+
+        const gridHeight = height - margin.top - margin.bottom;
+
+        const elderRayHeight = 100;
+        const elderRayOrigin = (_: number, h: number) => [0, h - elderRayHeight];
+        const barChartHeight = gridHeight / 4;
+        const barChartOrigin = (_: number, h: number) => [0, h - barChartHeight - elderRayHeight];
+        const chartHeight = gridHeight - elderRayHeight;
+
+        const timeDisplayFormat = timeFormat(dateTimeFormat);
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={margin}
+                data={data}
+                displayXAccessor={displayXAc
