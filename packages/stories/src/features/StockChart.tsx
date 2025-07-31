@@ -124,4 +124,27 @@ class StockChart extends React.Component<StockChartProps> {
                             {
                                 yAccessor: ema26.accessor(),
                                 type: "EMA",
-                       
+                                stroke: ema26.stroke(),
+                                windowSize: ema26.options().windowSize,
+                            },
+                            {
+                                yAccessor: ema12.accessor(),
+                                type: "EMA",
+                                stroke: ema12.stroke(),
+                                windowSize: ema12.options().windowSize,
+                            },
+                        ]}
+                    />
+
+                    <ZoomButtons />
+                    <OHLCTooltip origin={[8, 16]} />
+                </Chart>
+                <Chart
+                    id={4}
+                    height={elderRayHeight}
+                    yExtents={[0, elder.accessor()]}
+                    origin={elderRayOrigin}
+                    padding={{ top: 8, bottom: 8 }}
+                >
+                    <XAxis showGridLines gridLinesStrokeStyle="#e0e3eb" />
+            
