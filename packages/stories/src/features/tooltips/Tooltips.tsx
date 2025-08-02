@@ -72,4 +72,18 @@ class Tooltips extends React.Component<ChartProps> {
 
                     <OHLCTooltip origin={[8, 16]} textFill={(d) => (d.close > d.open ? "#26a69a" : "#ef5350")} />
                     <HoverTooltip
-                
+                        yAccessor={ema12.accessor()}
+                        tooltip={{
+                            content: ({ currentItem, xAccessor }) => ({
+                                x: this.dateFormat(xAccessor(currentItem)),
+                                y: [
+                                    {
+                                        label: "open",
+                                        value: currentItem.open && this.numberFormat(currentItem.open),
+                                    },
+                                    {
+                                        label: "high",
+                                        value: currentItem.high && this.numberFormat(currentItem.high),
+                                    },
+                                    {
+                             
