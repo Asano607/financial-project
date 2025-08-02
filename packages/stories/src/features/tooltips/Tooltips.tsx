@@ -52,4 +52,24 @@ class Tooltips extends React.Component<ChartProps> {
         const xExtents = [min, max];
 
         return (
-         
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <XAxis />
+                    <YAxis />
+                    <CandlestickSeries />
+                    <LineSeries yAccessor={ema12.accessor()} strokeStyle={ema12.stroke()} />
+
+                    <OHLCTooltip origin={[8, 16]} textFill={(d) => (d.close > d.open ? "#26a69a" : "#ef5350")} />
+                    <HoverTooltip
+                
