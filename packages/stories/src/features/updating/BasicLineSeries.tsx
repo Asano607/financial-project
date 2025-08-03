@@ -30,4 +30,29 @@ class BasicLineSeries extends React.Component<ChartProps> {
         const xScale = scaleTime();
         const xAccessor = (d: IOHLCData) => d.date;
 
-    
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                padding={this.padding}
+                data={data}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+            >
+                <Chart id={1} yExtentsCalculator={this.yExtentsCalculator}>
+                    <CandlestickSeries />
+                    <XAxis tickFormat={timeFormat} />
+                    <YAxis />
+                </Chart>
+                <CrossHairCursor snapX={false} />
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtentsCalculator = ({ plotData }: { plotData: IOHLCData[] }) => {
+        let min: number | undefined;
+        let max: number | undefined;
+        for (const {
