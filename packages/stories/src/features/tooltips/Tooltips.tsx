@@ -86,4 +86,25 @@ class Tooltips extends React.Component<ChartProps> {
                                         value: currentItem.high && this.numberFormat(currentItem.high),
                                     },
                                     {
-                             
+                                        label: "low",
+                                        value: currentItem.low && this.numberFormat(currentItem.low),
+                                    },
+                                    {
+                                        label: "close",
+                                        value: currentItem.close && this.numberFormat(currentItem.close),
+                                    },
+                                ],
+                            }),
+                        }}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(Tooltips)));
