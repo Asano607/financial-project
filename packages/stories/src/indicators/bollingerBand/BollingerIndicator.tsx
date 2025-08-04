@@ -25,4 +25,30 @@ interface ChartProps extends Pick<BollingerSeriesProps, "fillStyle"> {
 class BollingerIndicator extends React.Component<ChartProps> {
     private readonly margin = { left: 0, right: 40, top: 8, bottom: 24 };
     private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    public render() {
+        const { data: initialData, height, ratio, width, ...rest } = this.props;
+
+        const calculator = bollingerBand()
+            .merge((d: any, c: any) => {
+                d.bb = c;
+            })
+            .accessor((d: any) => d.bb);
+
+        const calculatedData = calculator(initialData);
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
     
