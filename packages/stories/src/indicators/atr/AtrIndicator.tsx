@@ -28,4 +28,30 @@ class ATRIndicator extends React.Component<ChartProps> {
     );
 
     public render() {
-        const { data: initialData, height, ratio, width } = 
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const atr14 = atr()
+            .options({ windowSize: 14 })
+            .merge((d: any, c: any) => {
+                d.atr14 = c;
+            })
+            .accessor((d: any) => d.atr14);
+
+        const calculatedData = atr14(initialData);
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xSc
