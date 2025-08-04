@@ -74,4 +74,21 @@ class CompareIndicator extends React.Component<ChartProps> {
                     <MouseCoordinateX displayFormat={this.timeDisplayFormat} />
                     <MouseCoordinateY rectWidth={this.margin.right} displayFormat={this.percentFormat} />
 
-                    <LineSeries
+                    <LineSeries yAccessor={(d) => d.compare.AAPLClose} strokeStyle="#ff7f0e" />
+                    <LineSeries yAccessor={(d) => d.compare.SP500Close} strokeStyle="#2ca02c" />
+                    <LineSeries yAccessor={(d) => d.compare.GEClose} strokeStyle="#2196f3" />
+
+                    <EdgeIndicator
+                        itemType="last"
+                        orient="right"
+                        edgeAt="right"
+                        yAccessor={(d) => d.compare.AAPLClose}
+                        fill="#ff7f0e"
+                        lineStroke="#ff7f0e"
+                        displayFormat={this.percentFormat}
+                    />
+                    <EdgeIndicator
+                        itemType="last"
+                        orient="right"
+                        edgeAt="right"
+                        yAccessor={(d) => d.compare.SP500Close
