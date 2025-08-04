@@ -54,4 +54,27 @@ class ATRIndicator extends React.Component<ChartProps> {
                 data={data}
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
-                xScale={xSc
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={atr14.accessor()}>
+                    <XAxis ticks={6} />
+                    <YAxis ticks={2} />
+
+                    <LineSeries yAccessor={atr14.accessor()} strokeStyle={atr14.stroke()} />
+
+                    <SingleValueTooltip
+                        yAccessor={atr14.accessor()}
+                        yLabel={`ATR (${atr14.options().windowSize})`}
+                        yDisplayFormat={format(".2f")}
+                        labelFill={atr14.stroke()}
+                        origin={[8, 16]}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(ATRIndicator)));
