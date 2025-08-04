@@ -29,4 +29,27 @@ interface ChartProps {
 class CompareIndicator extends React.Component<ChartProps> {
     private readonly percentFormat = format(".0%");
     private readonly timeDisplayFormat = timeFormat("%d %b");
-    private readonly margin = { left: 0, right: 40, top: 8, 
+    private readonly margin = { left: 0, right: 40, top: 8, bottom: 24 };
+    private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    public render() {
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const compareCalculator = compare()
+            .options({
+                basePath: "close",
+                mainKeys: ["open", "high", "low", "close"],
+                compareKeys: ["AAPLClose", "SP500Close", "GEClose"],
+            })
+            .accessor((d: any) => d.compare)
+            .merge((d: any, c: any) => {
+                d.compare = c;
+            });
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(initialData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+      
