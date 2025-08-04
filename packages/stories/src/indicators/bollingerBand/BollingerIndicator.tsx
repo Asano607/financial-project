@@ -51,4 +51,29 @@ class BollingerIndicator extends React.Component<ChartProps> {
                 ratio={ratio}
                 width={width}
                 margin={this.margin}
-    
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <XAxis />
+                    <YAxis />
+
+                    <CandlestickSeries />
+                    <BollingerSeries {...rest} />
+
+                    <BollingerBandTooltip options={calculator.options()} />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: any) => {
+        return [data.bb.top, data.bb.bottom];
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BollingerIndicator)));
