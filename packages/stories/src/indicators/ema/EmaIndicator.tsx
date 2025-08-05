@@ -17,4 +17,32 @@ interface ChartProps {
 
 class EMAIndicator extends React.Component<ChartProps> {
     private readonly margin = { left: 0, right: 40, top: 8, bottom: 24 };
-    private readonly xScalePr
+    private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    public render() {
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const ema12 = ema()
+            .id(1)
+            .options({ windowSize: 12 })
+            .merge((d: any, c: any) => {
+                d.ema12 = c;
+            })
+            .accessor((d: any) => d.ema12);
+
+        const ema26 = ema()
+            .id(2)
+            .options({ windowSize: 26 })
+            .merge((d: any, c: any) => {
+                d.ema26 = c;
+            })
+            .accessor((d: any) => d.ema26);
+
+        const calculatedData = ema26(ema12(initialData));
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min =
