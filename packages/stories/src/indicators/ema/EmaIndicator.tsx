@@ -45,4 +45,28 @@ class EMAIndicator extends React.Component<ChartProps> {
         const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
 
         const max = xAccessor(data[data.length - 1]);
-        const min =
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={[0, 100]}>
+                    <XAxis ticks={6} />
+                    <YAxis ticks={5} />
+
+                    <LineSeries yAccessor={ema26.accessor()} strokeStyle={ema26.stroke()} />
+                    <LineSeries yAccessor={ema12.accessor()} strokeStyle={ema12.stroke()} />
+
+                    <MovingAverageTooltip
+                   
