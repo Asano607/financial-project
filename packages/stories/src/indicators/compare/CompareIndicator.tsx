@@ -113,4 +113,28 @@ class CompareIndicator extends React.Component<ChartProps> {
                         valueFill="#ff7f0e"
                         origin={[8, 16]}
                     />
-         
+                    <SingleValueTooltip
+                        yAccessor={(d) => d.SP500Close}
+                        yLabel="S&P 500"
+                        yDisplayFormat={format(".2f")}
+                        valueFill="#2ca02c"
+                        origin={[8, 32]}
+                    />
+                    <SingleValueTooltip
+                        yAccessor={(d) => d.GEClose}
+                        yLabel="GE"
+                        yDisplayFormat={format(".2f")}
+                        origin={[8, 48]}
+                    />
+                </Chart>
+                <CrossHairCursor />
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: any) => {
+        return data.compare;
+    };
+}
+
+export default withOHLCData("comparison")(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(CompareIndicator)));
