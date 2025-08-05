@@ -53,4 +53,25 @@ export class ElderRayIndicatorChart extends React.Component<ChartProps> {
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
                 xScale={xScale}
-         
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={[0, elder.accessor()]}>
+                    <XAxis />
+                    <YAxis ticks={4} tickFormat={format(".2f")} />
+
+                    <ElderRaySeries yAccessor={elder.accessor()} />
+
+                    <SingleValueTooltip
+                        yAccessor={elder.accessor()}
+                        yLabel="Elder Ray"
+                        yDisplayFormat={(d: any) => `${format(".2f")(d.bullPower)}, ${format(".2f")(d.bearPower)}`}
+                        origin={[8, 8]}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(ElderRayIndicatorChart)));
