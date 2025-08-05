@@ -91,4 +91,26 @@ class CompareIndicator extends React.Component<ChartProps> {
                         itemType="last"
                         orient="right"
                         edgeAt="right"
-                        yAccessor={(d) => d.compare.SP500Close
+                        yAccessor={(d) => d.compare.SP500Close}
+                        fill="#2ca02c"
+                        lineStroke="#2ca02c"
+                        displayFormat={this.percentFormat}
+                    />
+                    <EdgeIndicator
+                        itemType="last"
+                        orient="right"
+                        edgeAt="right"
+                        fill="#2196f3"
+                        lineStroke="#2196f3"
+                        yAccessor={(d) => d.compare.GEClose}
+                        displayFormat={this.percentFormat}
+                    />
+
+                    <SingleValueTooltip
+                        yAccessor={(d) => d.AAPLClose}
+                        yLabel="AAPL"
+                        yDisplayFormat={format(".2f")}
+                        valueFill="#ff7f0e"
+                        origin={[8, 16]}
+                    />
+         
