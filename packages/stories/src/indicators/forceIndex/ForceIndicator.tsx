@@ -13,4 +13,28 @@ interface ChartProps {
     readonly data: IOHLCData[];
     readonly height: number;
     readonly width: number;
-    readon
+    readonly ratio: number;
+}
+
+class ForceIndicator extends React.Component<ChartProps> {
+    private readonly margin = { left: 0, right: 48, top: 8, bottom: 24 };
+    private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    public render() {
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const fi = forceIndex()
+            .merge((d: any, c: any) => {
+                d.fi = c;
+            })
+            .accessor((d: any) => d.fi);
+
+        const fiEMA13 = ema()
+            .id(1)
+            .options({ windowSize: 13, sourcePath: "fi" })
+            .merge((d: any, c: any) => {
+                d.fiEMA13 = c;
+            })
+            .
