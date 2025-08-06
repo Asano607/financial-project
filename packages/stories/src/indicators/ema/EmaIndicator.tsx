@@ -69,4 +69,26 @@ class EMAIndicator extends React.Component<ChartProps> {
                     <LineSeries yAccessor={ema12.accessor()} strokeStyle={ema12.stroke()} />
 
                     <MovingAverageTooltip
-                   
+                        origin={[8, 0]}
+                        options={[
+                            {
+                                stroke: ema26.stroke(),
+                                type: "EMA",
+                                windowSize: ema26.options().windowSize,
+                                yAccessor: ema26.accessor(),
+                            },
+                            {
+                                stroke: ema12.stroke(),
+                                type: "EMA",
+                                windowSize: ema12.options().windowSize,
+                                yAccessor: ema12.accessor(),
+                            },
+                        ]}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(EMAIndicator)));
