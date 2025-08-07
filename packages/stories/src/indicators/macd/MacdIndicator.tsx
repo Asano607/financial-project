@@ -43,4 +43,25 @@ class MACDIndicator extends React.Component<ChartProps> {
         .accessor((d: any) => d.macd);
 
     public render() {
-        const { da
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const calculatedData = this.macdCalculator(initialData);
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        const yAccessor = this.macdCalculator.accessor();
+        const options = this.macdCalculator.options();
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+           
