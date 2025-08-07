@@ -58,4 +58,26 @@ class ForceIndicator extends React.Component<ChartProps> {
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
                 xScale={xScale}
-                xAccessor={xAccessor
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={yAccessor}>
+                    <XAxis />
+                    <YAxis tickFormat={format(".2s")} />
+
+                    <LineSeries yAccessor={yAccessor} />
+                    <StraightLine yValue={0} lineDash="ShortDash2" />
+
+                    <SingleValueTooltip
+                        yAccessor={yAccessor}
+                        yLabel="ForceIndex (13)"
+                        yDisplayFormat={format(".4s")}
+                        origin={[8, 8]}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(ForceIndicator)));
