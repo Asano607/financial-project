@@ -37,4 +37,25 @@ class ForceIndicator extends React.Component<ChartProps> {
             .merge((d: any, c: any) => {
                 d.fiEMA13 = c;
             })
-            .
+            .accessor((d: any) => d.fiEMA13);
+
+        const calculatedData = fiEMA13(fi(initialData));
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const yAccessor = fiEMA13.accessor();
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor
