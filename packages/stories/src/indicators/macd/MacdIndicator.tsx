@@ -64,4 +64,27 @@ class MACDIndicator extends React.Component<ChartProps> {
                 margin={this.margin}
                 data={data}
                 displayXAccessor={displayXAccessor}
-           
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={yAccessor}>
+                    <XAxis />
+                    <YAxis />
+
+                    <MACDSeries yAccessor={yAccessor} {...this.macdAppearance} />
+
+                    <MACDTooltip
+                        origin={[8, 16]}
+                        appearance={this.macdAppearance}
+                        options={options}
+                        yAccessor={yAccessor}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(MACDIndicator)));
