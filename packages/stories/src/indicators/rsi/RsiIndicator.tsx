@@ -17,4 +17,30 @@ interface ChartProps {
 
 class RSIIndicator extends React.Component<ChartProps> {
     private readonly margin = { left: 0, right: 40, top: 0, bottom: 24 };
-    private
+    private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    private readonly rsiCalculator = rsi()
+        .options({ windowSize: 14 })
+        .merge((d: any, c: any) => {
+            d.rsi = c;
+        })
+        .accessor((d: any) => d.rsi);
+
+    public render() {
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const calculatedData = this.rsiCalculator(initialData);
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(calculatedData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        const yAccessor = this.rsiCalculator.accessor();
+
+        return (
+            <ChartCanvas
+    
