@@ -43,4 +43,28 @@ class RSIIndicator extends React.Component<ChartProps> {
 
         return (
             <ChartCanvas
-    
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={[0, 100]}>
+                    <XAxis />
+                    <YAxis tickValues={[30, 50, 70]} />
+
+                    <RSISeries yAccessor={yAccessor} />
+
+                    <RSITooltip origin={[8, 16]} yAccessor={yAccessor} options={this.rsiCalculator.options()} />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(RSIIndicator)));
