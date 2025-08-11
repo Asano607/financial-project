@@ -49,4 +49,32 @@ class SARIndicator extends React.Component<ChartProps> {
 
         return (
             <ChartCanvas
-    
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={yAccessor}>
+                    <XAxis />
+                    <YAxis />
+
+                    <SARSeries yAccessor={yAccessor} />
+
+                    <SingleValueTooltip
+                        yLabel={`SAR (${this.accelerationFactor}, ${this.maxAccelerationFactor})`}
+                        yAccessor={yAccessor}
+                        origin={[8, 8]}
+                    />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(SARIndicator)));
