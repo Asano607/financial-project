@@ -82,4 +82,17 @@ class StoIndicator extends React.Component<ChartProps> {
                 xAccessor={xAccessor}
                 xExtents={xExtents}
             >
-                <Char
+                <Chart id={1} height={stoHeight} origin={(_, h) => [0, h - 3 * stoHeight]} yExtents={[0, 100]}>
+                    <XAxis axisAt="bottom" orient="bottom" showGridLines showTickLabel={false} outerTickSize={0} />
+                    <YAxis axisAt="right" orient="right" tickValues={[20, 50, 80]} />
+                    <MouseCoordinateY rectWidth={this.margin.right} displayFormat={this.displayFormat} />
+                    <StochasticSeries yAccessor={(d) => d.slowSTO} />
+                    <StochasticTooltip
+                        origin={[8, 16]}
+                        yAccessor={(d) => d.slowSTO}
+                        options={slowSTO.options()}
+                        appearance={{ stroke: StochasticSeries.defaultProps.strokeStyle }}
+                        label="Slow STO"
+                    />
+                </Chart>
+                <Chart id={2} height={stoHeight} origin={(_, h) => [0, h - 2 * stoHeight
