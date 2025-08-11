@@ -53,4 +53,33 @@ class StoIndicator extends React.Component<ChartProps> {
             .merge((d: any, c: any) => {
                 d.fullSTO = c;
             })
-            .accessor((d: any) => d.
+            .accessor((d: any) => d.fullSTO);
+
+        const calculatedData = slowSTO(fastSTO(fullSTO(initialData)));
+
+        const { margin, xScaleProvider } = this;
+
+        const { data, xScale, xAccessor, displayXAccessor } = xScaleProvider(calculatedData);
+
+        const min = xAccessor(data[data.length - 1]);
+        const max = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        const gridHeight = height - margin.top - margin.bottom;
+
+        const stoHeight = gridHeight / 3;
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Char
