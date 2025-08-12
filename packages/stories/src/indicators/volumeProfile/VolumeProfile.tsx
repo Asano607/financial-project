@@ -44,4 +44,33 @@ class VolumeProfile extends React.Component<ChartProps> {
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
                 xScale={xScale}
-             
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} height={barChartHeight} origin={barChartOrigin} yExtents={this.barChartExtents}>
+                    <BarSeries yAccessor={this.volumeSeries} />
+                </Chart>
+                <Chart id={2} yExtents={this.yExtents}>
+                    <CandlestickSeries />
+                    <VolumeProfileSeries />
+                    <XAxis />
+                    <YAxis />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly barChartExtents = (data: IOHLCData) => {
+        return data.volume;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+
+    private readonly volumeSeries = (data: IOHLCData) => {
+        return data.volume;
+    };
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(VolumeProfile)));
