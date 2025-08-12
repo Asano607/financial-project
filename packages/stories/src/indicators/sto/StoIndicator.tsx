@@ -109,4 +109,23 @@ class StoIndicator extends React.Component<ChartProps> {
                     />
                 </Chart>
                 <Chart id={3} height={stoHeight} origin={(_, h) => [0, h - stoHeight]} yExtents={[0, 100]}>
-                    <XAxis axisAt="bottom" orien
+                    <XAxis axisAt="bottom" orient="bottom" showGridLines />
+                    <YAxis axisAt="right" orient="right" tickValues={[20, 50, 80]} />
+                    <MouseCoordinateX displayFormat={this.timeDisplayFormat} />
+                    <MouseCoordinateY rectWidth={this.margin.right} displayFormat={this.displayFormat} />
+                    <StochasticSeries yAccessor={(d) => d.fullSTO} />
+                    <StochasticTooltip
+                        origin={[8, 16]}
+                        yAccessor={(d) => d.slowSTO}
+                        options={slowSTO.options()}
+                        appearance={{ stroke: StochasticSeries.defaultProps.strokeStyle }}
+                        label="Full STO"
+                    />
+                </Chart>
+                <CrossHairCursor />
+            </ChartCanvas>
+        );
+    }
+}
+
+export default withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(StoIndicator)));
