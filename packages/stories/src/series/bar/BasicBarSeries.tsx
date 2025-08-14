@@ -37,4 +37,30 @@ class BasicBarSeries extends React.Component<ChartProps> {
                 data={data}
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
-                xSca
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <BarSeries yAccessor={this.yAccessor} {...rest} />
+                    <XAxis />
+                    <YAxis />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yAccessor = (data: IOHLCData) => {
+        return data.volume;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return data.volume;
+    };
+}
+
+export const Daily = withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicBarSeries)));
+
+export const Intraday = withOHLCData("MINUTES")(
+    withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicBarSeries)),
+);
