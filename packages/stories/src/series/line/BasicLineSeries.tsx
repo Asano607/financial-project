@@ -37,4 +37,30 @@ class BasicLineSeries extends React.Component<ChartProps> {
                 data={data}
                 displayXAccessor={displayXAccessor}
                 seriesName="Data"
-                xScale={xS
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <LineSeries yAccessor={this.yAccessor} {...rest} />
+                    <XAxis />
+                    <YAxis />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yAccessor = (data: IOHLCData) => {
+        return data.close;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export const Daily = withOHLCData()(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicLineSeries)));
+
+export const Intraday = withOHLCData("MINUTES")(
+    withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicLineSeries)),
+);
