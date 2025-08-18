@@ -15,4 +15,26 @@ interface ChartProps extends Partial<LineSeriesProps> {
 
 class BasicLineSeries extends React.Component<ChartProps> {
     private readonly margin = { left: 0, right: 40, top: 0, bottom: 24 };
-    private readonly xScale
+    private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    public render() {
+        const { data: initialData, defined, height, ratio, width, ...rest } = this.props;
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(initialData);
+
+        const max = xAccessor(data[data.length - 1]);
+        const min = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [min, max];
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xS
