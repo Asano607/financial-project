@@ -40,4 +40,30 @@ class BasicPointAndFigureSeries extends React.Component<ChartProps> {
                 width={width}
                 margin={this.margin}
                 data={data}
-         
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <PointAndFigureSeries />
+                    <XAxis />
+                    <YAxis />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export const Daily = withOHLCData()(
+    withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicPointAndFigureSeries)),
+);
+
+export const Intraday = withOHLCData("MINUTES")(
+    withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicPointAndFigureSeries)),
+);
