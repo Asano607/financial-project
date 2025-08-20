@@ -17,4 +17,29 @@ interface ChartProps {
 
 class BasicScatterSeries extends React.Component<ChartProps> {
     private readonly margin = { left: 0, right: 40, top: 0, bottom: 24 };
-    private readonly xScaleProvider = di
+    private readonly xScaleProvider = discontinuousTimeScaleProviderBuilder().inputDateAccessor(
+        (d: IOHLCData) => d.date,
+    );
+
+    public render() {
+        const { data: initialData, height, ratio, width } = this.props;
+
+        const { data, xScale, xAccessor, displayXAccessor } = this.xScaleProvider(initialData);
+
+        const maxX = xAccessor(data[data.length - 1]);
+        const minX = xAccessor(data[Math.max(0, data.length - 100)]);
+        const xExtents = [minX, maxX];
+
+        const maximium = max<IOHLCData, number>(data, (d) => d.volume);
+
+        const radiusScale = scaleLinear().range([1, 40]).domain([0, maximium!]);
+
+        const radius = (d: IOHLCData) => radiusScale(d.volume);
+
+        return (
+            <ChartCanvas
+                height={height}
+                ratio={ratio}
+                width={width}
+                margin={this.margin}
+ 
