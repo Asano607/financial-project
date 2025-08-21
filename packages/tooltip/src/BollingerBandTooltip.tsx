@@ -44,4 +44,34 @@ export class BollingerBandTooltip extends React.Component<BollingerBandTooltipPr
         const {
             onClick,
             displayFormat,
-            yAccessor = BollingerBandToolt
+            yAccessor = BollingerBandTooltip.defaultProps.yAccessor,
+            options,
+            origin: originProp,
+            textFill,
+            labelFill,
+            labelFontWeight,
+            className,
+            displayValuesFor = BollingerBandTooltip.defaultProps.displayValuesFor,
+            displayInit,
+            fontFamily,
+            fontSize,
+            fontWeight,
+        } = this.props;
+
+        const {
+            chartConfig: { width, height },
+            fullData,
+        } = moreProps;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? last(fullData);
+
+        let top = displayInit;
+        let middle = displayInit;
+        let bottom = displayInit;
+
+        if (currentItem !== undefined) {
+            const item = yAccessor(currentItem);
+            if (item !== undefined) {
+                top = displayFormat(item.top);
+                middle = displayFormat(item.middle);
+                b
