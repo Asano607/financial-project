@@ -42,4 +42,29 @@ class BasicScatterSeries extends React.Component<ChartProps> {
                 ratio={ratio}
                 width={width}
                 margin={this.margin}
- 
+                data={data}
+                displayXAccessor={displayXAccessor}
+                seriesName="Data"
+                xScale={xScale}
+                xAccessor={xAccessor}
+                xExtents={xExtents}
+            >
+                <Chart id={1} yExtents={this.yExtents}>
+                    <ScatterSeries yAccessor={this.yAccessor} marker={CircleMarker} markerProps={{ r: radius }} />
+                    <XAxis />
+                    <YAxis />
+                </Chart>
+            </ChartCanvas>
+        );
+    }
+
+    private readonly yAccessor = (data: IOHLCData) => {
+        return data.close;
+    };
+
+    private readonly yExtents = (data: IOHLCData) => {
+        return [data.high, data.low];
+    };
+}
+
+export default withOHLCData("MINUTES")(withSize({ style: { minHeight: 600 } })(withDeviceRatio()(BasicScatterSeries)));
