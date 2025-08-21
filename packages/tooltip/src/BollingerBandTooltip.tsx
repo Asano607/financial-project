@@ -21,4 +21,27 @@ export interface BollingerBandTooltipProps {
         sourcePath: string;
         windowSize: number;
     };
-    readonly origin?: [n
+    readonly origin?: [number, number] | ((width: number, height: number) => [number, number]);
+    readonly textFill?: string;
+    readonly yAccessor?: (data: any) => { bottom: number; middle: number; top: number };
+}
+
+export class BollingerBandTooltip extends React.Component<BollingerBandTooltipProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-tooltip react-financial-charts-bollingerband-tooltip",
+        displayFormat: format(".2f"),
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        displayInit: "n/a",
+        origin: [8, 8],
+        yAccessor: (data: any) => data.bb,
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const {
+            onClick,
+            displayFormat,
+            yAccessor = BollingerBandToolt
