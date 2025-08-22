@@ -21,4 +21,26 @@ export interface GroupTooltipProps {
         valueFill?: string;
         withShape?: boolean;
     }[];
-    readonly o
+    readonly origin: [number, number];
+    readonly position?: "topRight" | "bottomLeft" | "bottomRight";
+    readonly verticalSize?: number; // "verticalSize" only be used, if layout is "vertical", "verticalRows".
+    readonly width?: number; // "width" only be used, if layout is "horizontal" or "horizontalRows".
+}
+
+export class GroupTooltip extends React.Component<GroupTooltipProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-tooltip react-financial-charts-group-tooltip",
+        layout: "horizontal",
+        displayFormat: format(".2f"),
+        displayInit: "",
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        origin: [0, 0],
+        width: 60,
+        verticalSize: 13,
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readon
