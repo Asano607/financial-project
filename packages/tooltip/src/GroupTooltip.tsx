@@ -124,4 +124,29 @@ export class GroupTooltip extends React.Component<GroupTooltipProps> {
                     layout={layout}
                     origin={orig()}
                     yLabel={each.yLabel}
-         
+                    yValue={yDisplayValue}
+                    options={each}
+                    forChart={chartId}
+                    onClick={onClick}
+                    fontFamily={fontFamily}
+                    fontSize={fontSize}
+                    labelFill={each.labelFill}
+                    valueFill={each.valueFill}
+                    withShape={each.withShape}
+                />
+            );
+        });
+
+        return (
+            <g transform={`translate(${xPos}, ${yPos})`} className={className} textAnchor={textAnchor}>
+                {layout === "horizontalInline" ? (
+                    <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                        {singleTooltip}
+                    </ToolTipText>
+                ) : (
+                    singleTooltip
+                )}
+            </g>
+        );
+    };
+}
