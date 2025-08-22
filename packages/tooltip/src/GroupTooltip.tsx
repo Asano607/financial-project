@@ -43,4 +43,30 @@ export class GroupTooltip extends React.Component<GroupTooltipProps> {
         return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
     }
 
-    private readon
+    private readonly getPosition = (moreProps: any) => {
+        const { position } = this.props;
+        const { height, width } = moreProps.chartConfig;
+
+        const dx = 20;
+        const dy = 40;
+        let textAnchor: string | undefined;
+        let xyPos: (number | null)[] | null = null;
+
+        if (position !== undefined) {
+            switch (position) {
+                case "topRight":
+                    xyPos = [width - dx, null];
+                    textAnchor = "end";
+                    break;
+                case "bottomLeft":
+                    xyPos = [null, height - dy];
+                    break;
+                case "bottomRight":
+                    xyPos = [width - dx, height - dy];
+                    textAnchor = "end";
+                    break;
+                default:
+                    xyPos = [null, null];
+            }
+        } else {
+            xyPos = [nul
