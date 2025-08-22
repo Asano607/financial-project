@@ -74,4 +74,26 @@ export class BollingerBandTooltip extends React.Component<BollingerBandTooltipPr
             if (item !== undefined) {
                 top = displayFormat(item.top);
                 middle = displayFormat(item.middle);
-                b
+                bottom = displayFormat(item.bottom);
+            }
+        }
+
+        const origin = functor(originProp);
+        const [x, y] = origin(width, height);
+
+        const { sourcePath, windowSize, multiplier, movingAverageType } = options;
+        const tooltipLabel = `BB(${sourcePath}, ${windowSize}, ${multiplier}, ${movingAverageType}): `;
+        const tooltipValue = `${top}, ${middle}, ${bottom}`;
+
+        return (
+            <g transform={`translate(${x}, ${y})`} className={className} onClick={onClick}>
+                <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        {tooltipLabel}
+                    </ToolTipTSpanLabel>
+                    <tspan fill={textFill}>{tooltipValue}</tspan>
+                </ToolTipText>
+            </g>
+        );
+    };
+}
