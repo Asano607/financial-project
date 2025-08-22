@@ -69,4 +69,36 @@ export class GroupTooltip extends React.Component<GroupTooltipProps> {
                     xyPos = [null, null];
             }
         } else {
-            xyPos = [nul
+            xyPos = [null, null];
+        }
+
+        return { xyPos, textAnchor };
+    };
+
+    private readonly renderSVG = (moreProps: any) => {
+        const { chartId, fullData } = moreProps;
+
+        const {
+            className,
+            displayInit = GroupTooltip.defaultProps.displayInit,
+            displayValuesFor,
+            onClick,
+            width = 60,
+            verticalSize = 13,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            layout,
+            origin,
+            displayFormat,
+            options,
+        } = this.props;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? last(fullData);
+
+        const { xyPos, textAnchor } = this.getPosition(moreProps);
+
+        const xPos = xyPos != null && xyPos[0] != null ? xyPos[0] : origin[0];
+        const yPos = xyPos != null && xyPos[1] != null ? xyPos[1] : origin[1];
+
+        co
