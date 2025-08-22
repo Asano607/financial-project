@@ -101,4 +101,27 @@ export class GroupTooltip extends React.Component<GroupTooltipProps> {
         const xPos = xyPos != null && xyPos[0] != null ? xyPos[0] : origin[0];
         const yPos = xyPos != null && xyPos[1] != null ? xyPos[1] : origin[1];
 
-        co
+        const singleTooltip = options.map((each, idx) => {
+            const yValue = currentItem && each.yAccessor(currentItem);
+            const yDisplayValue = yValue ? displayFormat(yValue) : displayInit;
+
+            const orig: () => [number, number] = () => {
+                if (layout === "horizontal" || layout === "horizontalRows") {
+                    return [width * idx, 0];
+                }
+                if (layout === "vertical") {
+                    return [0, verticalSize * idx];
+                }
+                if (layout === "verticalRows") {
+                    return [0, verticalSize * 2.3 * idx];
+                }
+                return [0, 0];
+            };
+
+            return (
+                <SingleTooltip
+                    key={idx}
+                    layout={layout}
+                    origin={orig()}
+                    yLabel={each.yLabel}
+         
