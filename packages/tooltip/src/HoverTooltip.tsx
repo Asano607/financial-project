@@ -61,4 +61,35 @@ const defaultTooltipCanvas = (props: HoverTooltipProps, content: any, ctx: Canva
     ctx.textAlign = "left";
     ctx.fillText(content.x, X, startY);
 
- 
+    const maxLabel = max(content.y, (y: any) => ctx.measureText(y.label as string).width) ?? 0;
+
+    for (let i = 0; i < content.y.length; i++) {
+        const y = content.y[i];
+        const textY = (i + 1) * PADDING + startY + fontSize * (i + 1);
+        ctx.font = `${fontSize}px ${fontFamily}`;
+        ctx.fillStyle = y.stroke ?? fontFill;
+        ctx.fillText(y.label, X, textY);
+
+        if (fontFill !== undefined) {
+            ctx.fillStyle = fontFill;
+        }
+        ctx.fillText(y.value, X * 2 + maxLabel, textY);
+    }
+};
+
+const drawOnCanvas = (
+    ctx: CanvasRenderingContext2D,
+    props: HoverTooltipProps,
+    context: any,
+    pointer: any,
+    height: number,
+) => {
+    const { margin, ratio } = context;
+    const { backgroundShapeCanvas, tooltipCanvas, background } = props;
+
+    const originX = 0.5 * ratio + margin.left;
+    const originY = 0.5 * ratio + margin.top;
+
+    ctx.save();
+
+    ctx.setTransform(1, 0, 0, 1
