@@ -29,4 +29,36 @@ const roundRect = (
 
 const defaultBackgroundShapeCanvas = (
     props: HoverTooltipProps,
-    { 
+    { width, height }: { width: number; height: number },
+    ctx: CanvasRenderingContext2D,
+) => {
+    const { toolTipFillStyle, toolTipStrokeStyle } = props;
+
+    ctx.beginPath();
+    roundRect(ctx, 0, 0, width, height, 4);
+    if (toolTipFillStyle !== undefined) {
+        ctx.fillStyle = toolTipFillStyle;
+        ctx.shadowColor = "#898";
+        ctx.shadowBlur = 4;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+
+    if (toolTipStrokeStyle !== undefined) {
+        ctx.strokeStyle = toolTipStrokeStyle;
+        ctx.stroke();
+    }
+};
+
+const defaultTooltipCanvas = (props: HoverTooltipProps, content: any, ctx: CanvasRenderingContext2D) => {
+    const { fontSize = 14, fontFamily, fontFill } = props;
+
+    const startY = Y + fontSize * 0.9;
+    ctx.font = `bold ${fontSize}px ${fontFamily}`;
+    if (fontFill !== undefined) {
+        ctx.fillStyle = fontFill;
+    }
+    ctx.textAlign = "left";
+    ctx.fillText(content.x, X, startY);
+
+ 
