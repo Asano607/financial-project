@@ -92,4 +92,41 @@ const drawOnCanvas = (
 
     ctx.save();
 
-    ctx.setTransform(1, 0, 0, 1
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(ratio, ratio);
+
+    ctx.translate(originX, originY);
+
+    const { x, y, content, centerX, pointWidth, bgSize } = pointer;
+
+    if (background?.fillStyle !== undefined) {
+        ctx.fillStyle = background.fillStyle;
+    }
+    ctx.beginPath();
+    ctx.rect(centerX - pointWidth / 2, 0, pointWidth, height);
+    ctx.fill();
+
+    ctx.translate(x, y);
+
+    backgroundShapeCanvas(props, bgSize, ctx);
+
+    tooltipCanvas(props, content, ctx);
+
+    ctx.restore();
+};
+
+const calculateTooltipSize = (props: HoverTooltipProps, content: any, ctx: CanvasRenderingContext2D) => {
+    const { fontFamily, fontSize = 12, fontFill } = props;
+
+    ctx.font = `bold ${fontSize}px ${fontFamily}`;
+    if (fontFill !== undefined) {
+        ctx.fillStyle = fontFill;
+    }
+    ctx.textAlign = "left";
+
+    const measureText = (str: string) => ({
+        width: ctx.measureText(str).width,
+        height: fontSize + PADDING,
+    });
+
+    con
