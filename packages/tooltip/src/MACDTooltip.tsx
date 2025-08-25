@@ -51,4 +51,31 @@ export class MACDTooltip extends React.Component<MACDTooltipProps> {
             onClick,
             displayInit,
             fontFamily,
-            fontSize
+            fontSize,
+            fontWeight,
+            displayValuesFor,
+            displayFormat,
+            className,
+            yAccessor,
+            options,
+            origin: originProp,
+            appearance,
+            labelFill,
+            labelFontWeight,
+        } = this.props;
+
+        const {
+            chartConfig: { width, height },
+            fullData,
+        } = moreProps;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? last(fullData);
+
+        const macdValue = currentItem && yAccessor(currentItem);
+
+        const macd = (macdValue?.macd && displayFormat(macdValue.macd)) || displayInit;
+        const signal = (macdValue?.signal && displayFormat(macdValue.signal)) || displayInit;
+        const divergence = (macdValue?.divergence && displayFormat(macdValue.divergence)) || displayInit;
+
+        const origin = functor(originProp);
+        const [x, y] = origin(width,
