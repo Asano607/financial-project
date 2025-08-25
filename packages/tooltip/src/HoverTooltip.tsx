@@ -156,3 +156,36 @@ const normalizeY = (y: number, bgSize: any) => {
 };
 
 const defaultOrigin = (props: HoverTooltipProps, moreProps: any, bgSize: any, pointWidth: any) => {
+    const { chartId, yAccessor } = props;
+
+    const { mouseXY, xAccessor, currentItem, xScale, chartConfig, width } = moreProps;
+
+    let y = last(mouseXY);
+
+    const xValue = xAccessor(currentItem);
+
+    let x = Math.round(xScale(xValue));
+
+    if (isDefined(chartId) && isDefined(yAccessor) && isDefined(chartConfig) && isDefined(chartConfig.findIndex)) {
+        const yValue = yAccessor(currentItem);
+        const chartIndex = chartConfig.findIndex((c: any) => c.id === chartId);
+
+        y = Math.round(chartConfig[chartIndex].yScale(yValue));
+    }
+
+    x = normalizeX(x, bgSize, pointWidth, width);
+    y = normalizeY(y, bgSize);
+
+    return [x, y];
+};
+
+export interface HoverTooltipProps {
+    readonly background?: {
+        fillStyle?: string;
+        height?: number;
+        strokeStyle?: string;
+        width?: number;
+    };
+    readonly backgroundShapeCanvas: (
+        props: HoverTooltipProps,
+        { width, height }: {
