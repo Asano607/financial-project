@@ -242,4 +242,29 @@ export class HoverTooltip extends React.Component<HoverTooltipProps> {
         drawOnCanvas(ctx, this.props, this.context, pointer, height);
     };
 
-    priv
+    private readonly helper = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { show, xScale, currentItem, plotData, xAccessor, displayXAccessor } = moreProps;
+
+        const { origin = HoverTooltip.defaultProps.origin, tooltip } = this.props;
+
+        if (!show || currentItem === undefined) {
+            return;
+        }
+
+        const xValue = xAccessor(currentItem);
+        if (xValue === undefined) {
+            return;
+        }
+
+        const content = tooltip.content({ currentItem, xAccessor: displayXAccessor });
+        const centerX = xScale(xValue);
+        const pointWidth =
+            Math.abs(xScale(xAccessor(last(plotData))) - xScale(xAccessor(first(plotData)))) / (plotData.length - 1);
+
+        const bgSize = calculateTooltipSize(this.props, content, ctx);
+
+        const [x, y] = origin(this.props, moreProps, bgSize, pointWidth);
+
+        return { x, y, content, centerX, pointWidth, bgSize };
+    };
+}
