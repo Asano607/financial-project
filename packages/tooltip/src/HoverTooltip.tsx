@@ -213,4 +213,33 @@ export interface HoverTooltipProps {
 export class HoverTooltip extends React.Component<HoverTooltipProps> {
     public static defaultProps = {
         background: {
-            fillStyle: "r
+            fillStyle: "rgba(33, 148, 243, 0.1)",
+        },
+        toolTipFillStyle: "rgba(250, 250, 250, 1)",
+        toolTipStrokeStyle: "rgba(33, 148, 243)",
+        tooltipCanvas: defaultTooltipCanvas,
+        origin: defaultOrigin,
+        backgroundShapeCanvas: defaultBackgroundShapeCanvas,
+        fontFill: "#000000",
+        fontFamily: "-apple-system, system-ui, Roboto, 'Helvetica Neue', Ubuntu, sans-serif",
+        fontSize: 14,
+    };
+
+    public static contextType = ChartCanvasContext;
+
+    public render() {
+        return <GenericComponent canvasDraw={this.drawOnCanvas} drawOn={["mousemove", "pan"]} />;
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const pointer = this.helper(ctx, moreProps);
+        if (pointer === undefined) {
+            return;
+        }
+
+        const { height } = moreProps;
+
+        drawOnCanvas(ctx, this.props, this.context, pointer, height);
+    };
+
+    priv
