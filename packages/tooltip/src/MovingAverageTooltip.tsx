@@ -22,4 +22,21 @@ export interface SingleMAToolTipProps {
 
 export class SingleMAToolTip extends React.Component<SingleMAToolTipProps> {
     public render() {
-        c
+        const { color, displayName, fontSize, fontFamily, fontWeight, textFill, labelFill, labelFontWeight, value } =
+            this.props;
+
+        const translate = "translate(" + this.props.origin[0] + ", " + this.props.origin[1] + ")";
+
+        return (
+            <g transform={translate}>
+                <line x1={0} y1={2} x2={0} y2={28} stroke={color} strokeWidth={4} />
+                <ToolTipText x={5} y={11} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        {displayName}
+                    </ToolTipTSpanLabel>
+                    <tspan x={5} dy={15} fill={textFill}>
+                        {value}
+                    </tspan>
+                </ToolTipText>
+                <rect x={0} y={0} width={55} height={30} onClick={this.onClick} fill="none" stroke="none" />
+          
