@@ -25,4 +25,30 @@ export interface MACDTooltipProps {
         };
         fillStyle: {
             divergence: string;
-  
+        };
+    };
+    readonly displayFormat: (value: number) => string;
+    readonly displayInit?: string;
+    readonly displayValuesFor: (props: MACDTooltipProps, moreProps: any) => any | undefined;
+    readonly yAccessor: (data: any) => { macd: number; signal: number; divergence: number };
+}
+
+export class MACDTooltip extends React.Component<MACDTooltipProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-tooltip",
+        displayFormat: format(".2f"),
+        displayInit: "n/a",
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        origin: [0, 0],
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const {
+            onClick,
+            displayInit,
+            fontFamily,
+            fontSize
