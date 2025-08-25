@@ -78,4 +78,20 @@ export class MACDTooltip extends React.Component<MACDTooltipProps> {
         const divergence = (macdValue?.divergence && displayFormat(macdValue.divergence)) || displayInit;
 
         const origin = functor(originProp);
-        const [x, y] = origin(width,
+        const [x, y] = origin(width, height);
+
+        return (
+            <g className={className} transform={`translate(${x}, ${y})`} onClick={onClick}>
+                <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        MACD (
+                    </ToolTipTSpanLabel>
+                    <tspan fill={appearance.strokeStyle.macd}>{options.slow}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        ,{" "}
+                    </ToolTipTSpanLabel>
+                    <tspan fill={appearance.strokeStyle.macd}>{options.fast}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        ):{" "}
+                    </ToolTipTSpanLabel>
+                    <tspan fill={appe
