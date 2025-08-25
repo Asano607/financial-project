@@ -94,4 +94,23 @@ export class MACDTooltip extends React.Component<MACDTooltipProps> {
                     <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
                         ):{" "}
                     </ToolTipTSpanLabel>
-                    <tspan fill={appe
+                    <tspan fill={appearance.strokeStyle.macd}>{macd}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        {" "}
+                        Signal (
+                    </ToolTipTSpanLabel>
+                    <tspan fill={appearance.strokeStyle.signal}>{options.signal}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        ):{" "}
+                    </ToolTipTSpanLabel>
+                    <tspan fill={appearance.strokeStyle.signal}>{signal}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        {" "}
+                        Divergence:{" "}
+                    </ToolTipTSpanLabel>
+                    <tspan fill={appearance.fillStyle.divergence}>{divergence}</tspan>
+                </ToolTipText>
+            </g>
+        );
+    };
+}
