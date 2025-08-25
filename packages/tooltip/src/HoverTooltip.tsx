@@ -129,4 +129,30 @@ const calculateTooltipSize = (props: HoverTooltipProps, content: any, ctx: Canva
         height: fontSize + PADDING,
     });
 
-    con
+    const { width, height } = content.y
+        .map(({ label, value }: any) => measureText(`${label}  ${value}`))
+        // Sum all y and x sizes (begin with x label size)
+        .reduce((res: any, size: any) => sumSizes(res, size), measureText(String(content.x)));
+
+    return {
+        width: width + 2 * X,
+        height: height + 2 * Y,
+    };
+};
+
+const sumSizes = (...sizes: any[]) => {
+    return {
+        width: Math.max(...sizes.map((size) => size.width)),
+        height: sum(sizes, (d) => d.height),
+    };
+};
+
+const normalizeX = (x: number, bgSize: any, pointWidth: number, width: number) => {
+    return x < width / 2 ? x + pointWidth / 2 + PADDING : x - bgSize.width - pointWidth / 2 - PADDING;
+};
+
+const normalizeY = (y: number, bgSize: any) => {
+    return y - bgSize.height <= 0 ? y + PADDING : y - bgSize.height - PADDING;
+};
+
+const defaultOrigin = (props: HoverTooltipProps, moreProps: any, bgSize: any, pointWidth: any) => {
