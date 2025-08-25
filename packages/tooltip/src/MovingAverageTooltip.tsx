@@ -39,4 +39,30 @@ export class SingleMAToolTip extends React.Component<SingleMAToolTipProps> {
                     </tspan>
                 </ToolTipText>
                 <rect x={0} y={0} width={55} height={30} onClick={this.onClick} fill="none" stroke="none" />
-          
+            </g>
+        );
+    }
+
+    private readonly onClick = (event: React.MouseEvent<SVGRectElement, MouseEvent>) => {
+        const { onClick, forChart, options } = this.props;
+        if (onClick !== undefined) {
+            onClick(event, { chartId: forChart, ...options });
+        }
+    };
+}
+
+interface MovingAverageTooltipProps {
+    readonly className?: string;
+    readonly displayFormat: (value: number) => string;
+    readonly origin: number[];
+    readonly displayInit?: string;
+    readonly displayValuesFor?: (props: MovingAverageTooltipProps, moreProps: any) => any;
+    readonly onClick?: (event: React.MouseEvent<SVGRectElement, MouseEvent>) => void;
+    readonly textFill?: string;
+    readonly labelFill?: string;
+    readonly fontFamily?: string;
+    readonly fontSize?: number;
+    readonly fontWeight?: number;
+    readonly width?: number;
+    readonly options: {
+        yAccessor: (data: any) => numb
