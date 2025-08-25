@@ -65,4 +65,31 @@ interface MovingAverageTooltipProps {
     readonly fontWeight?: number;
     readonly width?: number;
     readonly options: {
-        yAccessor: (data: any) => numb
+        yAccessor: (data: any) => number;
+        type: string;
+        stroke: string;
+        windowSize: number;
+    }[];
+}
+
+// tslint:disable-next-line: max-classes-per-file
+export class MovingAverageTooltip extends React.Component<MovingAverageTooltipProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-tooltip react-financial-charts-moving-average-tooltip",
+        displayFormat: format(".2f"),
+        displayInit: "n/a",
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        origin: [0, 10],
+        width: 65,
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: MoreProps) => {
+        const { chartId, chartConfig, chartConfig: { height = 0 } = {}, fullData } = moreProps;
+
+        const {
+            className,
+            displayInit = MovingAverageTo
