@@ -92,4 +92,31 @@ export class MovingAverageTooltip extends React.Component<MovingAverageTooltipPr
 
         const {
             className,
-            displayInit = MovingAverageTo
+            displayInit = MovingAverageTooltip.defaultProps.displayInit,
+            onClick,
+            width = 65,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            textFill,
+            labelFill,
+            origin: originProp,
+            displayFormat,
+            displayValuesFor = MovingAverageTooltip.defaultProps.displayValuesFor,
+            options,
+        } = this.props;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? last(fullData);
+
+        const config = chartConfig!;
+
+        const origin = functor(originProp);
+        const [x, y] = origin(width, height);
+        const [ox, oy] = config.origin;
+
+        return (
+            <g transform={`translate(${ox + x}, ${oy + y})`} className={className}>
+                {options.map((each, idx) => {
+                    const yValue = currentItem && each.yAccessor(currentItem);
+
+                    const tooltipLabel = `${each.type} 
