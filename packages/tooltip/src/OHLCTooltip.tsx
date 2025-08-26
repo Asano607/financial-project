@@ -96,3 +96,21 @@ export class OHLCTooltip extends React.Component<OHLCTooltipProps> {
                 )})`;
             }
         }
+
+        const { origin: originProp } = this.props;
+        const [x, y] = functor(originProp)(width, height);
+        const valueFill = functor(textFill)(currentItem);
+
+        return (
+            <g className={className} transform={`translate(${x}, ${y})`} onClick={onClick}>
+                <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight} key="label_O">
+                        {displayTexts.o}
+                    </ToolTipTSpanLabel>
+                    <tspan key="value_O" fill={valueFill}>
+                        {open}
+                    </tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight} key="label_H">
+                        {displayTexts.h}
+                    </ToolTipTSpanLabel>
+                    <tsp
