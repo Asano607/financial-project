@@ -72,4 +72,27 @@ export class OHLCTooltip extends React.Component<OHLCTooltipProps> {
         } = this.props;
 
         const {
-            chartConfig: { wi
+            chartConfig: { width, height },
+            fullData,
+        } = moreProps;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? last(fullData);
+
+        let open: string = displayTexts.na;
+        let high: string = displayTexts.na;
+        let low: string = displayTexts.na;
+        let close: string = displayTexts.na;
+        let change: string = displayTexts.na;
+
+        if (currentItem !== undefined && accessor !== undefined) {
+            const item = accessor(currentItem);
+            if (item !== undefined) {
+                open = ohlcFormat(item.open);
+                high = ohlcFormat(item.high);
+                low = ohlcFormat(item.low);
+                close = ohlcFormat(item.close);
+                change = `${changeFormat(item.close - item.open)} (${percentFormat(
+                    (item.close - item.open) / item.open,
+                )})`;
+            }
+        }
