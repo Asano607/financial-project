@@ -113,4 +113,26 @@ export class OHLCTooltip extends React.Component<OHLCTooltipProps> {
                     <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight} key="label_H">
                         {displayTexts.h}
                     </ToolTipTSpanLabel>
-                    <tsp
+                    <tspan key="value_H" fill={valueFill}>
+                        {high}
+                    </tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight} key="label_L">
+                        {displayTexts.l}
+                    </ToolTipTSpanLabel>
+                    <tspan key="value_L" fill={valueFill}>
+                        {low}
+                    </tspan>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight} key="label_C">
+                        {displayTexts.c}
+                    </ToolTipTSpanLabel>
+                    <tspan key="value_C" fill={valueFill}>
+                        {close}
+                    </tspan>
+                    <tspan key="value_Change" fill={valueFill}>
+                        {` ${change}`}
+                    </tspan>
+                </ToolTipText>
+            </g>
+        );
+    };
+}
