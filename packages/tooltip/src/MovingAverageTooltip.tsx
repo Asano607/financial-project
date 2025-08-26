@@ -119,4 +119,27 @@ export class MovingAverageTooltip extends React.Component<MovingAverageTooltipPr
                 {options.map((each, idx) => {
                     const yValue = currentItem && each.yAccessor(currentItem);
 
-                    const tooltipLabel = `${each.type} 
+                    const tooltipLabel = `${each.type} (${each.windowSize})`;
+                    const yDisplayValue = yValue ? displayFormat(yValue) : displayInit;
+                    return (
+                        <SingleMAToolTip
+                            key={idx}
+                            origin={[width * idx, 0]}
+                            color={each.stroke}
+                            displayName={tooltipLabel}
+                            value={yDisplayValue}
+                            options={each}
+                            forChart={chartId}
+                            onClick={onClick}
+                            fontFamily={fontFamily}
+                            fontSize={fontSize}
+                            fontWeight={fontWeight}
+                            textFill={textFill}
+                            labelFill={labelFill}
+                        />
+                    );
+                })}
+            </g>
+        );
+    };
+}
