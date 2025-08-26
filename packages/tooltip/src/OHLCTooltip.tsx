@@ -27,4 +27,21 @@ export interface OHLCTooltipProps {
     readonly fontFamily?: string;
     readonly fontSize?: number;
     readonly fontWeight?: number;
-    readonly labelFill?: stri
+    readonly labelFill?: string;
+    readonly labelFontWeight?: number;
+    readonly ohlcFormat?: (n: number | { valueOf(): number }) => string;
+    readonly onClick?: (event: React.MouseEvent<SVGGElement, MouseEvent>) => void;
+    readonly origin?: [number, number] | ((width: number, height: number) => [number, number]);
+    readonly percentFormat?: (n: number | { valueOf(): number }) => string;
+    readonly textFill?: string | ((item: any) => string);
+}
+
+export class OHLCTooltip extends React.Component<OHLCTooltipProps> {
+    public static defaultProps = {
+        accessor: (d: unknown) => d,
+        changeFormat: format("+.2f"),
+        className: "react-financial-charts-tooltip-hover",
+        displayTexts: displayTextsDefault,
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        fontFamily: "-apple-system, system-ui, 'Helvetica Neue', Ubuntu, sans-serif",
+        ohlcFormat: format(".
