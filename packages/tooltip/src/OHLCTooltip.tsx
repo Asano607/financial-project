@@ -44,4 +44,32 @@ export class OHLCTooltip extends React.Component<OHLCTooltipProps> {
         displayTexts: displayTextsDefault,
         displayValuesFor: (_: any, props: any) => props.currentItem,
         fontFamily: "-apple-system, system-ui, 'Helvetica Neue', Ubuntu, sans-serif",
-        ohlcFormat: format(".
+        ohlcFormat: format(".2f"),
+        origin: [0, 0],
+        percentFormat: format("+.2%"),
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const {
+            accessor,
+            changeFormat = OHLCTooltip.defaultProps.changeFormat,
+            className,
+            displayTexts = OHLCTooltip.defaultProps.displayTexts,
+            displayValuesFor = OHLCTooltip.defaultProps.displayValuesFor,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            labelFill,
+            labelFontWeight,
+            ohlcFormat = OHLCTooltip.defaultProps.ohlcFormat,
+            onClick,
+            percentFormat = OHLCTooltip.defaultProps.percentFormat,
+            textFill,
+        } = this.props;
+
+        const {
+            chartConfig: { wi
