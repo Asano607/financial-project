@@ -20,4 +20,38 @@ export interface RSITooltipProps {
         windowSize: number;
     };
     readonly textFill?: string;
-    readonly yAccessor: (data: a
+    readonly yAccessor: (data: any) => number | undefined;
+}
+
+export class RSITooltip extends React.Component<RSITooltipProps> {
+    public static defaultProps = {
+        displayFormat: format(".2f"),
+        displayInit: "n/a",
+        displayValuesFor: (_: RSITooltipProps, props: any) => props.currentItem,
+        origin: [0, 0],
+        className: "react-financial-charts-tooltip",
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const {
+            onClick,
+            displayInit,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            yAccessor,
+            displayFormat,
+            className,
+            options,
+            labelFill,
+            labelFontWeight,
+            textFill,
+            displayValuesFor,
+        } = this.props;
+
+        const {
+            chartConfig: { width, 
