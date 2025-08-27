@@ -54,4 +54,27 @@ export class RSITooltip extends React.Component<RSITooltipProps> {
         } = this.props;
 
         const {
-            chartConfig: { width, 
+            chartConfig: { width, height },
+        } = moreProps;
+
+        const currentItem = displayValuesFor(this.props, moreProps);
+        const rsi = isDefined(currentItem) && yAccessor(currentItem);
+        const value = (rsi && displayFormat(rsi)) || displayInit;
+
+        const { origin: originProp } = this.props;
+        const origin = functor(originProp);
+        const [x, y] = origin(width, height);
+
+        const tooltipLabel = `RSI (${options.windowSize}): `;
+        return (
+            <g className={className} transform={`translate(${x}, ${y})`} onClick={onClick}>
+                <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>
+                        {tooltipLabel}
+                    </ToolTipTSpanLabel>
+                    <tspan fill={textFill}>{value}</tspan>
+                </ToolTipText>
+            </g>
+        );
+    };
+}
