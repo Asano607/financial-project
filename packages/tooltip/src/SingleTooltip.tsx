@@ -64,4 +64,32 @@ export class SingleTooltip extends React.Component<SingleTooltipProps> {
                 <ToolTipText x={5} y={11} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
                     <ToolTipTSpanLabel fill={labelFill}>{yLabel}</ToolTipTSpanLabel>
                     <tspan x="5" dy="15" fill={valueFill}>
-                  
+                        {yValue}
+                    </tspan>
+                </ToolTipText>
+            </g>
+        );
+    }
+
+    /*
+     * Renders the value next to the label.
+     * The parent component must have a "text"-element.
+     */
+    public renderInline() {
+        const { yLabel, yValue, labelFill, valueFill, fontSize, fontFamily, fontWeight } = this.props;
+
+        return (
+            <tspan onClick={this.handleClick} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                <ToolTipTSpanLabel fill={labelFill}>{yLabel}:&nbsp;</ToolTipTSpanLabel>
+                <tspan fill={valueFill}>{yValue}&nbsp;&nbsp;</tspan>
+            </tspan>
+        );
+    }
+
+    public render() {
+        const { layout } = this.props;
+        let comp: JSX.Element | null = null;
+
+        switch (layout) {
+            case "horizontal":
+          
