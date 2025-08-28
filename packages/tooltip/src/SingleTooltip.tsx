@@ -22,4 +22,26 @@ export interface SingleTooltipProps {
 
 export class SingleTooltip extends React.Component<SingleTooltipProps> {
     public static defaultProps = {
-    
+        labelFill: "#4682B4",
+        valueFill: "#000000",
+        withShape: false,
+    };
+
+    /*
+     * Renders the value next to the label.
+     */
+    public renderValueNextToLabel() {
+        const { origin, yLabel, yValue, labelFill, valueFill, withShape, fontSize, fontFamily, fontWeight } =
+            this.props;
+
+        return (
+            <g transform={`translate(${origin[0]}, ${origin[1]})`} onClick={this.handleClick}>
+                {withShape ? <rect x="0" y="-6" width="6" height="6" fill={valueFill} /> : null}
+                <ToolTipText
+                    x={withShape ? 8 : 0}
+                    y={0}
+                    fontFamily={fontFamily}
+                    fontSize={fontSize}
+                    fontWeight={fontWeight}
+                >
+                    <ToolTipTSpanLabel fill={labelFill}>{yLabel}: </ToolTipTSpanLabel
