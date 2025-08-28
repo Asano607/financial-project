@@ -44,4 +44,24 @@ export class SingleTooltip extends React.Component<SingleTooltipProps> {
                     fontSize={fontSize}
                     fontWeight={fontWeight}
                 >
-                    <ToolTipTSpanLabel fill={labelFill}>{yLabel}: </ToolTipTSpanLabel
+                    <ToolTipTSpanLabel fill={labelFill}>{yLabel}: </ToolTipTSpanLabel>
+                    <tspan fill={valueFill}>{yValue}</tspan>
+                </ToolTipText>
+            </g>
+        );
+    }
+
+    /*
+     * Renders the value beneath the label.
+     */
+    public renderValueBeneathLabel() {
+        const { origin, yLabel, yValue, labelFill, valueFill, withShape, fontSize, fontFamily, fontWeight } =
+            this.props;
+
+        return (
+            <g transform={`translate(${origin[0]}, ${origin[1]})`} onClick={this.handleClick}>
+                {withShape ? <line x1={0} y1={2} x2={0} y2={28} stroke={valueFill} strokeWidth="4px" /> : null}
+                <ToolTipText x={5} y={11} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill}>{yLabel}</ToolTipTSpanLabel>
+                    <tspan x="5" dy="15" fill={valueFill}>
+                  
