@@ -60,4 +60,31 @@ export class SingleValueTooltip extends React.Component<SingleValueTooltipProps>
             yDisplayFormat = SingleValueTooltip.defaultProps.yDisplayFormat,
             xLabel,
             yLabel,
-            xAccessor = Single
+            xAccessor = SingleValueTooltip.defaultProps.xAccessor,
+            yAccessor = SingleValueTooltip.defaultProps.yAccessor,
+            xInitDisplay,
+            yInitDisplay,
+        } = this.props;
+
+        const {
+            chartConfig: { width, height },
+            fullData,
+        } = moreProps;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? last(fullData);
+
+        let xDisplayValue = xInitDisplay;
+        let yDisplayValue = yInitDisplay;
+        if (currentItem !== undefined) {
+            const xItem = xAccessor(currentItem);
+            if (xItem !== undefined) {
+                xDisplayValue = xDisplayFormat(xItem);
+            }
+
+            const yItem = yAccessor(currentItem);
+            if (yItem !== undefined) {
+                yDisplayValue = yDisplayFormat(yItem);
+            }
+        }
+
+ 
