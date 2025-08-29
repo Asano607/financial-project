@@ -51,3 +51,33 @@ export class StochasticTooltip extends React.Component<StochasticTooltipProps> {
             fontSize,
             fontWeight,
             yAccessor,
+            displayFormat,
+            origin: originProp,
+            label,
+            className,
+            displayInit,
+            displayValuesFor = StochasticTooltip.defaultProps.displayValuesFor,
+            options,
+            appearance,
+            labelFill,
+        } = this.props;
+        const {
+            chartConfig: { width, height },
+            fullData,
+        } = moreProps;
+
+        const currentItem = displayValuesFor(this.props, moreProps) ?? fullData[fullData.length - 1];
+
+        const stochastic = currentItem && yAccessor(currentItem);
+
+        const K = (stochastic?.K && displayFormat(stochastic.K)) ?? displayInit;
+        const D = (stochastic?.D && displayFormat(stochastic.D)) ?? displayInit;
+
+        const origin = functor(originProp);
+
+        const [x, y] = origin(width, height);
+
+        const { stroke } = appearance;
+
+        return (
+         
