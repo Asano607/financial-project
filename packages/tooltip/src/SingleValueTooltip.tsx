@@ -36,4 +36,28 @@ export class SingleValueTooltip extends React.Component<SingleValueTooltipProps>
         xDisplayFormat: identity as (value: number) => string,
         xInitDisplay: "n/a",
         yAccessor: identity as (d: any) => number,
-      
+        yDisplayFormat: format(".2f") as (value: number) => string,
+        yInitDisplay: "n/a",
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const {
+            onClick,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            labelFill,
+            labelFontWeight,
+            valueFill,
+            className,
+            displayValuesFor = SingleValueTooltip.defaultProps.displayValuesFor,
+            origin: originProp,
+            xDisplayFormat = SingleValueTooltip.defaultProps.xDisplayFormat,
+            yDisplayFormat = SingleValueTooltip.defaultProps.yDisplayFormat,
+            xLabel,
+            yLabel,
+            xAccessor = Single
