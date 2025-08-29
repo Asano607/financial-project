@@ -87,4 +87,21 @@ export class SingleValueTooltip extends React.Component<SingleValueTooltipProps>
             }
         }
 
- 
+        const origin = functor(originProp);
+
+        const [x, y] = origin(width, height);
+
+        return (
+            <g className={className} transform={`translate(${x}, ${y})`} onClick={onClick}>
+                <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    {xLabel ? (
+                        <ToolTipTSpanLabel x={0} dy="5" fill={labelFill}>{`${xLabel}: `}</ToolTipTSpanLabel>
+                    ) : null}
+                    {xLabel ? <tspan fill={valueFill}>{`${xDisplayValue} `}</tspan> : null}
+                    <ToolTipTSpanLabel fill={labelFill} fontWeight={labelFontWeight}>{`${yLabel} `}</ToolTipTSpanLabel>
+                    <tspan fill={valueFill}>{yDisplayValue}</tspan>
+                </ToolTipText>
+            </g>
+        );
+    };
+}
