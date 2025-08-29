@@ -92,4 +92,31 @@ export class SingleTooltip extends React.Component<SingleTooltipProps> {
 
         switch (layout) {
             case "horizontal":
-          
+                comp = this.renderValueNextToLabel();
+                break;
+            case "horizontalRows":
+                comp = this.renderValueBeneathLabel();
+                break;
+            case "horizontalInline":
+                comp = this.renderInline();
+                break;
+            case "vertical":
+                comp = this.renderValueNextToLabel();
+                break;
+            case "verticalRows":
+                comp = this.renderValueBeneathLabel();
+                break;
+            default:
+                comp = this.renderValueNextToLabel();
+        }
+
+        return comp;
+    }
+
+    private readonly handleClick = (event: React.MouseEvent) => {
+        const { onClick, forChart, options } = this.props;
+        if (onClick !== undefined) {
+            onClick(event, { chartId: forChart, ...options });
+        }
+    };
+}
