@@ -17,3 +17,23 @@ export interface SingleValueTooltipProps {
     readonly origin?: [number, number] | ((width: number, height: number) => [number, number]);
     readonly className?: string;
     readonly fontFamily?: string;
+    readonly fontSize?: number;
+    readonly fontWeight?: number;
+    readonly onClick?: (event: React.MouseEvent<SVGGElement, MouseEvent>) => void;
+    readonly displayValuesFor?: (props: SingleValueTooltipProps, moreProps: any) => any;
+    readonly xAccessor?: (d: any) => number;
+    readonly yAccessor?: (d: any) => number;
+}
+
+export class SingleValueTooltip extends React.Component<SingleValueTooltipProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-tooltip",
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        labelFill: "#4682B4",
+        origin: [0, 0],
+        valueFill: "#000000",
+        xAccessor: noop,
+        xDisplayFormat: identity as (value: number) => string,
+        xInitDisplay: "n/a",
+        yAccessor: identity as (d: any) => number,
+      
