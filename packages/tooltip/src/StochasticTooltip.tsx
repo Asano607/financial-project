@@ -22,4 +22,32 @@ export interface StochasticTooltipProps {
         stroke: {
             dLine: string;
             kLine: string;
-     
+        };
+    };
+    readonly displayFormat: (value: number) => string;
+    readonly displayInit?: string;
+    readonly displayValuesFor?: (props: StochasticTooltipProps, moreProps: any) => any;
+    readonly label: string;
+}
+
+export class StochasticTooltip extends React.Component<StochasticTooltipProps> {
+    public static defaultProps = {
+        className: "react-financial-charts-tooltip",
+        displayFormat: format(".2f"),
+        displayInit: "n/a",
+        displayValuesFor: (_: any, props: any) => props.currentItem,
+        label: "STO",
+        origin: [0, 0],
+    };
+
+    public render() {
+        return <GenericChartComponent clip={false} svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const {
+            onClick,
+            fontFamily,
+            fontSize,
+            fontWeight,
+            yAccessor,
