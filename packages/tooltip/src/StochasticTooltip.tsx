@@ -80,4 +80,18 @@ export class StochasticTooltip extends React.Component<StochasticTooltipProps> {
         const { stroke } = appearance;
 
         return (
-         
+            <g className={className} transform={`translate(${x}, ${y})`} onClick={onClick}>
+                <ToolTipText x={0} y={0} fontFamily={fontFamily} fontSize={fontSize} fontWeight={fontWeight}>
+                    <ToolTipTSpanLabel fill={labelFill}>{`${label} %K(`}</ToolTipTSpanLabel>
+                    <tspan fill={stroke.kLine}>{`${options.windowSize}, ${options.kWindowSize}`}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill}>): </ToolTipTSpanLabel>
+                    <tspan fill={stroke.kLine}>{K}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill}> %D (</ToolTipTSpanLabel>
+                    <tspan fill={stroke.dLine}>{options.dWindowSize}</tspan>
+                    <ToolTipTSpanLabel fill={labelFill}>): </ToolTipTSpanLabel>
+                    <tspan fill={stroke.dLine}>{D}</tspan>
+                </ToolTipText>
+            </g>
+        );
+    };
+}
