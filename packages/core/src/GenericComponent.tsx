@@ -39,4 +39,31 @@ interface GenericComponentProps {
     readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
     readonly onDoubleClick?: (e: React.MouseEvent, moreProps: any) => void;
     readonly onDoubleClickWhenHover?: (e: React.MouseEvent, moreProps: any) => void;
-    readonly onContextMenu?: (e: React.MouseEvent, morePro
+    readonly onContextMenu?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onContextMenuWhenHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onMouseMove?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onMouseDown?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onUnHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly selected?: boolean;
+}
+
+interface GenericComponentState {
+    updateCount: number;
+}
+
+export class GenericComponent extends React.Component<GenericComponentProps, GenericComponentState> {
+    public static defaultProps = {
+        svgDraw: functor(null),
+        draw: [],
+        canvasToDraw: (contexts: ICanvasContexts) => contexts.mouseCoord,
+        clip: true,
+        edgeClip: false,
+        selected: false,
+        disablePan: false,
+        enableDragOnHover: false,
+    };
+
+    public declare context: React.ContextType<typeof ChartCanvasContext>;
+
+    public mo
