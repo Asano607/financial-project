@@ -25,4 +25,18 @@ interface GenericComponentProps {
     readonly clip?: boolean;
     readonly disablePan?: boolean;
     readonly drawOn: string[];
-    readonly edgeCli
+    readonly edgeClip?: boolean;
+    readonly enableDragOnHover?: boolean;
+    readonly interactiveCursorClass?: string;
+    readonly isHover?: (moreProps: any, e: React.MouseEvent) => boolean;
+    readonly onClick?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onClickWhenHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onClickOutside?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onPan?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onPanEnd?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDragStart?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDrag?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDoubleClick?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDoubleClickWhenHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onContextMenu?: (e: React.MouseEvent, morePro
