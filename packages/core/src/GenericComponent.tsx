@@ -89,4 +89,39 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
 
         const { generateSubscriptionId } = context;
 
-  
+        this.subscriberId = generateSubscriptionId();
+
+        this.state = {
+            updateCount: 0,
+        };
+    }
+
+    public updateMoreProps(moreProps: any) {
+        Object.keys(moreProps).forEach((key) => {
+            this.moreProps[key] = moreProps[key];
+        });
+    }
+
+    public shouldTypeProceed(type: string, moreProps: any) {
+        return true;
+    }
+
+    public preEvaluate(type: string, moreProps: any, e: any) {
+        /// empty
+    }
+
+    public listener = (type: string, moreProps: any, state: any, e: any) => {
+        if (moreProps !== undefined) {
+            this.updateMoreProps(moreProps);
+        }
+        this.evaluationInProgress = true;
+        this.evaluateType(type, e);
+        this.evaluationInProgress = false;
+    };
+
+    public evaluateType(type: string, e: any) {
+        // @ts-ignore
+        const newType = aliases[type] || type;
+        const proceed = this.props.drawOn.indexOf(newType) > -1;
+        if (!proceed) {
+        
