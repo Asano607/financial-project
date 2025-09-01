@@ -155,4 +155,30 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
                 }
                 break;
             }
-            case "mousedo
+            case "mousedown": {
+                if (this.props.onMouseDown) {
+                    this.props.onMouseDown(e, this.getMoreProps());
+                }
+                break;
+            }
+            case "click": {
+                const { onClick, onClickOutside, onClickWhenHover } = this.props;
+                const moreProps = this.getMoreProps();
+                if (moreProps.hovering && onClickWhenHover !== undefined) {
+                    onClickWhenHover(e, moreProps);
+                } else if (onClickOutside !== undefined) {
+                    onClickOutside(e, moreProps);
+                }
+
+                if (onClick !== undefined) {
+                    onClick(e, moreProps);
+                }
+                break;
+            }
+            case "mousemove": {
+                const prevHover = this.moreProps.hovering;
+                this.moreProps.hovering = this.isHover(e);
+
+                const { amIOnTop, setCursorClass } = this.context;
+
+                if 
