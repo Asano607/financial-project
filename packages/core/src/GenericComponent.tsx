@@ -181,4 +181,23 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
 
                 const { amIOnTop, setCursorClass } = this.context;
 
-                if 
+                if (
+                    this.moreProps.hovering &&
+                    !this.props.selected &&
+                    /* && !prevHover */
+                    amIOnTop(this.subscriberId) &&
+                    this.props.onHover !== undefined
+                ) {
+                    setCursorClass("react-financial-charts-pointer-cursor");
+                    this.iSetTheCursorClass = true;
+                } else if (this.moreProps.hovering && this.props.selected && amIOnTop(this.subscriberId)) {
+                    setCursorClass(this.props.interactiveCursorClass);
+                    this.iSetTheCursorClass = true;
+                } else if (prevHover && !this.moreProps.hovering && this.iSetTheCursorClass) {
+                    this.iSetTheCursorClass = false;
+                    setCursorClass(null);
+                }
+                const moreProps = this.getMoreProps();
+
+                if (this.moreProps.hovering && !prevHover) {
+                    if (this.props.on
