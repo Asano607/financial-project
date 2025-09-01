@@ -200,4 +200,32 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
                 const moreProps = this.getMoreProps();
 
                 if (this.moreProps.hovering && !prevHover) {
-                    if (this.props.on
+                    if (this.props.onHover) {
+                        this.props.onHover(e, moreProps);
+                    }
+                }
+                if (prevHover && !this.moreProps.hovering) {
+                    if (this.props.onUnHover) {
+                        this.props.onUnHover(e, moreProps);
+                    }
+                }
+
+                if (this.props.onMouseMove) {
+                    this.props.onMouseMove(e, moreProps);
+                }
+                break;
+            }
+            case "dblclick": {
+                const moreProps = this.getMoreProps();
+
+                if (this.props.onDoubleClick) {
+                    this.props.onDoubleClick(e, moreProps);
+                }
+                if (this.moreProps.hovering && this.props.onDoubleClickWhenHover) {
+                    this.props.onDoubleClickWhenHover(e, moreProps);
+                }
+                break;
+            }
+            case "pan": {
+                this.moreProps.hovering = false;
+      
