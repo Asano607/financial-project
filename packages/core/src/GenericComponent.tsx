@@ -316,4 +316,35 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
         const { clip, edgeClip } = this.props;
 
         subscribe(this.subscriberId, {
-           
+            chartId,
+            clip,
+            edgeClip,
+            listener: this.listener,
+            draw: this.draw,
+            getPanConditions: this.getPanConditions,
+        });
+
+        this.UNSAFE_componentWillReceiveProps(this.props, this.context);
+    }
+
+    public componentWillUnmount() {
+        const { unsubscribe } = this.context;
+        unsubscribe(this.subscriberId);
+        if (this.iSetTheCursorClass) {
+            const { setCursorClass } = this.context;
+            setCursorClass(null);
+        }
+    }
+
+    public componentDidMount() {
+        this.componentDidUpdate(this.props);
+    }
+
+    public componentDidUpdate(prevProps: GenericComponentProps) {
+        const { canvasDraw, selected, interactiveCursorClass } = this.props;
+
+        if (prevProps.selected !== selected) {
+            const { setCursorClass } = this.context;
+            if (selected && this.moreProps.hovering) {
+                this.iSetTheCursorClass = true;
+                set
