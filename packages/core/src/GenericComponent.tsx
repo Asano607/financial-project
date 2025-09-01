@@ -286,4 +286,34 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
     public getPanConditions() {
         const draggable =
             !!(this.props.selected && this.moreProps.hovering) ||
-            (this.pro
+            (this.props.enableDragOnHover && this.moreProps.hovering);
+
+        return {
+            draggable,
+            panEnabled: !this.props.disablePan,
+        };
+    }
+
+    public draw({ trigger, force = false }: { force: boolean; trigger: string }) {
+        const type = aliases[trigger] || trigger;
+        const proceed = this.props.drawOn.indexOf(type) > -1;
+
+        if (proceed || this.props.selected /* this is to draw as soon as you select */ || force) {
+            const { canvasDraw } = this.props;
+            if (canvasDraw === undefined) {
+                const { updateCount } = this.state;
+                this.setState({
+                    updateCount: updateCount + 1,
+                });
+            } else {
+                this.drawOnCanvas();
+            }
+        }
+    }
+
+    public UNSAFE_componentWillMount() {
+        const { subscribe, chartId } = this.context;
+        const { clip, edgeClip } = this.props;
+
+        subscribe(this.subscriberId, {
+           
