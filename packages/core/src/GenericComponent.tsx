@@ -378,4 +378,43 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
     }
 
     public getMoreProps() {
-        const { xScale, plotData, chartConfigs, m
+        const { xScale, plotData, chartConfigs, morePropsDecorator, xAccessor, displayXAccessor, width, height } =
+            this.context;
+
+        const { chartId, fullData } = this.context;
+
+        const moreProps = {
+            xScale,
+            plotData,
+            chartConfigs,
+            xAccessor,
+            displayXAccessor,
+            width,
+            height,
+            chartId,
+            fullData,
+            ...this.moreProps,
+        };
+
+        return (morePropsDecorator || identity)(moreProps);
+    }
+
+    public preCanvasDraw(ctx: CanvasRenderingContext2D, moreProps: any) {
+        // do nothing
+    }
+
+    public postCanvasDraw(ctx: CanvasRenderingContext2D, moreProps: any) {
+        // empty
+    }
+
+    public drawOnCanvas() {
+        const { canvasDraw, canvasToDraw } = this.props;
+        if (canvasDraw === undefined || canvasToDraw === undefined) {
+            return;
+        }
+
+        const { getCanvasContexts } = this.context;
+
+        const moreProps = this.getMoreProps();
+
+  
