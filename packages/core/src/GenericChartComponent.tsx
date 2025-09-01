@@ -69,4 +69,30 @@ export class GenericChartComponent extends GenericComponent {
             } = this.moreProps.chartConfig;
             if (isDefined(moreProps.mouseXY)) {
                 const {
-                    mous
+                    mouseXY: [x, y],
+                } = moreProps;
+                this.moreProps.mouseXY = [x - ox, y - oy];
+            }
+            if (isDefined(moreProps.startPos)) {
+                const {
+                    startPos: [x, y],
+                } = moreProps;
+                this.moreProps.startPos = [x - ox, y - oy];
+            }
+        }
+    }
+
+    public preEvaluate(/* type, moreProps */) {
+        ///
+    }
+
+    public shouldTypeProceed(type: string, moreProps: any) {
+        if ((type === "mousemove" || type === "click") && this.props.disablePan) {
+            return true;
+        }
+        if (ALWAYS_TRUE_TYPES.indexOf(type) === -1 && isDefined(moreProps) && isDefined(moreProps.currentCharts)) {
+            return moreProps.currentCharts.indexOf(this.context.chartId) > -1;
+        }
+        return true;
+    }
+}
