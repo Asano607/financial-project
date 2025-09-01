@@ -25,4 +25,29 @@ export const withDeviceRatio = () => {
 
                 const context: any = current.getContext("2d");
 
-                const { dev
+                const { devicePixelRatio } = window;
+
+                const backingStoreRatio =
+                    context.webkitBackingStorePixelRatio ??
+                    context.mozBackingStorePixelRatio ??
+                    context.msBackingStorePixelRatio ??
+                    context.oBackingStorePixelRatio ??
+                    context.backingStorePixelRatio ??
+                    1;
+
+                this.setState({
+                    ratio: devicePixelRatio / backingStoreRatio,
+                });
+            }
+
+            public render() {
+                const state = this.state;
+                if (state !== null) {
+                    return <OriginalComponent {...(this.props as TProps)} ratio={state.ratio} />;
+                }
+
+                return <canvas ref={this.ref} />;
+            }
+        };
+    };
+};
