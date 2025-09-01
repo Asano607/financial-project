@@ -417,4 +417,38 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
 
         const moreProps = this.getMoreProps();
 
-  
+        const contexts = getCanvasContexts!()!;
+
+        const ctx = canvasToDraw(contexts);
+        if (ctx !== undefined) {
+            this.preCanvasDraw(ctx, moreProps);
+            canvasDraw(ctx, moreProps);
+            this.postCanvasDraw(ctx, moreProps);
+        }
+    }
+
+    public render() {
+        const { canvasDraw, clip, svgDraw } = this.props;
+        if (canvasDraw !== undefined || svgDraw === undefined) {
+            return null;
+        }
+
+        const { chartId } = this.context;
+
+        const suffix = chartId !== undefined ? "-" + chartId : "";
+
+        const style = clip ? { clipPath: `url(#chart-area-clip${suffix})` } : undefined;
+
+        return <g style={style}>{svgDraw(this.getMoreProps())}</g>;
+    }
+}
+
+GenericComponent.contextType = ChartCanvasContext;
+
+export const getAxisCanvas = (contexts: ICanvasContexts) => {
+    return contexts.axes;
+};
+
+export const getMouseCanvas = (contexts: ICanvasContexts) => {
+    return contexts.mouseCoord;
+};
