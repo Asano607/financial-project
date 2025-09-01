@@ -124,4 +124,35 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
         const newType = aliases[type] || type;
         const proceed = this.props.drawOn.indexOf(newType) > -1;
         if (!proceed) {
-        
+            return;
+        }
+
+        this.preEvaluate(type, this.moreProps, e);
+
+        if (!this.shouldTypeProceed(type, this.moreProps)) {
+            return;
+        }
+
+        switch (type) {
+            case "zoom":
+            case "mouseenter":
+                // DO NOT DRAW FOR THESE EVENTS
+                break;
+            case "mouseleave": {
+                this.moreProps.hovering = false;
+
+                if (this.props.onUnHover) {
+                    this.props.onUnHover(e, this.getMoreProps());
+                }
+                break;
+            }
+            case "contextmenu": {
+                if (this.props.onContextMenu) {
+                    this.props.onContextMenu(e, this.getMoreProps());
+                }
+                if (this.moreProps.hovering && this.props.onContextMenuWhenHover) {
+                    this.props.onContextMenuWhenHover(e, this.getMoreProps());
+                }
+                break;
+            }
+            case "mousedo
