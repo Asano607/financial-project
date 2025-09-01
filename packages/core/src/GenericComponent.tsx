@@ -228,4 +228,29 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
             }
             case "pan": {
                 this.moreProps.hovering = false;
-      
+                if (this.props.onPan) {
+                    this.props.onPan(e, this.getMoreProps());
+                }
+                break;
+            }
+            case "panend": {
+                if (this.props.onPanEnd) {
+                    this.props.onPanEnd(e, this.getMoreProps());
+                }
+                break;
+            }
+            case "dragstart": {
+                if (this.getPanConditions().draggable) {
+                    const { amIOnTop } = this.context;
+                    if (amIOnTop(this.subscriberId)) {
+                        this.dragInProgress = true;
+                        if (this.props.onDragStart !== undefined) {
+                            this.props.onDragStart(e, this.getMoreProps());
+                        }
+                    }
+                }
+                break;
+            }
+            case "drag": {
+                if (this.dragInProgress && this.props.onDrag) {
+                    this.props.onDrag(e, this.
