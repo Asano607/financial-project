@@ -347,4 +347,35 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
             const { setCursorClass } = this.context;
             if (selected && this.moreProps.hovering) {
                 this.iSetTheCursorClass = true;
-                set
+                setCursorClass(interactiveCursorClass);
+            } else {
+                this.iSetTheCursorClass = false;
+                setCursorClass(null);
+            }
+        }
+        if (canvasDraw !== undefined && !this.evaluationInProgress) {
+            this.updateMoreProps(this.moreProps);
+            this.drawOnCanvas();
+        }
+    }
+
+    public UNSAFE_componentWillReceiveProps(nextProps: GenericComponentProps, nextContext: any) {
+        const { xScale, plotData, chartConfig, getMutableState } = nextContext;
+
+        this.moreProps = {
+            ...this.moreProps,
+            ...getMutableState(),
+            /*
+			^ this is so
+			mouseXY, currentCharts, currentItem are available to
+			newly created components like MouseHoverText which
+			is created right after a new interactive object is drawn
+			*/
+            xScale,
+            plotData,
+            chartConfig,
+        };
+    }
+
+    public getMoreProps() {
+        const { xScale, plotData, chartConfigs, m
