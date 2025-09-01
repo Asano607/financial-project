@@ -45,4 +45,28 @@ export class GenericChartComponent extends GenericComponent {
         if (clip) {
             ctx.beginPath();
             ctx.rect(-1, -1, width + 1, height + 1);
-            ctx.cl
+            ctx.clip();
+        }
+    }
+
+    public postCanvasDraw(ctx: CanvasRenderingContext2D, moreProps: any) {
+        super.postCanvasDraw(ctx, moreProps);
+        ctx.restore();
+    }
+
+    public updateMoreProps(moreProps: any) {
+        super.updateMoreProps(moreProps);
+        const { chartConfig: chartConfigList } = moreProps;
+
+        if (chartConfigList && Array.isArray(chartConfigList)) {
+            const { chartId } = this.context;
+            const chartConfig = chartConfigList.find((each) => each.id === chartId);
+            this.moreProps.chartConfig = chartConfig;
+        }
+        if (isDefined(this.moreProps.chartConfig)) {
+            const {
+                origin: [ox, oy],
+            } = this.moreProps.chartConfig;
+            if (isDefined(moreProps.mouseXY)) {
+                const {
+                    mous
