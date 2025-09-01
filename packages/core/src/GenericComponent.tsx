@@ -253,4 +253,37 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
             }
             case "drag": {
                 if (this.dragInProgress && this.props.onDrag) {
-                    this.props.onDrag(e, this.
+                    this.props.onDrag(e, this.getMoreProps());
+                }
+                break;
+            }
+            case "dragend": {
+                if (this.dragInProgress && this.props.onDragComplete) {
+                    this.props.onDragComplete(e, this.getMoreProps());
+                }
+                this.dragInProgress = false;
+                break;
+            }
+            case "dragcancel": {
+                if (this.dragInProgress || this.iSetTheCursorClass) {
+                    const { setCursorClass } = this.context;
+                    setCursorClass(null);
+                }
+                break;
+            }
+        }
+    }
+
+    public isHover(e: React.MouseEvent) {
+        const { isHover } = this.props;
+        if (isHover === undefined) {
+            return false;
+        }
+
+        return isHover(this.getMoreProps(), e);
+    }
+
+    public getPanConditions() {
+        const draggable =
+            !!(this.props.selected && this.moreProps.hovering) ||
+            (this.pro
