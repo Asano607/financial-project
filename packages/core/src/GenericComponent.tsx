@@ -66,4 +66,27 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
 
     public declare context: React.ContextType<typeof ChartCanvasContext>;
 
-    public mo
+    public moreProps: any = {};
+
+    private dragInProgress = false;
+    private evaluationInProgress = false;
+    private iSetTheCursorClass = false;
+    private readonly subscriberId: number;
+
+    public constructor(props: GenericComponentProps, context: any) {
+        super(props, context);
+        this.drawOnCanvas = this.drawOnCanvas.bind(this);
+        this.getMoreProps = this.getMoreProps.bind(this);
+        this.draw = this.draw.bind(this);
+        this.updateMoreProps = this.updateMoreProps.bind(this);
+        this.evaluateType = this.evaluateType.bind(this);
+        this.isHover = this.isHover.bind(this);
+        this.preCanvasDraw = this.preCanvasDraw.bind(this);
+        this.postCanvasDraw = this.postCanvasDraw.bind(this);
+        this.getPanConditions = this.getPanConditions.bind(this);
+        this.shouldTypeProceed = this.shouldTypeProceed.bind(this);
+        this.preEvaluate = this.preEvaluate.bind(this);
+
+        const { generateSubscriptionId } = context;
+
+  
