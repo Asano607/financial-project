@@ -18,4 +18,32 @@ export interface ChannelWithAreaProps {
     readonly onDrag?: (e: React.MouseEvent, moreProps: any) => void;
     readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
     readonly onHover?: (e: React.MouseEvent, moreProps: any) => void;
-    readonly onUn
+    readonly onUnHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly defaultClassName?: string;
+    readonly tolerance: number;
+    readonly selected: boolean;
+}
+
+export class ChannelWithArea extends React.Component<ChannelWithAreaProps> {
+    public static defaultProps = {
+        type: "LINE",
+        strokeWidth: 1,
+        tolerance: 4,
+        selected: false,
+    };
+
+    public render() {
+        const { selected, interactiveCursorClass } = this.props;
+        const { onDragStart, onDrag, onDragComplete, onHover, onUnHover } = this.props;
+
+        return (
+            <GenericChartComponent
+                isHover={this.isHover}
+                canvasToDraw={getMouseCanvas}
+                canvasDraw={this.drawOnCanvas}
+                interactiveCursorClass={interactiveCursorClass}
+                selected={selected}
+                onDragStart={onDragStart}
+                onDrag={onDrag}
+                onDragComplete={onDragComplete}
+                onHover={on
