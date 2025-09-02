@@ -21,4 +21,34 @@ export interface ClickableCircleProps {
 export class ClickableCircle extends React.Component<ClickableCircleProps> {
     public static defaultProps = {
         className: "react-financial-charts-interactive-line-edge",
-        show
+        show: false,
+    };
+
+    public render() {
+        const { interactiveCursorClass, onDragStart, onDrag, onDragComplete, show } = this.props;
+
+        if (!show) {
+            return null;
+        }
+
+        return (
+            <GenericChartComponent
+                interactiveCursorClass={interactiveCursorClass}
+                selected
+                isHover={this.isHover}
+                onDragStart={onDragStart}
+                onDrag={onDrag}
+                onDragComplete={onDragComplete}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                drawOn={["pan", "mousemove", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { strokeStyle, strokeWidth, fillStyle, r } = this.props;
+
+        ctx.lineWidth = strokeWidth;
+        ctx.fillStyle = fillStyle;
+  
