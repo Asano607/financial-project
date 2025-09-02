@@ -111,4 +111,45 @@ export class ChannelWithArea extends React.Component<ChannelWithAreaProps> {
                     type: "LINE",
                     mouseXY,
                     tolerance,
-          
+                    xScale,
+                    yScale,
+                });
+
+                const line2Hovering = isHovering({
+                    x1Value: line2.x1,
+                    y1Value: line2.y1,
+                    x2Value: line2.x2,
+                    y2Value: line2.y2,
+                    type: "LINE",
+                    mouseXY,
+                    tolerance,
+                    xScale,
+                    yScale,
+                });
+
+                return line1Hovering || line2Hovering;
+            }
+        }
+        return false;
+    };
+}
+
+function getLines(props: ChannelWithAreaProps, moreProps: any) {
+    const { startXY, endXY, dy, type } = props;
+    const { xScale } = moreProps;
+
+    if (isNotDefined(startXY) || isNotDefined(endXY)) {
+        return {};
+    }
+
+    const line1 = generateLine({
+        type,
+        start: startXY,
+        end: endXY,
+        xScale,
+        yScale: undefined,
+    });
+
+    const line2 = isDefined(dy)
+        ? {
+           
