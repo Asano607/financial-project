@@ -152,4 +152,48 @@ function getLines(props: ChannelWithAreaProps, moreProps: any) {
 
     const line2 = isDefined(dy)
         ? {
-           
+              ...line1,
+              y1: line1.y1 + dy,
+              y2: line1.y2 + dy,
+          }
+        : undefined;
+
+    return {
+        line1,
+        line2,
+    };
+}
+
+function helper(props: ChannelWithAreaProps, moreProps: any) {
+    const lines = getLines(props, moreProps);
+    const {
+        xScale,
+        chartConfig: { yScale },
+    } = moreProps;
+
+    const line1 =
+        lines.line1 !== undefined
+            ? {
+                  x1: xScale(lines.line1.x1),
+                  y1: yScale(lines.line1.y1),
+                  x2: xScale(lines.line1.x2),
+                  y2: yScale(lines.line1.y2),
+              }
+            : undefined;
+
+    const line2 =
+        lines.line2 !== undefined
+            ? {
+                  x1: line1!.x1,
+                  y1: yScale(lines.line2.y1),
+                  x2: line1!.x2,
+                  y2: yScale(lines.line2.y2),
+              }
+            : undefined;
+
+    return {
+        lines,
+        line1,
+        line2,
+    };
+}
