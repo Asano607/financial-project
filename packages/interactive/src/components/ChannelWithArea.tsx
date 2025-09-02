@@ -78,4 +78,37 @@ export class ChannelWithArea extends React.Component<ChannelWithAreaProps> {
 
                 ctx.fillStyle = fillStyle;
                 ctx.beginPath();
-       
+                ctx.moveTo(x1, y1);
+
+                ctx.lineTo(x2, y2);
+                ctx.lineTo(x2, line2Y2);
+                ctx.lineTo(x1, line2Y1);
+
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+    };
+
+    private readonly isHover = (moreProps: any) => {
+        const { tolerance, onHover } = this.props;
+
+        if (onHover !== undefined) {
+            const { line1, line2 } = helper(this.props, moreProps);
+
+            if (line1 !== undefined && line2 !== undefined) {
+                const {
+                    mouseXY,
+                    xScale,
+                    chartConfig: { yScale },
+                } = moreProps;
+
+                const line1Hovering = isHovering({
+                    x1Value: line1.x1,
+                    y1Value: line1.y1,
+                    x2Value: line1.x2,
+                    y2Value: line1.y2,
+                    type: "LINE",
+                    mouseXY,
+                    tolerance,
+          
