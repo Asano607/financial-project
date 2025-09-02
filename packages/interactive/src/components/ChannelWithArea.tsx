@@ -46,4 +46,36 @@ export class ChannelWithArea extends React.Component<ChannelWithAreaProps> {
                 onDragStart={onDragStart}
                 onDrag={onDrag}
                 onDragComplete={onDragComplete}
-                onHover={on
+                onHover={onHover}
+                onUnHover={onUnHover}
+                drawOn={["mousemove", "mouseleave", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { strokeStyle, strokeWidth, fillStyle } = this.props;
+        const { line1, line2 } = helper(this.props, moreProps);
+
+        if (line1 !== undefined) {
+            const { x1, y1, x2, y2 } = line1;
+
+            ctx.lineWidth = strokeWidth;
+            ctx.strokeStyle = strokeStyle;
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            if (line2 !== undefined) {
+                const { y1: line2Y1, y2: line2Y2 } = line2;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, line2Y1);
+                ctx.lineTo(x2, line2Y2);
+                ctx.stroke();
+
+                ctx.fillStyle = fillStyle;
+                ctx.beginPath();
+       
