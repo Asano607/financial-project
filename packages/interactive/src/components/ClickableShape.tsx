@@ -24,4 +24,36 @@ export interface ClickableShapeProps {
     readonly yValue: number;
 }
 
-export class ClickableShape ext
+export class ClickableShape extends React.Component<ClickableShapeProps> {
+    public static defaultProps = {
+        show: false,
+        strokeWidth: 1,
+    };
+
+    private closeIcon: any;
+
+    public render() {
+        const { interactiveCursorClass, onHover, onUnHover, onClick, show } = this.props;
+
+        if (!show) {
+            return null;
+        }
+
+        return (
+            <GenericChartComponent
+                interactiveCursorClass={interactiveCursorClass}
+                isHover={this.isHover}
+                onClickWhenHover={onClick}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+                onHover={onHover}
+                onUnHover={onUnHover}
+                drawOn={["pan", "mousemove", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { strokeStyle, strokeWidth, hovering, textBox } = this.props;
+
+  
