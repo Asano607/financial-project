@@ -80,4 +80,35 @@ export class ClickableShape extends React.Component<ClickableShapeProps> {
 
             const start1 = [x - halfWidth, y - halfWidth];
             const end1 = [x + halfWidth, y + halfWidth];
-            const start2 = [x - halfWidth, y + 
+            const start2 = [x - halfWidth, y + halfWidth];
+            const end2 = [x + halfWidth, y - halfWidth];
+
+            if (isHovering2(start1, end1, mouseXY, 3) || isHovering2(start2, end2, mouseXY, 3)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    private readonly helper = (props: ClickableShapeProps, moreProps: any, ctx: CanvasRenderingContext2D) => {
+        const { yValue, text, textBox } = props;
+        const { fontFamily, fontStyle, fontWeight, fontSize } = props;
+        ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
+
+        const {
+            chartConfig: { yScale },
+        } = moreProps;
+
+        const x =
+            textBox.left +
+            textBox.padding.left +
+            ctx.measureText(text).width +
+            textBox.padding.right +
+            textBox.closeIcon.padding.left +
+            textBox.closeIcon.width / 2;
+
+        const y = yScale(yValue);
+
+        return [x, y];
+    };
+}
