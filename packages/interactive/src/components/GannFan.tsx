@@ -18,4 +18,32 @@ export interface GannFanProps {
     readonly onHover?: (e: React.MouseEvent, moreProps: any) => void;
     readonly onUnHover?: (e: React.MouseEvent, moreProps: any) => void;
     readonly selected: boolean;
- 
+    readonly strokeStyle: string;
+    readonly strokeWidth: number;
+    readonly tolerance: number;
+}
+
+export class GannFan extends React.Component<GannFanProps> {
+    public static defaultProps = {
+        strokeWidth: 1,
+        tolerance: 4,
+        selected: false,
+    };
+
+    public render() {
+        const { selected, interactiveCursorClass } = this.props;
+        const { onDragStart, onDrag, onDragComplete, onHover, onUnHover } = this.props;
+
+        return (
+            <GenericChartComponent
+                isHover={this.isHover}
+                canvasToDraw={getMouseCanvas}
+                canvasDraw={this.drawOnCanvas}
+                interactiveCursorClass={interactiveCursorClass}
+                selected={selected}
+                onDragStart={onDragStart}
+                onDrag={onDrag}
+                onDragComplete={onDragComplete}
+                onHover={onHover}
+                onUnHover={onUnHover}
+                drawOn={["mo
