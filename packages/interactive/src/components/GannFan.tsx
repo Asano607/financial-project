@@ -138,4 +138,21 @@ export class GannFan extends React.Component<GannFanProps> {
         const [x1, y1] = startXY;
         const [x2, y2] = endXY;
 
-        con
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+
+        if (dx !== 0 && dy !== 0) {
+            const halfY = this.getLineCoordinates(startXY, x2, y1 + dy / 2, "2/1");
+            const oneThirdY = this.getLineCoordinates(startXY, x2, y1 + dy / 3, "3/1");
+            const oneFourthY = this.getLineCoordinates(startXY, x2, y1 + dy / 4, "4/1");
+            const oneEighthY = this.getLineCoordinates(startXY, x2, y1 + dy / 8, "8/1");
+            const halfX = this.getLineCoordinates(startXY, x1 + dx / 2, y2, "1/2");
+            const oneThirdX = this.getLineCoordinates(startXY, x1 + dx / 3, y2, "1/3");
+            const oneFourthX = this.getLineCoordinates(startXY, x1 + dx / 4, y2, "1/4");
+            const oneEighthX = this.getLineCoordinates(startXY, x1 + dx / 8, y2, "1/8");
+            const lines = [
+                oneEighthX,
+                oneFourthX,
+                oneThirdX,
+                halfX,
+                { start: startXY, end: endX
