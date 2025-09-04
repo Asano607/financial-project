@@ -46,4 +46,34 @@ export class GannFan extends React.Component<GannFanProps> {
                 onDragComplete={onDragComplete}
                 onHover={onHover}
                 onUnHover={onUnHover}
-                drawOn={["mo
+                drawOn={["mousemove", "mouseleave", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { strokeStyle, strokeWidth, fillStyle, fontFamily, fontSize, fontFill } = this.props;
+
+        const lines = this.helper(this.props, moreProps);
+
+        ctx.lineWidth = strokeWidth;
+        ctx.strokeStyle = strokeStyle;
+        ctx.font = `${fontSize}px ${fontFamily}`;
+        ctx.fillStyle = fontFill;
+
+        lines.forEach((line) => {
+            const { x1, y1, x2, y2, label } = line;
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.fillText(label.text, label.x, label.y);
+        });
+        const pairsOfLines = pairs(lines);
+
+        pairsOfLines.forEach(([line1, line2], idx) => {
+            ctx.fillStyle = fillStyle[idx];
+
+            ctx.beginPath();
