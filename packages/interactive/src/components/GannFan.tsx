@@ -77,3 +77,30 @@ export class GannFan extends React.Component<GannFanProps> {
             ctx.fillStyle = fillStyle[idx];
 
             ctx.beginPath();
+            ctx.moveTo(line1.x1, line1.y1);
+            ctx.lineTo(line1.x2, line1.y2);
+            ctx.lineTo(line2.x2, line2.y2);
+            ctx.closePath();
+            ctx.fill();
+        });
+    };
+
+    private readonly isHover = (moreProps: any) => {
+        const { tolerance, onHover } = this.props;
+        const { mouseXY } = moreProps;
+        const [mouseX, mouseY] = mouseXY;
+
+        let hovering = false;
+        if (isDefined(onHover)) {
+            const lines = this.helper(this.props, moreProps);
+
+            // tslint:disable-next-line: prefer-for-of
+            for (let i = 0; i < lines.length; i++) {
+                const line1 = lines[i];
+
+                const left = Math.min(line1.x1, line1.x2);
+                const right = Math.max(line1.x1, line1.x2);
+                const top = Math.min(line1.y1, line1.y2);
+                const bottom = Math.max(line1.y1, line1.y2);
+
+                const isWithinLineBounds = mouseX >=
