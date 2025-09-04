@@ -103,4 +103,39 @@ export class GannFan extends React.Component<GannFanProps> {
                 const top = Math.min(line1.y1, line1.y2);
                 const bottom = Math.max(line1.y1, line1.y2);
 
-                const isWithinLineBounds = mouseX >=
+                const isWithinLineBounds = mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom;
+
+                hovering =
+                    isWithinLineBounds && isHovering2([line1.x1, line1.y1], [line1.x2, line1.y2], mouseXY, tolerance);
+
+                if (hovering) {
+                    break;
+                }
+            }
+        }
+        return hovering;
+    };
+
+    private readonly getLineCoordinates = (start: number[], endX: number, endY: number, text: string) => {
+        const end = [endX, endY];
+        return {
+            start,
+            end,
+            text,
+        };
+    };
+
+    private readonly helper = (props: GannFanProps, moreProps: any) => {
+        const { startXY, endXY } = props;
+
+        const {
+            xScale,
+            chartConfig: { yScale },
+        } = moreProps;
+        if (isNotDefined(startXY) || isNotDefined(endXY)) {
+            return [];
+        }
+        const [x1, y1] = startXY;
+        const [x2, y2] = endXY;
+
+        con
