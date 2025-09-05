@@ -30,4 +30,41 @@ export class HoverTextNearMouse extends React.Component<HoverTextNearMouseProps,
         bgOpacity: 0.5,
     };
 
-    private reado
+    private readonly textNode = React.createRef<SVGTextElement>();
+
+    public constructor(props: HoverTextNearMouseProps) {
+        super(props);
+
+        this.state = {
+            textWidth: undefined,
+            textHeight: undefined,
+        };
+    }
+
+    public componentDidMount() {
+        this.updateTextSize();
+    }
+
+    public componentDidUpdate() {
+        this.updateTextSize();
+    }
+
+    public render() {
+        const { text } = this.props;
+        if (text) {
+            return <GenericChartComponent svgDraw={this.renderSVG} drawOn={["mousemove"]} />;
+        } else {
+            return null;
+        }
+    }
+
+    private readonly renderSVG = (moreProps: any) => {
+        const { fontFamily, fontSize, fill, bgFill, bgOpacity } = this.props;
+
+        const textMetaData = helper(
+            {
+                ...this.props,
+                bgWidth: this.getBgWidth(),
+                bgHeight: this.getBgHeight(),
+            },
+            
