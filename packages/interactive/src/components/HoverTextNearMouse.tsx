@@ -98,4 +98,33 @@ export class HoverTextNearMouse extends React.Component<HoverTextNearMouseProps,
         const { bgHeight } = this.props;
         const { textHeight } = this.state;
 
-        if (bgHeig
+        if (bgHeight !== "auto") {
+            return bgHeight;
+        } else if (textHeight !== undefined) {
+            return textHeight + PADDING;
+        } else {
+            return MIN_WIDTH;
+        }
+    };
+
+    private readonly getBgWidth = () => {
+        const { bgWidth } = this.props;
+        const { textWidth } = this.state;
+
+        if (bgWidth !== "auto") {
+            return bgWidth;
+        } else if (textWidth !== undefined) {
+            return textWidth + PADDING;
+        } else {
+            return MIN_WIDTH;
+        }
+    };
+
+    private readonly updateTextSize = () => {
+        const { bgWidth, bgHeight } = this.props;
+        if (bgWidth === "auto" || bgHeight === "auto") {
+            const textNode = this.textNode.current;
+            if (textNode !== null) {
+                const { width, height } = textNode.getBBox();
+                if (this.state.textWidth !== width || this.state.textHeight !== height) {
+                  
