@@ -155,4 +155,35 @@ export class GannFan extends React.Component<GannFanProps> {
                 oneFourthX,
                 oneThirdX,
                 halfX,
-                { start: startXY, end: endX
+                { start: startXY, end: endXY, text: "1/1" },
+                halfY,
+                oneThirdY,
+                oneFourthY,
+                oneEighthY,
+            ];
+            const lineCoods = lines.map((line) => {
+                // tslint:disable-next-line: no-shadowed-variable
+                const { x1, y1, x2, y2 } = generateLine({
+                    type: "RAY",
+                    start: line.start,
+                    end: line.end,
+                    xScale,
+                    yScale,
+                });
+                return {
+                    x1: xScale(x1),
+                    y1: yScale(y1),
+                    x2: xScale(x2),
+                    y2: yScale(y2),
+                    label: {
+                        x: xScale(line.end[0]),
+                        y: yScale(line.end[1]),
+                        text: line.text,
+                    },
+                };
+            });
+            return lineCoods;
+        }
+        return [];
+    };
+}
