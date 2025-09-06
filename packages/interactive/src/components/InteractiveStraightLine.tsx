@@ -24,4 +24,34 @@ export interface StraightLineProps {
     readonly onEdge2Drag?: any; // func
     readonly onDragStart?: (e: React.MouseEvent, moreProps: any) => void;
     readonly onDrag?: (e: React.MouseEvent, moreProps: any) => void;
-    readonly onDragComplete?: (e: React.MouseEve
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onUnHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly defaultClassName?: string;
+    readonly r?: number;
+    readonly edgeFill?: string;
+    readonly edgeStroke?: string;
+    readonly edgeStrokeWidth?: number;
+    readonly withEdge?: boolean;
+    readonly tolerance?: number;
+    readonly selected?: boolean;
+}
+
+export class InteractiveStraightLine extends React.Component<StraightLineProps> {
+    public static defaultProps = {
+        onEdge1Drag: noop,
+        onEdge2Drag: noop,
+        edgeStrokeWidth: 3,
+        edgeStroke: "#000000",
+        edgeFill: "#FFFFFF",
+        r: 10,
+        withEdge: false,
+        strokeWidth: 1,
+        strokeDasharray: "Solid",
+        children: noop,
+        tolerance: 7,
+        selected: false,
+    };
+
+    public render() {
+        const { selected, interactiveCursorClass } = th
