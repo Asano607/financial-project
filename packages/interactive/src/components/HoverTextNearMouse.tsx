@@ -127,4 +127,48 @@ export class HoverTextNearMouse extends React.Component<HoverTextNearMouseProps,
             if (textNode !== null) {
                 const { width, height } = textNode.getBBox();
                 if (this.state.textWidth !== width || this.state.textHeight !== height) {
-                  
+                    this.setState({
+                        textWidth: width,
+                        textHeight: height,
+                    });
+                }
+            }
+        }
+    };
+}
+
+function helper(props: any, moreProps: any) {
+    const { show, bgWidth, bgHeight } = props;
+
+    const {
+        mouseXY,
+        chartConfig: { height, width },
+        show: mouseInsideCanvas,
+    } = moreProps;
+
+    if (show && mouseInsideCanvas) {
+        const [x, y] = mouseXY;
+
+        const cx = x < width / 2 ? x + PADDING : x - bgWidth - PADDING;
+
+        const cy = y < height / 2 ? y + PADDING : y - bgHeight - PADDING;
+
+        const rect = {
+            x: cx,
+            y: cy,
+            width: bgWidth,
+            height: bgHeight,
+        };
+
+        const text = {
+            text: props.text,
+            x: cx + PADDING / 2,
+            y: cy + bgHeight / 2,
+        };
+
+        return {
+            rect,
+            text,
+        };
+    }
+}
