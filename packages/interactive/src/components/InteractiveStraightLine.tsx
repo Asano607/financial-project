@@ -81,4 +81,40 @@ export class InteractiveStraightLine extends React.Component<StraightLineProps> 
             const { x1Value, x2Value, y1Value, y2Value, type } = this.props;
             const { mouseXY, xScale } = moreProps;
             const {
- 
+                chartConfig: { yScale },
+            } = moreProps;
+
+            const hovering = isHovering({
+                x1Value,
+                y1Value,
+                x2Value,
+                y2Value,
+                mouseXY,
+                type,
+                tolerance,
+                xScale,
+                yScale,
+            });
+
+            return hovering;
+        }
+        return false;
+    };
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const {
+            strokeWidth = InteractiveStraightLine.defaultProps.strokeWidth,
+            strokeDasharray,
+            strokeStyle,
+        } = this.props;
+        const { x1, y1, x2, y2 } = helper(this.props, moreProps);
+
+        ctx.lineWidth = strokeWidth;
+        ctx.strokeStyle = strokeStyle;
+
+        const lineDash = getStrokeDasharrayCanvas(strokeDasharray);
+
+        ctx.setLineDash(lineDash);
+
+        ctx.beginPath();
+     
