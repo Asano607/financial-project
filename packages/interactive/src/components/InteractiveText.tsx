@@ -46,4 +46,32 @@ export class InteractiveText extends React.Component<InteractiveTextProps> {
     public render() {
         const { selected, interactiveCursorClass } = this.props;
         const { onHover, onUnHover } = this.props;
-        const { onDragStart, onDrag, onDragComplete } = 
+        const { onDragStart, onDrag, onDragComplete } = this.props;
+
+        return (
+            <GenericChartComponent
+                isHover={this.isHover}
+                canvasToDraw={getMouseCanvas}
+                canvasDraw={this.drawOnCanvas}
+                interactiveCursorClass={interactiveCursorClass}
+                selected={selected}
+                onDragStart={onDragStart}
+                onDrag={onDrag}
+                onDragComplete={onDragComplete}
+                onHover={onHover}
+                onUnHover={onUnHover}
+                drawOn={["mousemove", "mouseleave", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly isHover = (moreProps: any) => {
+        const { onHover } = this.props;
+
+        if (onHover !== undefined && this.textWidth !== undefined && !this.calculateTextWidth) {
+            const { rect } = this.helper(moreProps, this.textWidth);
+            const {
+                mouseXY: [x, y],
+            } = moreProps;
+
+            if (x >= rect.x && y >=
