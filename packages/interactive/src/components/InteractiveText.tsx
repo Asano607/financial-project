@@ -20,4 +20,30 @@ export interface InteractiveTextProps {
     readonly selected: boolean;
     readonly text: string;
     readonly textFill: string;
-  
+    readonly tolerance: number;
+}
+
+export class InteractiveText extends React.Component<InteractiveTextProps> {
+    public static defaultProps = {
+        type: "SD", // standard dev
+        fontWeight: "normal", // standard dev
+        tolerance: 4,
+        selected: false,
+    };
+
+    private calculateTextWidth = true;
+    private textWidth?: number;
+
+    public componentDidUpdate(previousProps: InteractiveTextProps) {
+        this.calculateTextWidth =
+            previousProps.text !== this.props.text ||
+            previousProps.fontStyle !== this.props.fontStyle ||
+            previousProps.fontWeight !== this.props.fontWeight ||
+            previousProps.fontSize !== this.props.fontSize ||
+            previousProps.fontFamily !== this.props.fontFamily;
+    }
+
+    public render() {
+        const { selected, interactiveCursorClass } = this.props;
+        const { onHover, onUnHover } = this.props;
+        const { onDragStart, onDrag, onDragComplete } = 
