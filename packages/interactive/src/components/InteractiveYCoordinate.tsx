@@ -23,4 +23,25 @@ export interface InteractiveYCoordinateProps {
     readonly textBox: {
         readonly closeIcon: any;
         readonly left: number;
- 
+        readonly height: number;
+        readonly padding: any;
+    };
+    readonly yValue: number;
+    readonly onDragStart?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDrag?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly onUnHover?: (e: React.MouseEvent, moreProps: any) => void;
+    readonly defaultClassName?: string;
+    readonly interactiveCursorClass?: string;
+    readonly tolerance: number;
+    readonly selected: boolean;
+    readonly hovering: boolean;
+}
+
+export class InteractiveYCoordinate extends React.Component<InteractiveYCoordinateProps> {
+    public static defaultProps = {
+        fontWeight: "normal", // standard dev
+        strokeWidth: 1,
+        tolerance: 4,
+    
