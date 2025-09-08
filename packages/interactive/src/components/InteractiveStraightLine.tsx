@@ -262,4 +262,56 @@ function getXLineCoordinates({ start, end, xScale, yScale, m, b }: any) {
             y2: yFinish,
         };
     }
-    const [x1, x2] = end[0] > start[0] ? [xBegin, xFinish] : [xFinish,
+    const [x1, x2] = end[0] > start[0] ? [xBegin, xFinish] : [xFinish, xBegin];
+
+    return {
+        x1,
+        y1: m * x1 + b,
+        x2,
+        y2: m * x2 + b,
+    };
+}
+
+function getRayCoordinates({ start, end, xScale, yScale, m, b }: any) {
+    const [xBegin, xFinish] = xScale.domain();
+    const [yBegin, yFinish] = yScale.domain();
+
+    const x1 = start[0];
+    if (end[0] === start[0]) {
+        return {
+            x1,
+            y1: start[1],
+            x2: x1,
+            y2: end[1] > start[1] ? yFinish : yBegin,
+        };
+    }
+
+    const x2 = end[0] > start[0] ? xFinish : xBegin;
+
+    return {
+        x1,
+        y1: m * x1 + b,
+        x2,
+        y2: m * x2 + b,
+    };
+}
+
+function getLineCoordinates({ start, end }: any) {
+    const [x1, y1] = start;
+    const [x2, y2] = end;
+    if (end[0] === start[0]) {
+        return {
+            x1,
+            y1: start[1],
+            x2: x1,
+            y2: end[1],
+        };
+    }
+
+    return {
+        x1,
+        y1,
+        x2,
+        y2,
+    };
+}
