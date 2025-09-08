@@ -74,4 +74,33 @@ export class InteractiveText extends React.Component<InteractiveTextProps> {
                 mouseXY: [x, y],
             } = moreProps;
 
-            if (x >= rect.x && y >=
+            if (x >= rect.x && y >= rect.y && x <= rect.x + rect.width && y <= rect.y + rect.height) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { bgFillStyle, bgStrokeWidth, bgStroke, textFill, fontFamily, fontSize, fontStyle, fontWeight, text } =
+            this.props;
+
+        if (this.calculateTextWidth) {
+            ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
+            const { width } = ctx.measureText(text);
+            this.textWidth = width;
+            this.calculateTextWidth = false;
+        }
+
+        const { selected } = this.props;
+
+        const { x, y, rect } = this.helper(moreProps, this.textWidth ?? 0);
+
+        ctx.fillStyle = bgFillStyle;
+
+        ctx.beginPath();
+        ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+
+        if (selected) {
+            ctx.strokeStyle = bgStroke;
+          
