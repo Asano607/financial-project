@@ -117,4 +117,35 @@ export class InteractiveStraightLine extends React.Component<StraightLineProps> 
         ctx.setLineDash(lineDash);
 
         ctx.beginPath();
-     
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    };
+}
+
+export function isHovering2(start: any, end: any, [mouseX, mouseY]: any, tolerance: any) {
+    const m = getSlope(start, end);
+
+    if (m !== undefined) {
+        const b = getYIntercept(m, end);
+        const y = m * mouseX + b;
+        return (
+            mouseY < y + tolerance &&
+            mouseY > y - tolerance &&
+            mouseX > Math.min(start[0], end[0]) - tolerance &&
+            mouseX < Math.max(start[0], end[0]) + tolerance
+        );
+    } else {
+        return (
+            mouseY >= Math.min(start[1], end[1]) &&
+            mouseY <= Math.max(start[1], end[1]) &&
+            mouseX < start[0] + tolerance &&
+            mouseX > start[0] - tolerance
+        );
+    }
+}
+
+export function isHovering({ x1Value, y1Value, x2Value, y2Value, mouseXY, type, tolerance, xScale, yScale }: any) {
+    const line = generateLine({
+        type,
+        star
