@@ -223,4 +223,43 @@ export function generateLine({ type, start, end, xScale, yScale }: any) {
     const b /* y intercept */ = getYIntercept(m, start);
 
     switch (type) {
-      
+        case "XLINE":
+            return getXLineCoordinates({
+                start,
+                end,
+                xScale,
+                yScale,
+                m,
+                b,
+            });
+        case "RAY":
+            return getRayCoordinates({
+                start,
+                end,
+                xScale,
+                yScale,
+                m,
+                b,
+            });
+        default:
+        case "LINE":
+            return getLineCoordinates({
+                start,
+                end,
+            });
+    }
+}
+
+function getXLineCoordinates({ start, end, xScale, yScale, m, b }: any) {
+    const [xBegin, xFinish] = xScale.domain();
+    const [yBegin, yFinish] = yScale.domain();
+
+    if (end[0] === start[0]) {
+        return {
+            x1: end[0],
+            y1: yBegin,
+            x2: end[0],
+            y2: yFinish,
+        };
+    }
+    const [x1, x2] = end[0] > start[0] ? [xBegin, xFinish] : [xFinish,
