@@ -103,4 +103,42 @@ export class InteractiveText extends React.Component<InteractiveTextProps> {
 
         if (selected) {
             ctx.strokeStyle = bgStroke;
-          
+            ctx.lineWidth = bgStrokeWidth;
+            ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
+        }
+
+        ctx.fillStyle = textFill;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
+
+        ctx.beginPath();
+        ctx.fillText(text, x, y);
+    };
+
+    private readonly helper = (moreProps: any, textWidth: number) => {
+        const { position, fontSize } = this.props;
+
+        const {
+            xScale,
+            chartConfig: { yScale },
+        } = moreProps;
+
+        const [xValue, yValue] = position;
+        const x = xScale(xValue);
+        const y = yScale(yValue);
+
+        const rect = {
+            x: x - textWidth / 2 - fontSize,
+            y: y - fontSize,
+            width: textWidth + fontSize * 2,
+            height: fontSize * 2,
+        };
+
+        return {
+            x,
+            y,
+            rect,
+        };
+    };
+}
