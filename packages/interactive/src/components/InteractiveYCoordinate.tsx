@@ -70,4 +70,40 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
                 onUnHover={onUnHover}
                 drawOn={["mousemove", "mouseleave", "pan", "drag"]}
             />
-     
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const {
+            bgFillStyle,
+            textFill,
+            fontFamily,
+            fontSize,
+            fontStyle,
+            fontWeight,
+            strokeStyle,
+            strokeWidth,
+            strokeDasharray,
+            text,
+            textBox,
+            edge,
+            selected,
+            hovering,
+        } = this.props;
+
+        const values = this.helper(moreProps);
+        if (values == null) {
+            return;
+        }
+
+        const { x1, x2, y, rect } = values;
+
+        ctx.strokeStyle = strokeStyle;
+
+        ctx.beginPath();
+        if (selected || hovering) {
+            ctx.lineWidth = strokeWidth + 1;
+        } else {
+            ctx.lineWidth = strokeWidth;
+        }
+        ctx.textBaseline = "middle";
