@@ -44,4 +44,30 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
         fontWeight: "normal", // standard dev
         strokeWidth: 1,
         tolerance: 4,
-    
+        selected: false,
+        hovering: false,
+    };
+
+    private width = 0;
+
+    public render() {
+        const { interactiveCursorClass } = this.props;
+        const { onHover, onUnHover } = this.props;
+        const { onDragStart, onDrag, onDragComplete } = this.props;
+
+        return (
+            <GenericChartComponent
+                clip={false}
+                isHover={this.isHover}
+                canvasToDraw={getMouseCanvas}
+                canvasDraw={this.drawOnCanvas}
+                interactiveCursorClass={interactiveCursorClass}
+                enableDragOnHover
+                onDragStart={onDragStart}
+                onDrag={onDrag}
+                onDragComplete={onDragComplete}
+                onHover={onHover}
+                onUnHover={onUnHover}
+                drawOn={["mousemove", "mouseleave", "pan", "drag"]}
+            />
+     
