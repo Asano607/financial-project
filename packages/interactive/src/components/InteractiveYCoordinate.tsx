@@ -107,3 +107,33 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
             ctx.lineWidth = strokeWidth;
         }
         ctx.textBaseline = "middle";
+        ctx.textAlign = "start";
+        ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
+
+        this.width =
+            textBox.padding.left +
+            ctx.measureText(text).width +
+            textBox.padding.right +
+            textBox.closeIcon.padding.left +
+            textBox.closeIcon.width +
+            textBox.closeIcon.padding.right;
+
+        ctx.setLineDash(getStrokeDasharrayCanvas(strokeDasharray));
+        ctx.moveTo(x1, y);
+        ctx.lineTo(rect.x, y);
+
+        ctx.moveTo(rect.x + this.width, y);
+        ctx.lineTo(x2, y);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = bgFillStyle;
+
+        ctx.fillRect(rect.x, rect.y, this.width, rect.height);
+        ctx.strokeRect(rect.x, rect.y, this.width, rect.height);
+
+        ctx.fillStyle = textFill;
+
+        ctx.beginPath();
+        ctx.fill
