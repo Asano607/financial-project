@@ -40,4 +40,31 @@ export class LinearRegressionChannelWithArea extends React.Component<LinearRegre
                 isHover={this.isHover}
                 canvasToDraw={getMouseCanvas}
                 canvasDraw={this.drawOnCanvas}
-                interactiveCursorClass={interac
+                interactiveCursorClass={interactiveCursorClass}
+                selected={selected}
+                onDragStart={onDragStart}
+                onDrag={onDrag}
+                onDragComplete={onDragComplete}
+                onHover={onHover}
+                onUnHover={onUnHover}
+                drawOn={["mousemove", "mouseleave", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { strokeStyle, strokeWidth, fillStyle } = this.props;
+        const { x1, y1, x2, y2, dy } = helper(this.props, moreProps);
+
+        ctx.lineWidth = strokeWidth;
+        ctx.strokeStyle = strokeStyle;
+        ctx.fillStyle = fillStyle;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1 - dy);
+        ctx.lineTo(x2, y2 - dy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2 + dy);
+        ctx.l
