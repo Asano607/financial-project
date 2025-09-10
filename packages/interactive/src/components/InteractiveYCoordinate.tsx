@@ -136,4 +136,35 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
         ctx.fillStyle = textFill;
 
         ctx.beginPath();
-        ctx.fill
+        ctx.fillText(text, rect.x + 10, y);
+        const newEdge = {
+            ...edge,
+            textFill,
+            fontFamily,
+            fontSize,
+        };
+
+        // @ts-ignore
+        const yValue = edge.displayFormat(this.props.yValue);
+        const yCoord = getYCoordinate(y, yValue, newEdge, moreProps);
+        drawOnCanvas(ctx, yCoord);
+    };
+
+    private readonly isHover = (moreProps: any) => {
+        const { onHover } = this.props;
+
+        if (onHover !== undefined) {
+            const values = this.helper(moreProps);
+            if (values == null) {
+                return false;
+            }
+
+            const { x1, x2, y, rect } = values;
+            const {
+                mouseXY: [mouseX, mouseY],
+            } = moreProps;
+
+            if (
+                mouseX >= rect.x &&
+                mouseX <= rect.x + this.width &&
+              
