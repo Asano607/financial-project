@@ -167,4 +167,39 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
             if (
                 mouseX >= rect.x &&
                 mouseX <= rect.x + this.width &&
-              
+                mouseY >= rect.y &&
+                mouseY <= rect.y + rect.height
+            ) {
+                return true;
+            }
+            if (x1 <= mouseX && x2 >= mouseX && Math.abs(mouseY - y) < 4) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    private readonly helper = (moreProps: any) => {
+        const { yValue, textBox } = this.props;
+
+        const {
+            chartConfig: { width, yScale, height },
+        } = moreProps;
+
+        const y = Math.round(yScale(yValue));
+
+        if (y >= 0 && y <= height) {
+            const rect = {
+                x: textBox.left,
+                y: y - textBox.height / 2,
+                height: textBox.height,
+            };
+            return {
+                x1: 0,
+                x2: width,
+                y,
+                rect,
+            };
+        }
+    };
+}
