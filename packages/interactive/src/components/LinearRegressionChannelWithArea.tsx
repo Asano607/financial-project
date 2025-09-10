@@ -67,4 +67,34 @@ export class LinearRegressionChannelWithArea extends React.Component<LinearRegre
 
         ctx.beginPath();
         ctx.moveTo(x2, y2 + dy);
-        ctx.l
+        ctx.lineTo(x1, y1 + dy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1 - dy);
+        ctx.lineTo(x2, y2 - dy);
+        ctx.lineTo(x2, y2 + dy);
+        ctx.lineTo(x1, y1 + dy);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+    };
+
+    private readonly isHover = (moreProps: any) => {
+        const { tolerance, onHover } = this.props;
+
+        if (onHover !== undefined) {
+            const { mouseXY } = moreProps;
+
+            const { x1, y1, x2, y2, dy } = helper(this.props, moreProps);
+            const yDiffs = [-dy, 0, dy];
+
+            const hovering = yDiffs.reduce(
+                (result, diff) => result || isHovering2([x1, y1 + diff], [x2, y2 + diff], mouseXY, tolerance),
+                false,
+            );
+            return hov
