@@ -97,4 +97,40 @@ export class LinearRegressionChannelWithArea extends React.Component<LinearRegre
                 (result, diff) => result || isHovering2([x1, y1 + diff], [x2, y2 + diff], mouseXY, tolerance),
                 false,
             );
-            return hov
+            return hovering;
+        }
+        return false;
+    };
+}
+
+export function edge1Provider(props: any) {
+    return function (moreProps: any) {
+        const { x1, y1 } = helper(props, moreProps);
+        return [x1, y1];
+    };
+}
+
+export function edge2Provider(props: any) {
+    return function (moreProps: any) {
+        const { x2, y2 } = helper(props, moreProps);
+        return [x2, y2];
+    };
+}
+
+function helper(props: any, moreProps: any) {
+    const { x1Value, x2Value, type } = props;
+
+    const {
+        xScale,
+        chartConfig: { yScale },
+        fullData,
+    } = moreProps;
+    const { xAccessor } = moreProps;
+
+    const { left } = getClosestItemIndexes(fullData, x1Value, xAccessor);
+    const { right } = getClosestItemIndexes(fullData, x2Value, xAccessor);
+
+    const startIndex = Math.min(left, right);
+    const endIndex = Math.max(left, right) + 1;
+
+    cons
