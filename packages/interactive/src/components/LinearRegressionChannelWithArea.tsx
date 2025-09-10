@@ -133,4 +133,37 @@ function helper(props: any, moreProps: any) {
     const startIndex = Math.min(left, right);
     const endIndex = Math.max(left, right) + 1;
 
-    cons
+    const array = fullData.slice(startIndex, endIndex);
+
+    const xs = array.map((d: any) => xAccessor(d).valueOf());
+    const ys = array.map((d: any) => d.close);
+    const n = array.length;
+
+    const xys = zip<number>(xs, ys).map((d) => {
+        return d[0] * d[1];
+    });
+    const xSquareds = xs.map((x: any) => Math.pow(x, 2));
+
+    const b = (n * sum(xys) - sum(xs) * sum(ys)) / (n * sum(xSquareds) - Math.pow(sum(xs), 2));
+    const a = (sum(ys) - b * sum(xs)) / n;
+
+    const newy1 = a + b * x1Value;
+    const newy2 = a + b * x2Value;
+
+    const x1 = xScale(x1Value);
+    const y1 = yScale(newy1);
+    const x2 = xScale(x2Value);
+    const y2 = yScale(newy2);
+
+    const stdDev = type === "SD" ? deviation<any>(array, (d) => d.close) : 0;
+
+    const dy = yScale(newy1 - stdDev!) - y1;
+
+    return {
+        x1,
+        y1,
+        x2,
+        y2,
+        dy,
+    };
+}
