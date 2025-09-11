@@ -76,4 +76,29 @@ export class MouseLocationIndicator extends React.Component<MouseLocationIndicat
                     ? getClosestValue(snapTo(currentItem), yScale.invert(mouseXY[1]))
                     : yScale.invert(mouseXY[1]);
 
-          
+            const x = xScale(xValue);
+            const y = yScale(yValue);
+
+            return { xValue, yValue, x, y };
+        }
+    };
+
+    private readonly handleClick = (e: React.MouseEvent, moreProps: any) => {
+        const pos = this.xy(e, moreProps);
+        if (pos !== undefined && isDefined(pos)) {
+            const { xValue, yValue, x, y } = pos;
+            this.mutableState = { x, y };
+            this.props.onClick(e, [xValue, yValue], moreProps);
+        }
+    };
+
+    private readonly handleMouseDown = (e: React.MouseEvent, moreProps: any) => {
+        const pos = this.xy(e, moreProps);
+        if (pos !== undefined && isDefined(pos)) {
+            const { xValue, yValue, x, y } = pos;
+            this.mutableState = { x, y };
+            this.props.onMouseDown(e, [xValue, yValue], moreProps);
+        }
+    };
+
+    private readonly handleMousePosChange = (e: React.MouseEvent, moreProp
