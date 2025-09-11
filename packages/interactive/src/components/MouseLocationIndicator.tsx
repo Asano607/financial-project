@@ -101,4 +101,28 @@ export class MouseLocationIndicator extends React.Component<MouseLocationIndicat
         }
     };
 
-    private readonly handleMousePosChange = (e: React.MouseEvent, moreProp
+    private readonly handleMousePosChange = (e: React.MouseEvent, moreProps: any) => {
+        if (!shallowEqual(moreProps.mousXY, moreProps.prevMouseXY)) {
+            const pos = this.xy(e, moreProps);
+            if (pos !== undefined && isDefined(pos)) {
+                const { xValue, yValue, x, y } = pos;
+                this.mutableState = { x, y };
+                this.props.onMouseMove(e, [xValue, yValue], moreProps);
+            }
+        }
+    };
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { enabled, r, stroke, strokeWidth } = this.props;
+        const { x, y } = this.mutableState;
+        const { show } = moreProps;
+        if (enabled && show && isDefined(x)) {
+            ctx.lineWidth = strokeWidth;
+            ctx.strokeStyle = stroke;
+            ctx.moveTo(x, y);
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, 2 * Math.PI, false);
+            ctx.stroke();
+        }
+    };
+}
