@@ -22,3 +22,33 @@ export interface MouseLocationIndicatorProps {
     readonly stroke: string;
     readonly strokeWidth: number;
     readonly opacity: number;
+    readonly disablePan: boolean;
+}
+
+export class MouseLocationIndicator extends React.Component<MouseLocationIndicatorProps> {
+    public static defaultProps = {
+        onMouseMove: noop,
+        onMouseDown: noop,
+        onClick: noop,
+        shouldDisableSnap: functor(false),
+        stroke: "#000000",
+        strokeWidth: 1,
+        opacity: 1,
+        disablePan: true,
+    };
+
+    private mutableState: any = {};
+
+    public render() {
+        const { enabled, disablePan } = this.props;
+
+        return (
+            <GenericChartComponent
+                onMouseDown={this.handleMouseDown}
+                onClick={this.handleClick}
+                onMouseMove={this.handleMousePosChange}
+                onPan={this.handleMousePosChange}
+                disablePan={enabled && disablePan}
+                canvasDraw={this.drawOnCanvas}
+                canvasToDraw={getMouseCanvas}
+       
