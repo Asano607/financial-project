@@ -51,4 +51,29 @@ export class MouseLocationIndicator extends React.Component<MouseLocationIndicat
                 disablePan={enabled && disablePan}
                 canvasDraw={this.drawOnCanvas}
                 canvasToDraw={getMouseCanvas}
-       
+                drawOn={["mousemove", "pan"]}
+            />
+        );
+    }
+
+    private readonly xy = (e: React.MouseEvent, moreProps: any) => {
+        const { xAccessor, plotData } = moreProps;
+        const {
+            mouseXY,
+            currentItem,
+            xScale,
+            chartConfig: { yScale },
+        } = moreProps;
+        const { enabled, snap, shouldDisableSnap, snapTo } = this.props;
+
+        if (enabled && isDefined(currentItem) && isDefined(e)) {
+            const xValue =
+                snap && !shouldDisableSnap(e)
+                    ? xAccessor(currentItem)
+                    : getXValue(xScale, xAccessor, mouseXY, plotData);
+            const yValue =
+                snap && snapTo !== undefined && !shouldDisableSnap(e)
+                    ? getClosestValue(snapTo(currentItem), yScale.invert(mouseXY[1]))
+                    : yScale.invert(mouseXY[1]);
+
+          
