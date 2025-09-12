@@ -21,4 +21,27 @@ export class Text extends React.Component<TextProps> {
         return (
             <GenericChartComponent
                 isHover={this.isHover}
-           
+                selected={selected}
+                canvasToDraw={getMouseCanvas}
+                canvasDraw={this.drawOnCanvas}
+                drawOn={["mousemove", "pan", "drag"]}
+            />
+        );
+    }
+
+    private readonly isHover = () => {
+        return false;
+    };
+
+    private readonly drawOnCanvas = (ctx: CanvasRenderingContext2D, moreProps: any) => {
+        const { xyProvider, fontFamily, fontSize, fillStyle, children } = this.props;
+
+        const [x, y] = xyProvider(moreProps);
+
+        ctx.font = `${fontSize}px ${fontFamily}`;
+        ctx.fillStyle = fillStyle;
+
+        ctx.beginPath();
+        ctx.fillText(children, x, y);
+    };
+}
