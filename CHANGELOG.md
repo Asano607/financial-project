@@ -19,4 +19,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   Fixed warning from React about using getSnapshotBeforeUpdate without componentDidUpdate ([5da4fd0](https://github.com/markmcdowell/react-financial-charts/commit/5da4fd0430a916233d3e561f05f99c70266dcfac))
 -   make `FibonacciRetracement` appearance prop type the same as `EachFibRetracementProps` ones ([28d324f](https://github.com/markmcdowell/react-financial-charts/commit/28d324f5f52baeb71481ccf59e1d6be0b8853c05))
 -   Resolved another circular dependency ([8ac704c](https://github.com/markmcdowell/react-financial-charts/commit/8ac704c8a557413933513a2b69ff608990f168ff))
--   **utils:** bump auto sizer to resolve react 18 is
+-   **utils:** bump auto sizer to resolve react 18 issues ([009d42e](https://github.com/markmcdowell/react-financial-charts/commit/009d42e67930ae80ef09b69fbdd5ae5e49b30035))
+
+-   feat!: removing type module from package config ([c6be298](https://github.com/markmcdowell/react-financial-charts/commit/c6be298ef6e556a30644fdcad4faaf3b77a25599))
+
+### Features
+
+-   add yAccessor to MouseCoordinateY coordinate ([b1ddee4](https://github.com/markmcdowell/react-financial-charts/commit/b1ddee496481b73eaa35c2936d84f17895c90234))
+-   Eliminated unsafe lifecycle methods, rewrote GenericComponent and GenericChartComponent ([7841001](https://github.com/markmcdowell/react-financial-charts/commit/7841001b3c88df621361f638411f359af9cbab92))
+-   Migrated to new React context API ([bec345b](https://github.com/markmcdowell/react-financial-charts/commit/bec345b62153ecdf5c01380a8e29ad7398daaafd))
+
+### BREAKING CHANGES
+
+-   no need for extensions in imports now
+
+## [1.3.2](https://github.com/markmcdowell/react-financial-charts/co
