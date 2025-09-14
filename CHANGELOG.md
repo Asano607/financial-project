@@ -63,4 +63,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **interactive:** correcting props on TrendLine ([9
+-   **interactive:** correcting props on TrendLine ([95cbb8e](https://github.com/markmcdowell/react-financial-charts/commit/95cbb8e1a2f075969815d7ecfaaa8f2251fd4f84))
+-   **stories:** adding showTicks={false} to XAxis in StockChart ([4966ea7](https://github.com/markmcdowell/react-financial-charts/commit/4966ea75b1eeee3d8f718d2c68a2f7186e210d6d)), closes [#509](https://github.com/markmcdowell/react-financial-charts/issues/509)
+
+## [1.2.1](https://github.com/markmcdowell/react-financial-charts/compare/v1.2.0...v1.2.1) (2021-04-27)
+
+### Bug Fixes
+
+-   **annotations:** fixing svg path annotation ([05cd1ec](https://github.com/markmcdowell/react-financial-charts/commit/05cd1ec00153add3d62ce3ce31bac1ddb78cb427)), closes [#496](https://github.com/markmcdowell/react-financial-charts/issues/496)
+
+# [1.2.0](https://github.com/markmcdowell/react-financial-charts/compare/v1.1.0...v1.2.0) (2021-04-26)
+
+### Features
+
+-   **series:** adding connectNulls to AreaSeries ([d800dc5](https://github.com/markmcdowell/react-finan
