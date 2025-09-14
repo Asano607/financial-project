@@ -43,4 +43,24 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   remove rounding of x-axis location ([64e893f](https://github.com/markmcdowell/react-financial-charts/commit/64e893fb3a2d1c2b3f430b90572784f5c8fe02fa))
 -   stop rounding offset ([7944b2d](https://github.com/markmcdowell/react-financial-charts/commit/7944b2d4dd66ccfda459011f33ba08c01db1b561))
 
-## [1.3.1](https://github.com/markmcdowell/react-financial-charts/c
+## [1.3.1](https://github.com/markmcdowell/react-financial-charts/compare/v1.3.0...v1.3.1) (2021-06-16)
+
+### Bug Fixes
+
+-   do not capture wheel when pan and zoom disabled ([357383b](https://github.com/markmcdowell/react-financial-charts/commit/357383bbb823122806f6d7ec398bd885365bd908))
+
+# [1.3.0](https://github.com/markmcdowell/react-financial-charts/compare/v1.2.2...v1.3.0) (2021-05-23)
+
+### Bug Fixes
+
+-   adding module to type property in package.json ([1359ac6](https://github.com/markmcdowell/react-financial-charts/commit/1359ac6e93d9638792c7bb478bba5fe1e5484a82)), closes [#520](https://github.com/markmcdowell/react-financial-charts/issues/520)
+
+### Features
+
+-   **series:** provide a fillStyle factory option for the AreaSeries ([b1249fa](https://github.com/markmcdowell/react-financial-charts/commit/b1249fabbd8b96f120901ba2454cdb569c38a314))
+
+## [1.2.2](https://github.com/markmcdowell/react-financial-charts/compare/v1.2.1...v1.2.2) (2021-04-30)
+
+### Bug Fixes
+
+-   **interactive:** correcting props on TrendLine ([9
