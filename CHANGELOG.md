@@ -92,4 +92,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **core:** bug with panning on mobiles ([db34691](https://github.com/markmcdowell/
+-   **core:** bug with panning on mobiles ([db34691](https://github.com/markmcdowell/react-financial-charts/commit/db34691d2bf8eb00277d6653034b3541bc75940d)), closes [#459](https://github.com/markmcdowell/react-financial-charts/issues/459)
+
+# [1.0.0](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.16...v1.0.0) (2020-12-30)
+
+### Bug Fixes
+
+-   indexAccessor(d) on discontinuousTimeScaleProvider ([48270a7](https://github.com/markmcdowell/react-financial-charts/commit/48270a7591e526d5315410ba90936a31866f2ecb))
+
+### Features
+
+-   **deps:** moving to d3 v6 ([8d371d2](https://github.com/markmcdowell/react-financial-charts/commit/8d371d240bc7ac3db3e2f0037b3c0807e05b4749))
+
+# [1.0.0-alpha.16](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.15...v1.0.0-alpha.16) (2020-09-04)
+
+### Bug Fixes
+
+-   **core:** removing colors ([ceb8217](https://github.com/markmcdowell/react-financial-charts/commit/ceb8217e9c8795787565c3baa1cedc3e693dfb4c))
+-   **series:** fixing AlternateDataSeries filtering ([65
