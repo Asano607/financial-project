@@ -199,4 +199,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   correcting prop types and docs ([198f0a5](https://github.com/markmcdowell/react-financial-charts/commit/198f0a54dae54075383c25dca67ff48d5e5a1b2a))
--   removing explict
+-   removing explict returns ([999b5ac](https://github.com/markmcdowell/react-financial-charts/commit/999b5acb8d1669406e3d8be813d831e20151c87f))
+-   **tooltip:** fixing group tooltip props ([ba43c36](https://github.com/markmcdowell/react-financial-charts/commit/ba43c369d9d73dceb70c05f1fce9bbb2c45044a1))
+
+### Features
+
+-   exporting props from components for docs ([fbdaea5](https://github.com/markmcdowell/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a6e1))
+
+# [1.0.0-alpha.7](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2020-07-26)
+
+### Bug Fixes
+
+-   updating prop types ([425b0b4](https://github.com/markmcdowell/react-financial-charts/commit/425b0b459de229770e7608aff4f397b9bb00de5e))
+
+# [1.0.0-alpha.6](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.5...v1.0.0-alpha.6) (2020-07-23)
+
+### Bug Fixes
+
+-   **tooltip:** removing generic from SingleValueTooltip ([8035b85](https://
