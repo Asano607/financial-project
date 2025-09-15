@@ -153,4 +153,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **core:** replaced onLoadMore with onLoadBefore & onLoadAfter ([4957c32](https://github.com/markmcdowell/react-financial-charts/commit/4957c32314db84131d3b34a8759dcc9ab28770c1))
 -   **indicator:** adding algorithm indicator ([206c6a2](https://github.com/markmcdowell/react-financial-charts/commit/206c6a23061deeddfdd740237ab76ba5abdbfe40))
--   **stories:** adding cus
+-   **stories:** adding custom timeFormat to scales stories ([c72b81c](https://github.com/markmcdowell/react-financial-charts/commit/c72b81c8ff4351de3a6ccb1d55c6b2c783cdd000))
+-   **stories:** adding scales examples ([5cbcd9d](https://github.com/markmcdowell/react-financial-charts/commit/5cbcd9dc8c7a1624ddd197daab28bb837c9ff698))
+
+# [1.0.0-alpha.12](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.11...v1.0.0-alpha.12) (2020-08-28)
+
+### Bug Fixes
+
+-   **interactive:** missing constructor to initialize state in HoverTextNearMouse ([27f410a](https://github.com/markmcdowell/react-financial-charts/commit/27f410a56a4ab87e758c55965ec162ce0066d509)), closes [#435](https://github.com/markmcdowell/react-financial-charts/issues/435)
+-   **series:** BarSeries should have opacity ([7d6e414](https://github.com/markmcdowell/react-financial-charts/commit/7d6e41441ff292a0a899cf4b84738b14c0b5aa24))
+
+# [1.0.0-alpha.11](https://github.com/markmcdowell/react-financial-ch
