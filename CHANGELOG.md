@@ -281,4 +281,19 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **charts:** adding showGridLines prop to axis ([2c0f7fe](https://github.com/markmcdowell/react-financial-charts/commit/2c0f7fe14b7afa95bdec4165443c3090db3d0c81))
 -   **charts:** default tooltip value can be changed ([f19ec61](https://github.com/markmcdowell/react-financial-charts/commit/f19ec6144024dd8660212d28758ec751e7f4b0f7))
--   **charts:** tweaking default mouse coordinate fill ([ead5c1a](https://github.com/markmcdowell/react-financial-charts/commit/ead5c1a7f85a2d11d10d12a5a45ff4b49d0dfb15)
+-   **charts:** tweaking default mouse coordinate fill ([ead5c1a](https://github.com/markmcdowell/react-financial-charts/commit/ead5c1a7f85a2d11d10d12a5a45ff4b49d0dfb15))
+
+## [0.4.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.4.0...v0.4.1) (2019-12-17)
+
+### Bug Fixes
+
+-   **charts:** getXTicks is incorrectly doing a greater than ([80e5739](https://github.com/markmcdowell/react-financial-charts/commit/80e5739f3c3c2aff1bfbe310e3f74c71f50a3058))
+-   **charts:** including src folder in the package for source maps ([632a699](https://github.com/markmcdowell/react-financial-charts/commit/632a699e003363df8737a7fa5214707b6a70cc24))
+
+# [0.4.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.3...v0.4.0) (2019-12-16)
+
+### Bug Fixes
+
+-   **charts:** edge coordinates can now use rectWidth ([5b0a20b](https://github.com/markmcdowell/react-financial-charts/commit/5b0a20b6858f2cbbc915c2980275cdb73f568556))
+-   **charts:** fixing coordinates component props ([1fca524](https://github.com/markmcdowell/react-financial-charts/commit/1fca5244173bea5438a19eac061df9e0505fe246))
+-   **charts:** modify
