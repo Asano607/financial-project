@@ -234,4 +234,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **utils:** @types/react-virtualized-auto-sizer is required as a dependency ([fa9e5ed](https://github.com/markmcdowell/react-financial-charts/commit/fa9e5ed801fa464d6efe283aaf4026272e71b352))
 
-# [1.0.0-alpha.3](https://github.
+# [1.0.0-alpha.3](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.2...v1.0.0-alpha.3) (2020-07-19)
+
+### Bug Fixes
+
+-   **utils:** re-exporting AutoSizerProps ([3615c6c](https://github.com/markmcdowell/react-financial-charts/commit/3615c6c26892c1692a8b517e321287a6d2b246a5))
+
+# [1.0.0-alpha.2](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.1...v1.0.0-alpha.2) (2020-07-15)
+
+**Note:** Version bump only for package root
+
+# [1.0.0-alpha.1](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.0...v1.0.0-alpha.1) (2020-07-10)
+
+### Bug Fixes
+
+-   correcting casing of StockChart.tsx ([0e1b11d](https://github.com/markmcdowell/react-financial-charts/commit/0e1b11d973be5fd0f028fc399cdef95b7c195108))
+-   **core:** CanvasContainer is now a PureComponent ([ec4c43e](https://github.com/markmcdowell/react-financial-charts/commit/ec4c43e2a15dbf50d60d9547633c4dab44398fe5))
+-   **core:** fixing issues with empty data sets ([23
