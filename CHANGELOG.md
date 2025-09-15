@@ -296,4 +296,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **charts:** edge coordinates can now use rectWidth ([5b0a20b](https://github.com/markmcdowell/react-financial-charts/commit/5b0a20b6858f2cbbc915c2980275cdb73f568556))
 -   **charts:** fixing coordinates component props ([1fca524](https://github.com/markmcdowell/react-financial-charts/commit/1fca5244173bea5438a19eac061df9e0505fe246))
--   **charts:** modify
+-   **charts:** modifying axis ticks based on height and width ([94efee1](https://github.com/markmcdowell/react-financial-charts/commit/94efee14467d663caf2f04eddeb52e0cae2701d7))
+
+### Features
+
+-   **charts:** updated zoom buttons styling ([d3c1bbb](https://github.com/markmcdowell/react-financial-charts/commit/d3c1bbb9eea624aead45684ca2cbbfca0cccdb5f))
+
+## [0.3.3](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.2...v0.3.3) (2019-11-27)
+
+### Bug Fixes
+
+-   **charts:** updating default time formats ([6670952](https://github.com/markmcdowell/react-financial-charts/commit/667095253dda726de9de0d93fc71ea830fcecab6))
+
+## [0.3.2](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.1...v0.3.2) (2019-11-21)
+
+### Bug Fixes
+
+-   **docs:** fixing version of find-cache-dir due to breaking change ([ade1051](https://github.com/markmcdowell/react-financial-charts/commit/ade10519c7c10d42e79f3bf744a276ac596c1da8))
+-   **docs:** the package-lock.json is inco
