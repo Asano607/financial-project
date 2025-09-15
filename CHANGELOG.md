@@ -267,4 +267,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### BREAKING CHANGES
 
--   first stage
+-   first stage of refactor breaking the code down.
+
+## [0.5.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.5.0...v0.5.1) (2020-01-08)
+
+### Bug Fixes
+
+-   **charts:** fixing gridlines when the axis is on the left or top ([61d5e7b](https://github.com/markmcdowell/react-financial-charts/commit/61d5e7b0225bb8c317cf04484f9a279341eb1791))
+
+# [0.5.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.4.1...v0.5.0) (2020-01-07)
+
+### Features
+
+-   **charts:** adding showGridLines prop to axis ([2c0f7fe](https://github.com/markmcdowell/react-financial-charts/commit/2c0f7fe14b7afa95bdec4165443c3090db3d0c81))
+-   **charts:** default tooltip value can be changed ([f19ec61](https://github.com/markmcdowell/react-financial-charts/commit/f19ec6144024dd8660212d28758ec751e7f4b0f7))
+-   **charts:** tweaking default mouse coordinate fill ([ead5c1a](https://github.com/markmcdowell/react-financial-charts/commit/ead5c1a7f85a2d11d10d12a5a45ff4b49d0dfb15)
