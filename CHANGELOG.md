@@ -163,4 +163,16 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   **interactive:** missing constructor to initialize state in HoverTextNearMouse ([27f410a](https://github.com/markmcdowell/react-financial-charts/commit/27f410a56a4ab87e758c55965ec162ce0066d509)), closes [#435](https://github.com/markmcdowell/react-financial-charts/issues/435)
 -   **series:** BarSeries should have opacity ([7d6e414](https://github.com/markmcdowell/react-financial-charts/commit/7d6e41441ff292a0a899cf4b84738b14c0b5aa24))
 
-# [1.0.0-alpha.11](https://github.com/markmcdowell/react-financial-ch
+# [1.0.0-alpha.11](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.10...v1.0.0-alpha.11) (2020-08-28)
+
+### Bug Fixes
+
+-   **coordinates:** EdgeIndicator yAccessor should allow undefined ([d0896e9](https://github.com/markmcdowell/react-financial-charts/commit/d0896e9a0e0c7de50c63a2995e8635bb8496a71a))
+
+# [1.0.0-alpha.10](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2020-08-28)
+
+### Bug Fixes
+
+-   **core:** children can be undefined or null ([17aa844](https://github.com/markmcdowell/react-financial-charts/commit/17aa844d19d87caf8b763cb07d3ea6ddc7c05d9c))
+-   **core:** using type guard to check type of canvas children ([829ccfa](https://github.com/markmcdowell/react-financial-charts/commit/829ccfacd11da678a5920c37309fc991130b19ea)), closes [#417](https://github.com/markmcdowell/react-financial-charts/issues/417)
+-   **stories:** tts should be date ([4c703bd](https://github.com/markmcdowell/react-financial-charts/commit/4c703bd66c9b6ccaa475f5f6
