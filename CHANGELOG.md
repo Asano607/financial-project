@@ -216,4 +216,22 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **tooltip:** removing generic from SingleValueTooltip ([8035b85](https://
+-   **tooltip:** removing generic from SingleValueTooltip ([8035b85](https://github.com/markmcdowell/react-financial-charts/commit/8035b85c5df72f6076b778fb2c3bbef6f3d1d7a6))
+
+# [1.0.0-alpha.5](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.4...v1.0.0-alpha.5) (2020-07-23)
+
+### Bug Fixes
+
+-   **tooltip:** removing unknown from SingleValueTooltip ([1d6796c](https://github.com/markmcdowell/react-financial-charts/commit/1d6796c96a30f2e127847fb46dae0928a53d74a4))
+
+### Features
+
+-   **tooltip:** adding change to ohlc tooltip ([bc38b73](https://github.com/markmcdowell/react-financial-charts/commit/bc38b7387270837276739ba1e77832053ddf8769))
+
+# [1.0.0-alpha.4](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.3...v1.0.0-alpha.4) (2020-07-19)
+
+### Bug Fixes
+
+-   **utils:** @types/react-virtualized-auto-sizer is required as a dependency ([fa9e5ed](https://github.com/markmcdowell/react-financial-charts/commit/fa9e5ed801fa464d6efe283aaf4026272e71b352))
+
+# [1.0.0-alpha.3](https://github.
