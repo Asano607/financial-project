@@ -386,4 +386,25 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   ChartCanvas type is now optional ([22365a2](https://github.com/markmcdowell/react-financial-charts/commit/22365a2))
--   correcting and adding types to props ([aa98bd3](https://github.com/markmcdowell/react-financial-charts/comm
+-   correcting and adding types to props ([aa98bd3](https://github.com/markmcdowell/react-financial-charts/commit/aa98bd3))
+
+## [0.1.2](https://github.com/markmcdowell/react-financial-charts/compare/v0.1.1...v0.1.2) (2019-09-10)
+
+### Bug Fixes
+
+-   interfaces from withDeviceRatio need to be public ([6850ab1](https://github.com/markmcdowell/react-financial-charts/commit/6850ab1))
+
+## [0.1.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.1.0...v0.1.1) (2019-09-09)
+
+### Bug Fixes
+
+-   adding missing readme from package ([1f38c35](https://github.com/markmcdowell/react-financial-charts/commit/1f38c35))
+-   specifing release branch as master ([acd2982](https://github.com/markmcdowell/react-financial-charts/commit/acd2982))
+
+# 0.1.0 (2019-09-08)
+
+### Bug Fixes
+
+-   correcting color rendering for SAR svg ([660b9f4](https://github.com/markmcdowell/react-financial-charts/commit/660b9f4))
+-   correcting sliding window implmentation ([abcd953](https://github.com/markmcdowell/react-financial-charts/commit/abcd953))
+-   disabling passive scrolling for mou
