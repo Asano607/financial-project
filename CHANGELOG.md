@@ -360,4 +360,16 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **axis:** only allow 
+-   **axis:** only allow zoom if the ticks are showing ([fb96940](https://github.com/markmcdowell/react-financial-charts/commit/fb96940))
+
+### Features
+
+-   **elder-ray:** allowing stroke dash to be set on the zero line ([71e9a9b](https://github.com/markmcdowell/react-financial-charts/commit/71e9a9b))
+
+## [0.1.5](https://github.com/markmcdowell/react-financial-charts/compare/v0.1.4...v0.1.5) (2019-09-11)
+
+### Bug Fixes
+
+-   **axis:** adding strokeOpacity and missing props ([7870a36](https://github.com/markmcdowell/react-financial-charts/commit/7870a36)), closes [#29](https://github.com/markmcdowell/react-financial-charts/issues/29)
+-   **axis:** axisAt and orient now have defaults ([509fab1](https://github.com/markmcdowell/react-financial-charts/commit/509fab1)), closes [#31](https://github.com/markmcdowell/react-financial-charts/issues/31)
+-   **colors:** alpha channel is now used if rgba is used ([0c3e2d5](https://github.com/markmcdowell/react-financial-charts/commit/0c3e2d5
