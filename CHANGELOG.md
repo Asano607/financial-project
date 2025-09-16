@@ -313,4 +313,16 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   **docs:** fixing version of find-cache-dir due to breaking change ([ade1051](https://github.com/markmcdowell/react-financial-charts/commit/ade10519c7c10d42e79f3bf744a276ac596c1da8))
--   **docs:** the package-lock.json is inco
+-   **docs:** the package-lock.json is incorrect ([3759cc6](https://github.com/markmcdowell/react-financial-charts/commit/3759cc643b0902e20a201091b5b5a8fdd1b456d8)), closes [#131](https://github.com/markmcdowell/react-financial-charts/issues/131)
+
+## [0.3.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.0...v0.3.1) (2019-10-14)
+
+### Bug Fixes
+
+-   lineDash was incorrect for canvas when set to None ([5ff3134](https://github.com/markmcdowell/react-financial-charts/commit/5ff3134))
+-   **charts:** reversing scroll direction on touch devices and trackpads ([e12ce7c](https://github.com/markmcdowell/react-financial-charts/commit/e12ce7c)), closes [#57](https://github.com/markmcdowell/react-financial-charts/issues/57)
+-   **coordinates:** edge coordinates now go right up to the axis ([ba44493](https://github.com/markmcdowell/react-financial-charts/commit/ba44493))
+
+# [0.3.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.2.3...v0.3.0) (2019-10-04)
+
+### Bug Fixe
