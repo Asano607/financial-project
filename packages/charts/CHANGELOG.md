@@ -95,4 +95,24 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 # [1.0.0-alpha.7](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2020-07-26)
 
-**Note:** Version bump only for package react-
+**Note:** Version bump only for package react-financial-charts
+
+# [1.0.0-alpha.6](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.5...v1.0.0-alpha.6) (2020-07-23)
+
+**Note:** Version bump only for package react-financial-charts
+
+# [1.0.0-alpha.5](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.4...v1.0.0-alpha.5) (2020-07-23)
+
+**Note:** Version bump only for package react-financial-charts
+
+# [1.0.0-alpha.4](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.3...v1.0.0-alpha.4) (2020-07-19)
+
+**Note:** Version bump only for package react-financial-charts
+
+# [1.0.0-alpha.3](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.2...v1.0.0-alpha.3) (2020-07-19)
+
+**Note:** Version bump only for package react-financial-charts
+
+# [1.0.0-alpha.2](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.1...v1.0.0-alpha.2) (2020-07-15)
+
+**Note:** Ver
