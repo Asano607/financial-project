@@ -194,4 +194,19 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **interaction:** correcting scroll behavior when interaction is disabled ([1e32380](
+-   **interaction:** correcting scroll behavior when interaction is disabled ([1e32380](https://github.com/reactivemarkets/react-financial-charts/commit/1e32380))
+
+## [0.2.2](https://github.com/reactivemarkets/react-financial-charts/compare/v0.2.1...v0.2.2) (2019-09-19)
+
+### Bug Fixes
+
+-   **ohlc:** Add option to display the last item as default ([c23b676](https://github.com/reactivemarkets/react-financial-charts/commit/c23b676))
+-   **props:** correcting more props ([4942299](https://github.com/reactivemarkets/react-financial-charts/commit/4942299))
+-   **props:** correcting more props ([f22fb3c](https://github.com/reactivemarkets/react-financial-charts/commit/f22fb3c))
+
+## [0.2.1](https://github.com/reactivemarkets/react-financial-charts/compare/v0.2.0...v0.2.1) (2019-09-14)
+
+### Bug Fixes
+
+-   **bollinger:** correcting props ([91d7f60](https://github.com/reactivemarkets/react-financial-charts/commit/91d7f60))
+-   **ohlc:** correcting props ([86bb4b2](https://github.com/reactivemarkets/react-financial-charts/comm
