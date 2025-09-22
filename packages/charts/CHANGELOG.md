@@ -209,4 +209,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   **bollinger:** correcting props ([91d7f60](https://github.com/reactivemarkets/react-financial-charts/commit/91d7f60))
--   **ohlc:** correcting props ([86bb4b2](https://github.com/reactivemarkets/react-financial-charts/comm
+-   **ohlc:** correcting props ([86bb4b2](https://github.com/reactivemarkets/react-financial-charts/commit/86bb4b2))
+
+# [0.2.0](https://github.com/reactivemarkets/react-financial-charts/compare/v0.1.5...v0.2.0) (2019-09-12)
+
+### Bug Fixes
+
+-   **axis:** only allow zoom if the ticks are showing ([fb96940](https://github.com/reactivemarkets/react-financial-charts/commit/fb96940))
+
+### Features
+
+-   **elder-ray:** allowing stroke dash to be set on the zero line ([71e9a9b](https://github.com/reactivemarkets/react-financial-charts/commit/71e9a9b))
+
+## [0.1.5](https://github.com/reactivemarkets/react-financial-charts/compare/v0.1.4...v0.1.5) (2019-09-11)
+
+### Bug Fixes
+
+-   **axis:** adding strokeOpacity and missing props ([7870a36](https://github.com/reactivemarkets/react-financial-charts/commit/7870a36)), closes [#29](https://github.com/reactivemarkets/react-financial-charts/issues/29)
+-   **axis:** axisAt and orient now have defaults ([509fab1](https://github.com/reactivemarkets/react-financial-charts/commit/509fab1)), closes [#31](
