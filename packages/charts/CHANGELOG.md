@@ -226,4 +226,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   **axis:** adding strokeOpacity and missing props ([7870a36](https://github.com/reactivemarkets/react-financial-charts/commit/7870a36)), closes [#29](https://github.com/reactivemarkets/react-financial-charts/issues/29)
--   **axis:** axisAt and orient now have defaults ([509fab1](https://github.com/reactivemarkets/react-financial-charts/commit/509fab1)), closes [#31](
+-   **axis:** axisAt and orient now have defaults ([509fab1](https://github.com/reactivemarkets/react-financial-charts/commit/509fab1)), closes [#31](https://github.com/reactivemarkets/react-financial-charts/issues/31)
+-   **colors:** alpha channel is now used if rgba is used ([0c3e2d5](https://github.com/reactivemarkets/react-financial-charts/commit/0c3e2d5)), closes [#27](https://github.com/reactivemarkets/react-financial-charts/issues/27)
+-   **coordinates:** updating default fill to [#37474](https://github.com/reactivemarkets/react-financial-charts/issues/37474)F ([7b8362a](https://github.com/reactivemarkets/react-financial-charts/commit/7b8362a)), closes [#30](https://github.com/reactivemarkets/react-financial-charts/issues/30)
+
+## [0.1.4](https://github.com/reactivemarkets/react-financial-charts/compare/v0.1.3...v0.1.4) (2019-09-10)
+
+### Bug Fixes
+
+-   correcting types from ChartCanvas ([a99551f](https://github.com/reactivemarkets/react-financial-charts/commit/a99551f))
+
+## [0.1.3](https://github.com/reactivemarkets/react-financial-charts/compare/v0.1.2...v0.1.3) (2019-
