@@ -135,4 +135,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **charts:** fixing gridlines when the axis is on the left or top ([61d5e7b](https://github.com/reactivemarkets/react-financial-charts/commit/61d5e7b0225bb8c317cf04484f9a279341eb1791))
 
-# [0.5.0](https://github
+# [0.5.0](https://github.com/reactivemarkets/react-financial-charts/compare/v0.4.1...v0.5.0) (2020-01-07)
+
+### Features
+
+-   **charts:** adding showGridLines prop to axis ([2c0f7fe](https://github.com/reactivemarkets/react-financial-charts/commit/2c0f7fe14b7afa95bdec4165443c3090db3d0c81))
+-   **charts:** default tooltip value can be changed ([f19ec61](https://github.com/reactivemarkets/react-financial-charts/commit/f19ec6144024dd8660212d28758ec751e7f4b0f7))
+-   **charts:** tweaking default mouse coordinate fill ([ead5c1a](https://github.com/reactivemarkets/react-financial-charts/commit/ead5c1a7f85a2d11d10d12a5a45ff4b49d0dfb15))
+
+## [0.4.1](https://github.com/reactivemarkets/react-financial-charts/compare/v0.4.0...v0.4.1) (2019-12-17)
+
+### Bug Fixes
+
+-   **charts:** getXTicks is incorrectly doing a greater than ([80e5739](https://github.com/reactivemarkets/react-financial-charts/commit/80e5739f3c3c2aff1bfbe310e3f74c71f50a3058))
+-   **charts:** including
