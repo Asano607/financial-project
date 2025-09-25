@@ -50,4 +50,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **core:** removing colors ([ceb8217](https://github.com/reactivemar
+-   **core:** removing colors ([ceb8217](https://github.com/reactivemarkets/react-financial-charts/commit/ceb8217e9c8795787565c3baa1cedc3e693dfb4c))
+
+# [1.0.0-alpha.15](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.14...v1.0.0-alpha.15) (2020-09-03)
+
+### Bug Fixes
+
+-   **coordinates:** adding half a pixel for alignment on crosshair ([d760ae4](https://github.com/reactivemarkets/react-financial-charts/commit/d760ae4470d2883a6f5d5049505664ad8debb849))
+
+# [1.0.0-alpha.14](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.13...v1.0.0-alpha.14) (2020-09-02)
+
+**Note:** Version bump only for package @react-financial-charts/coordinates
+
+# [1.0.0-alpha.13](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.12...v1.0.0-alpha.13) (2020-09-01)
+
+### Bug Fixes
+
+-   removing canvas gradients ([2205163](https://github.com/reactivemarkets/react-financial-charts/comm
