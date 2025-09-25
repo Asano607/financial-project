@@ -66,4 +66,22 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   removing canvas gradients ([2205163](https://github.com/reactivemarkets/react-financial-charts/comm
+-   removing canvas gradients ([2205163](https://github.com/reactivemarkets/react-financial-charts/commit/220516356300c6c1c8528de3ca43e7ddaf8e5e66))
+
+# [1.0.0-alpha.11](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.10...v1.0.0-alpha.11) (2020-08-28)
+
+### Bug Fixes
+
+-   **coordinates:** EdgeIndicator yAccessor should allow undefined ([d0896e9](https://github.com/reactivemarkets/react-financial-charts/commit/d0896e9a0e0c7de50c63a2995e8635bb8496a71a))
+
+# [1.0.0-alpha.10](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2020-08-28)
+
+### Bug Fixes
+
+-   correcting more props ([2b3c1e0](https://github.com/reactivemarkets/react-financial-charts/commit/2b3c1e093b12131b7a4bc1ed12fd8ea4c541ac4b))
+
+# [1.0.0-alpha.9](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.8...v1.0.0-alpha.9) (2020-08-24)
+
+### Bug Fixes
+
+-   adding more prop types ([c3985d5](https://github.co
