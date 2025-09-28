@@ -83,4 +83,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   removing canvas gradients ([2205163](https://github.com/reactivemarkets/react-financial-charts/commit/220516356300c6c1c8528de3ca43e7ddaf8e5e66))
 -   **core:** displayXAccessor is optional ([d6a5dda](https://github.com/reactivemarkets/react-financial-charts/commit/d6a5dda949c5178a8213cabda23d1178d4ea155a))
 
-### Feat
+### Features
+
+-   **core:** replaced onLoadMore with onLoadBefore & onLoadAfter ([4957c32](https://github.com/reactivemarkets/react-financial-charts/commit/4957c32314db84131d3b34a8759dcc9ab28770c1))
+
+# [1.0.0-alpha.10](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2020-08-28)
+
+### Bug Fixes
+
+-   **core:** children can be undefined or null ([17aa844](https://github.com/reactivemarkets/react-financial-charts/commit/17aa844d19d87caf8b763cb07d3ea6ddc7c05d9c))
+-   **core:** using type guard to check type of canvas children ([829ccfa](https://github.com/reactivemarkets/react-financial-charts/commit/829ccfacd11da678a5920c37309fc991130b19ea)), closes [#417](https://github.com/reactivemarkets/react-financial-charts/issues/417)
+-   correcting more props ([2b3c1e0](https://github.com/reactivemarkets/react-financial-charts/commit/2b3c1e093b12131b7a4bc1ed12fd8ea4c541ac4b))
+-   correcting zoomAnchor prop type ([981077b]
