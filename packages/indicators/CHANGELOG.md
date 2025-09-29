@@ -49,4 +49,22 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
--   **indicator:** adding algorithm indicator ([206c6a2](https://github.com/reactivemarkets/react-financial-charts/commit/206c6a
+-   **indicator:** adding algorithm indicator ([206c6a2](https://github.com/reactivemarkets/react-financial-charts/commit/206c6a23061deeddfdd740237ab76ba5abdbfe40))
+
+# [1.0.0-alpha.10](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2020-08-28)
+
+**Note:** Version bump only for package @react-financial-charts/indicators
+
+# [1.0.0-alpha.9](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.8...v1.0.0-alpha.9) (2020-08-24)
+
+### Features
+
+-   adding more prop types across all components ([efefd4d](https://github.com/reactivemarkets/react-financial-charts/commit/efefd4dc3000ffe5ad5e63380ab324ab1e232a67))
+
+# [1.0.0-alpha.8](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.7...v1.0.0-alpha.8) (2020-08-17)
+
+### Bug Fixes
+
+-   correcting prop types and docs ([198f0a5](https://github.com/reactivemarkets/react-financial-charts/commit/198f0a54dae54075383c25dca67ff48d5e5a1b2a))
+
+# [1.0.0-
