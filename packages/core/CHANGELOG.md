@@ -111,4 +111,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   correcting prop types and docs ([198f0a5](https://github.com/reactivemarkets/react-financial-charts/commit/198f0a54dae54075383c25dca67ff48d5e5a1b2a))
--   removing explict returns ([999b5ac](https://github.com/reactivemarkets/reac
+-   removing explict returns ([999b5ac](https://github.com/reactivemarkets/react-financial-charts/commit/999b5acb8d1669406e3d8be813d831e20151c87f))
+
+### Features
+
+-   exporting props from components for docs ([fbdaea5](https://github.com/reactivemarkets/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a6e1))
+
+# [1.0.0-alpha.7](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2020-07-26)
+
+### Bug Fixes
+
+-   updating prop types ([425b0b4](https://github.com/reactivemarkets/react-financial-charts/commit/425b0b459de229770e7608aff4f397b9bb00de5e))
+
+# [1.0.0-alpha.1](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.0...v1.0.0-alpha.1) (2020-07-10)
+
+### Bug Fixes
+
+-   **core:** CanvasContainer is now a PureComponent ([ec4c43e](https://github.com/reactivemarkets/react-financial-charts/commit/ec4c43e2a15dbf50d60d9547633c4dab44398fe5))
+-   **core:** fixing issues with empty data sets ([23c2458](https://github.com/reactivemarkets/react-financi
