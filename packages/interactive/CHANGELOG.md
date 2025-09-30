@@ -69,4 +69,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   **interactive:** correcting exports ([afe3ba9](https://github.com/reactivemarkets/react-financial-charts/commit/afe3ba9c38a9300c720895c51b5a0d09631eace9)), closes [#440](https://github.com/reactivemarkets/react-financial-charts/issues/440)
--   removing canvas gradients ([2205163](https://github.com/reactivemarkets/react-financial-charts/com
+-   removing canvas gradients ([2205163](https://github.com/reactivemarkets/react-financial-charts/commit/220516356300c6c1c8528de3ca43e7ddaf8e5e66))
+
+# [1.0.0-alpha.12](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.11...v1.0.0-alpha.12) (2020-08-28)
+
+### Bug Fixes
+
+-   **interactive:** missing constructor to initialize state in HoverTextNearMouse ([27f410a](https://github.com/reactivemarkets/react-financial-charts/commit/27f410a56a4ab87e758c55965ec162ce0066d509)), closes [#435](https://github.com/reactivemarkets/react-financial-charts/issues/435)
+
+# [1.0.0-alpha.11](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.10...v1.0.0-alpha.11) (2020-08-28)
+
+**Note:** Version bump only for package @react-financial-charts/interactive
+
+# [1.0.0-alpha.10](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2020-08-28)
+
+### Bug Fixes
+
+-   correcting more props ([2b3c1e0](https://github.com/reactivemarkets/react-financial-charts/commit/2b3c1e093b12131b7a4bc1ed12
