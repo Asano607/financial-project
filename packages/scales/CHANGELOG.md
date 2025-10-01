@@ -33,4 +33,22 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ## [1.0.1](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0...v1.0.1) (2021-01-01)
 
-**Note:** Version bump only for package @react
+**Note:** Version bump only for package @react-financial-charts/scales
+
+# [1.0.0](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.16...v1.0.0) (2020-12-30)
+
+### Bug Fixes
+
+-   indexAccessor(d) on discontinuousTimeScaleProvider ([48270a7](https://github.com/reactivemarkets/react-financial-charts/commit/48270a7591e526d5315410ba90936a31866f2ecb))
+
+### Features
+
+-   **deps:** moving to d3 v6 ([8d371d2](https://github.com/reactivemarkets/react-financial-charts/commit/8d371d240bc7ac3db3e2f0037b3c0807e05b4749))
+
+# [1.0.0-alpha.16](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.15...v1.0.0-alpha.16) (2020-09-04)
+
+**Note:** Version bump only for package @react-financial-charts/scales
+
+# [1.0.0-alpha.15](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.14...v1.0.0-alpha.15) (2020-09-03)
+
+**Note:** Version bump only for package @reac
