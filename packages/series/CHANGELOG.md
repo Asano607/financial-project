@@ -77,4 +77,24 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **series:** fixing AlternateDataSeries filtering ([65e31c4](https://github.com/reactivemarkets/react-financial-charts/commit/65e31c47844a25c9e10ec2f116e3e82867a37416))
 
-# [1.0.0-alpha.15](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-a
+# [1.0.0-alpha.15](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.14...v1.0.0-alpha.15) (2020-09-03)
+
+### Bug Fixes
+
+-   **series:** filtering plotData on AlternateDataSeries ([2c435bf](https://github.com/reactivemarkets/react-financial-charts/commit/2c435bf7f1dca36a6775c3628bbeb41f77eddd5f))
+
+# [1.0.0-alpha.14](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.13...v1.0.0-alpha.14) (2020-09-02)
+
+### Bug Fixes
+
+-   **series:** don't stroke markers by default ([f564a8c](https://github.com/reactivemarkets/react-financial-charts/commit/f564a8c7824412f5d3d2e4cc605e9351ea332f25))
+
+### Features
+
+-   **series:** adding AlternateDataSeries component ([03fbb00](https://github.com/reactivemarkets/react-financial-charts/commit/03fbb00f15dfd6487e7f92aa6e1517c99d7c1d1c))
+
+# [1.0.0-alpha.13](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.12...v1.0.0-alpha.13) (2020-09-01)
+
+### Bug Fixes
+
+-   **series:** correcting props & dealing with undefined data ([99664ba](https://github.com
