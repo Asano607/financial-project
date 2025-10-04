@@ -71,4 +71,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   **stories:** adding updating data example ([8b39605](https://github.com/markmcdowell/react-financial-charts/commit/8b39605902cb0ae0db75c55bbd8086bc27a8b6be))
 
-# [1.0.0-alpha.14](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.1
+# [1.0.0-alpha.14](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.13...v1.0.0-alpha.14) (2020-09-02)
+
+### Bug Fixes
+
+-   **core:** correcting zoom anchor types ([052981a](https://github.com/markmcdowell/react-financial-charts/commit/052981a9d7462c7c2e9bba4ae9486f1a1db14553))
+-   **stories:** correcting file casing of series examples ([b2bf6d7](https://github.com/markmcdowell/react-financial-charts/commit/b2bf6d7503cb1e7a76341c2bbd0c8c6b6ad6906e))
+
+# [1.0.0-alpha.13](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.12...v1.0.0-alpha.13) (2020-09-01)
+
+### Bug Fixes
+
+-   **core:** correcting xextents props ([ec80146](https://github.com/markmcdowell/react-financial-charts/commit/ec80146bb171c21fd0daa41ac620b8081d6e6266))
+-   fixing scaling when data is discontinuous ([4b20255](https://github.com/markmcdowell/react-financial-charts/commit/4b20255d05b4590c2a5fc196bf505c95a63431f0))
+-   **core:** correcting bar width with continuous scales ([a967a18](https://github.com/markmcdowell
