@@ -53,4 +53,22 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ## [1.0.1](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0...v1.0.1) (2021-01-01)
 
-**Note
+**Note:** Version bump only for package @react-financial-charts/stories
+
+# [1.0.0](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.16...v1.0.0) (2020-12-30)
+
+### Features
+
+-   **deps:** moving to d3 v6 ([8d371d2](https://github.com/markmcdowell/react-financial-charts/commit/8d371d240bc7ac3db3e2f0037b3c0807e05b4749))
+
+# [1.0.0-alpha.16](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.15...v1.0.0-alpha.16) (2020-09-04)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+# [1.0.0-alpha.15](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.14...v1.0.0-alpha.15) (2020-09-03)
+
+### Features
+
+-   **stories:** adding updating data example ([8b39605](https://github.com/markmcdowell/react-financial-charts/commit/8b39605902cb0ae0db75c55bbd8086bc27a8b6be))
+
+# [1.0.0-alpha.14](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.1
