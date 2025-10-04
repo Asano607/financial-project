@@ -19,4 +19,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ## [1.3.1](https://github.com/markmcdowell/react-financial-charts/compare/v1.3.0...v1.3.1) (2021-06-16)
 
-**Note
+**Note:** Version bump only for package @react-financial-charts/stories
+
+# [1.3.0](https://github.com/markmcdowell/react-financial-charts/compare/v1.2.2...v1.3.0) (2021-05-23)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+## [1.2.2](https://github.com/markmcdowell/react-financial-charts/compare/v1.2.1...v1.2.2) (2021-04-30)
+
+### Bug Fixes
+
+-   **stories:** adding showTicks={false} to XAxis in StockChart ([4966ea7](https://github.com/markmcdowell/react-financial-charts/commit/4966ea75b1eeee3d8f718d2c68a2f7186e210d6d)), closes [#509](https://github.com/markmcdowell/react-financial-charts/issues/509)
+
+## [1.2.1](https://github.com/markmcdowell/react-financial-charts/compare/v1.2.0...v1.2.1) (2021-04-27)
+
+### Bug Fixes
+
+-   **annotations:** fixing svg path annotation ([05cd1ec](https://github.com/markmcdowell/react-financial-charts/commit/05cd1ec00153add3d62ce3ce31bac1ddb78cb427)), closes [#496](https://github.com/mar
