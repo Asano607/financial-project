@@ -113,4 +113,19 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 -   **stories:** correcting props on Axis story ([dc48f12](https://github.com/markmcdowell/react-financial-charts/commit/dc48f128cc006f94087b1641bd3361dfdf174f77))
--   a
+-   adding more prop types ([c3985d5](https://github.com/markmcdowell/react-financial-charts/commit/c3985d5ee96fcbd5ad5a922df595d31930d0cee5))
+-   **stories:** correcting loading intraday data ([cd7e8bd](https://github.com/markmcdowell/react-financial-charts/commit/cd7e8bd4665f2e358dd89b7de5109929615f3093))
+
+### Features
+
+-   adding more prop types across all components ([efefd4d](https://github.com/markmcdowell/react-financial-charts/commit/efefd4dc3000ffe5ad5e63380ab324ab1e232a67))
+
+# [1.0.0-alpha.8](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.7...v1.0.0-alpha.8) (2020-08-17)
+
+### Bug Fixes
+
+-   correcting prop types and docs ([198f0a5](https://github.com/markmcdowell/react-financial-charts/commit/198f0a54dae54075383c25dca67ff48d5e5a1b2a))
+
+### Features
+
+-   exporting props from components for docs ([fbdaea5](https://github.com/markmcdowell/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a
