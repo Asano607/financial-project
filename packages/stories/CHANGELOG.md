@@ -128,4 +128,24 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
--   exporting props from components for docs ([fbdaea5](https://github.com/markmcdowell/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a
+-   exporting props from components for docs ([fbdaea5](https://github.com/markmcdowell/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a6e1))
+
+# [1.0.0-alpha.7](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2020-07-26)
+
+### Bug Fixes
+
+-   updating prop types ([425b0b4](https://github.com/markmcdowell/react-financial-charts/commit/425b0b459de229770e7608aff4f397b9bb00de5e))
+
+# [1.0.0-alpha.6](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.5...v1.0.0-alpha.6) (2020-07-23)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+# [1.0.0-alpha.5](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.4...v1.0.0-alpha.5) (2020-07-23)
+
+### Features
+
+-   **tooltip:** adding change to ohlc tooltip ([bc38b73](https://github.com/markmcdowell/react-financial-charts/commit/bc38b7387270837276739ba1e77832053ddf8769))
+
+# [1.0.0-alpha.4](https://github.com/markmcdowell/react-financial-charts/compare/v1.0.0-alpha.3...v1.0.0-alpha.4) (2020-07-19)
+
+**Note:** Version bump 
