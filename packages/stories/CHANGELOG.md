@@ -202,4 +202,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
--   **charts:** updated zoom buttons styling ([d3c1bbb](https://github.com/markmcdowell/react-financial-charts/commit/d3c1bbb9eea
+-   **charts:** updated zoom buttons styling ([d3c1bbb](https://github.com/markmcdowell/react-financial-charts/commit/d3c1bbb9eea624aead45684ca2cbbfca0cccdb5f))
+
+## [0.3.3](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.2...v0.3.3) (2019-11-27)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+## [0.3.2](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.1...v0.3.2) (2019-11-21)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+## [0.3.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.0...v0.3.1) (2019-10-14)
+
+### Bug Fixes
+
+-   lineDash was incorrect for canvas when set to None ([5ff3134](https://github.com/markmcdowell/react-financial-charts/commit/5ff3134))
+-   **charts:** reversing scroll direction on touch devices and trackpads ([e12ce7c](https://github.com/markmcdowell/react-financial-charts/commit/e12ce7c)), closes [#57](https://github.com/markmcdowell/react-financial-charts/issues/57)
+
+# [0.3.0](https://github.com/markmcdowell/react-financial-charts
