@@ -219,4 +219,23 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   lineDash was incorrect for canvas when set to None ([5ff3134](https://github.com/markmcdowell/react-financial-charts/commit/5ff3134))
 -   **charts:** reversing scroll direction on touch devices and trackpads ([e12ce7c](https://github.com/markmcdowell/react-financial-charts/commit/e12ce7c)), closes [#57](https://github.com/markmcdowell/react-financial-charts/issues/57)
 
-# [0.3.0](https://github.com/markmcdowell/react-financial-charts
+# [0.3.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.2.3...v0.3.0) (2019-10-04)
+
+### Bug Fixes
+
+-   **charts:** arrowWidth was being ignored ([dce50aa](https://github.com/markmcdowell/react-financial-charts/commit/dce50aa)), closes [#75](https://github.com/markmcdowell/react-financial-charts/issues/75)
+-   **docs:** storybook requires an ordering to properties ([75186ef](https://github.com/markmcdowell/react-financial-charts/commit/75186ef))
+
+### Features
+
+-   **types:** adding more types for calculators and indicators ([3d52cf4](https://github.com/markmcdowell/react-financial-charts/commit/3d52cf4))
+
+## [0.2.3](https://github.com/markmcdowell/react-financial-charts/compare/v0.2.2...v0.2.3) (2019-09-26)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+## [0.2.2](https://github.com/markmcdowell/react-financial-charts/compare/v0.2.1...v0.2.2) (2019-09-19)
+
+### Bug Fixes
+
+-   **props:** correcting more props ([4942299](https://github.com/markmcdowell/rea
