@@ -238,4 +238,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
--   **props:** correcting more props ([4942299](https://github.com/markmcdowell/rea
+-   **props:** correcting more props ([4942299](https://github.com/markmcdowell/react-financial-charts/commit/4942299))
+-   **props:** correcting more props ([f22fb3c](https://github.com/markmcdowell/react-financial-charts/commit/f22fb3c))
+
+## [0.2.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.2.0...v0.2.1) (2019-09-14)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+# [0.2.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.1.5...v0.2.0) (2019-09-12)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+## [0.1.5](https://github.com/markmcdowell/react-financial-charts/compare/v0.1.4...v0.1.5) (2019-09-11)
+
+### Bug Fixes
+
+-   **axis:** axisAt and orient now have defaults ([509fab1](https://github.com/markmcdowell/react-financial-charts/commit/509fab1)), closes [#31](https://github.com/markmcdowell/react-financial-charts/issues/31)
+
+## [0.1.4](https://github.com/markmcdowell/react-financial-charts/compare/v0.1.3...v0.1.4) (2019-09-10
