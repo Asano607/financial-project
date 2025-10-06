@@ -187,4 +187,19 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
--   **cha
+-   **charts:** adding showGridLines prop to axis ([2c0f7fe](https://github.com/markmcdowell/react-financial-charts/commit/2c0f7fe14b7afa95bdec4165443c3090db3d0c81))
+
+## [0.4.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.4.0...v0.4.1) (2019-12-17)
+
+**Note:** Version bump only for package @react-financial-charts/stories
+
+# [0.4.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.3.3...v0.4.0) (2019-12-16)
+
+### Bug Fixes
+
+-   **charts:** edge coordinates can now use rectWidth ([5b0a20b](https://github.com/markmcdowell/react-financial-charts/commit/5b0a20b6858f2cbbc915c2980275cdb73f568556))
+-   **charts:** modifying axis ticks based on height and width ([94efee1](https://github.com/markmcdowell/react-financial-charts/commit/94efee14467d663caf2f04eddeb52e0cae2701d7))
+
+### Features
+
+-   **charts:** updated zoom buttons styling ([d3c1bbb](https://github.com/markmcdowell/react-financial-charts/commit/d3c1bbb9eea
