@@ -70,4 +70,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   correcting more props ([2b3c1e0](https://github.com/reactivemarkets/react-financial-charts/commit/2b3c1e093b12131b7a4bc1ed12fd8ea4c541ac4b))
 
-# [1.0.0-alpha.9](https://github.com/reactivemark
+# [1.0.0-alpha.9](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.8...v1.0.0-alpha.9) (2020-08-24)
+
+### Features
+
+-   adding more prop types across all components ([efefd4d](https://github.com/reactivemarkets/react-financial-charts/commit/efefd4dc3000ffe5ad5e63380ab324ab1e232a67))
+
+# [1.0.0-alpha.8](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.7...v1.0.0-alpha.8) (2020-08-17)
+
+### Bug Fixes
+
+-   removing explict returns ([999b5ac](https://github.com/reactivemarkets/react-financial-charts/commit/999b5acb8d1669406e3d8be813d831e20151c87f))
+-   **tooltip:** fixing group tooltip props ([ba43c36](https://github.com/reactivemarkets/react-financial-charts/commit/ba43c369d9d73dceb70c05f1fce9bbb2c45044a1))
+
+### Features
+
+-   exporting props from components for docs ([fbdaea5](https://github.com/reactivemarkets/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a6e1))
+
+# [1.0.0-alpha.7](https://g
