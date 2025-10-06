@@ -14,4 +14,24 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Features
 
 -   Eliminated unsafe lifecycle methods, rewrote GenericComponent and GenericChartComponent ([7841001](https://github.com/reactivemarkets/react-financial-charts/commit/7841001b3c88df621361f638411f359af9cbab92))
--   Migrated to new React context API ([bec345b](https://github.com/reactivemarkets/
+-   Migrated to new React context API ([bec345b](https://github.com/reactivemarkets/react-financial-charts/commit/bec345b62153ecdf5c01380a8e29ad7398daaafd))
+
+### BREAKING CHANGES
+
+-   no need for extensions in imports now
+
+## [1.3.1](https://github.com/reactivemarkets/react-financial-charts/compare/v1.3.0...v1.3.1) (2021-06-16)
+
+**Note:** Version bump only for package @react-financial-charts/tooltip
+
+# [1.3.0](https://github.com/reactivemarkets/react-financial-charts/compare/v1.2.2...v1.3.0) (2021-05-23)
+
+### Bug Fixes
+
+-   adding module to type property in package.json ([1359ac6](https://github.com/reactivemarkets/react-financial-charts/commit/1359ac6e93d9638792c7bb478bba5fe1e5484a82)), closes [#520](https://github.com/reactivemarkets/react-financial-charts/issues/520)
+
+# [1.1.0](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.1...v1.1.0) (2021-02-26)
+
+### Features
+
+-   adding react 17 as peer dependency ([569209b](https://github.com/reactivemarkets/react-financial-charts/co
