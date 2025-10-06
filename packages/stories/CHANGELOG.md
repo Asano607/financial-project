@@ -165,4 +165,26 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   correcting casing of StockChart.tsx ([0e1b11d](https://github.com/markmcdowell/react-financial-charts/commit/0e1b11d973be5fd0f028fc399cdef95b7c195108))
 -   **core:** fixing issues with empty data sets ([23c2458](https://github.com/markmcdowell/react-financial-charts/commit/23c2458bfe55e97eef96f80030fe32b9cf5ac1e1))
 
-# [1.0.0-alpha.0](https://github
+# [1.0.0-alpha.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.5.1...v1.0.0-alpha.0) (2020-07-08)
+
+### Bug Fixes
+
+-   **core:** only draw canvas if the draw function is defined ([354eb54](https://github.com/markmcdowell/react-financial-charts/commit/354eb5448b8b09dfea1d4515829af4172da9dcc0))
+
+-   feat!: separating code into packages ([670537f](https://github.com/markmcdowell/react-financial-charts/commit/670537fa280dddfbe921639a8e22a7c11d14e5f3))
+
+### BREAKING CHANGES
+
+-   first stage of refactor breaking the code down.
+
+## [0.5.1](https://github.com/markmcdowell/react-financial-charts/compare/v0.5.0...v0.5.1) (2020-01-08)
+
+### Bug Fixes
+
+-   **charts:** fixing gridlines when the axis is on the left or top ([61d5e7b](https://github.com/markmcdowell/react-financial-charts/commit/61d5e7b0225bb8c317cf04484f9a279341eb1791))
+
+# [0.5.0](https://github.com/markmcdowell/react-financial-charts/compare/v0.4.1...v0.5.0) (2020-01-07)
+
+### Features
+
+-   **cha
