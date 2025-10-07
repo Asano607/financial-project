@@ -87,4 +87,24 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 -   exporting props from components for docs ([fbdaea5](https://github.com/reactivemarkets/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a6e1))
 
-# [1.0.0-alpha.7](https://g
+# [1.0.0-alpha.7](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2020-07-26)
+
+### Bug Fixes
+
+-   updating prop types ([425b0b4](https://github.com/reactivemarkets/react-financial-charts/commit/425b0b459de229770e7608aff4f397b9bb00de5e))
+
+# [1.0.0-alpha.6](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.5...v1.0.0-alpha.6) (2020-07-23)
+
+### Bug Fixes
+
+-   **tooltip:** removing generic from SingleValueTooltip ([8035b85](https://github.com/reactivemarkets/react-financial-charts/commit/8035b85c5df72f6076b778fb2c3bbef6f3d1d7a6))
+
+# [1.0.0-alpha.5](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.4...v1.0.0-alpha.5) (2020-07-23)
+
+### Bug Fixes
+
+-   **tooltip:** removing unknown from SingleValueTooltip ([1d6796c](https://github.com/reactivemarkets/react-financial-charts/commit/1d6796c96a30f2e127847fb46dae0928a53d74a4))
+
+### Features
+
+-   
