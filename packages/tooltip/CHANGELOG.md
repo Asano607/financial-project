@@ -107,4 +107,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
--   
+-   **tooltip:** adding change to ohlc tooltip ([bc38b73](https://github.com/reactivemarkets/react-financial-charts/commit/bc38b7387270837276739ba1e77832053ddf8769))
+
+# [1.0.0-alpha.2](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.1...v1.0.0-alpha.2) (2020-07-15)
+
+**Note:** Version bump only for package @react-financial-charts/tooltip
+
+# [1.0.0-alpha.1](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.0...v1.0.0-alpha.1) (2020-07-10)
+
+**Note:** Version bump only for package @react-financial-charts/tooltip
+
+# [1.0.0-alpha.0](https://github.com/reactivemarkets/react-financial-charts/compare/v0.5.1...v1.0.0-alpha.0) (2020-07-08)
+
+-   feat!: separating code into packages ([670537f](https://github.com/reactivemarkets/react-financial-charts/commit/670537fa280dddfbe921639a8e22a7c11d14e5f3))
+
+### BREAKING CHANGES
+
+-   first stage of refactor breaking the code down.
