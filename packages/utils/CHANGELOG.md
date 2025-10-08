@@ -48,4 +48,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
--   addin
+-   adding more prop types across all components ([efefd4d](https://github.com/reactivemarkets/react-financial-charts/commit/efefd4dc3000ffe5ad5e63380ab324ab1e232a67))
+
+# [1.0.0-alpha.8](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.7...v1.0.0-alpha.8) (2020-08-17)
+
+### Features
+
+-   exporting props from components for docs ([fbdaea5](https://github.com/reactivemarkets/react-financial-charts/commit/fbdaea506730b091f4f8f6da52fc030b44d1a6e1))
+
+# [1.0.0-alpha.4](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.0-alpha.3...v1.0.0-alpha.4) (2020-07-19)
+
+### Bug Fixes
+
+-   **utils:** @types/react-virtualized-auto-sizer is required as a dependency ([fa9e5ed](https://github.com/reactivemarkets/react-financial-charts/commit/fa9e5ed801fa464d6efe283aaf4026272e71b352))
+
+# [1.0.0-alpha.3](https://g
