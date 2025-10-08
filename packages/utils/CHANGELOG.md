@@ -14,4 +14,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 -   **core:** fixing chart flickering ([9fe8cc7](https://github.com/reactivemarkets/react-financial-charts/commit/9fe8cc7ec212949db46f14664e6ebe1272aa752d))
 -   **utils:** bump auto sizer to resolve react 18 issues ([009d42e](https://github.com/reactivemarkets/react-financial-charts/commit/009d42e67930ae80ef09b69fbdd5ae5e49b30035))
 
--   feat!: removing type module from p
+-   feat!: removing type module from package config ([c6be298](https://github.com/reactivemarkets/react-financial-charts/commit/c6be298ef6e556a30644fdcad4faaf3b77a25599))
+
+### BREAKING CHANGES
+
+-   no need for extensions in imports now
+
+# [1.3.0](https://github.com/reactivemarkets/react-financial-charts/compare/v1.2.2...v1.3.0) (2021-05-23)
+
+### Bug Fixes
+
+-   adding module to type property in package.json ([1359ac6](https://github.com/reactivemarkets/react-financial-charts/commit/1359ac6e93d9638792c7bb478bba5fe1e5484a82)), closes [#520](https://github.com/reactivemarkets/react-financial-charts/issues/520)
+
+# [1.1.0](https://github.com/reactivemarkets/react-financial-charts/compare/v1.0.1...v1.1.0) (2021-02-26)
+
+### Features
+
+-   adding react 17 as peer dependency ([569209b](https://github.com/reactivemarkets/react-financial-charts/commit/569209b6eb00f3c93eae1b5a9e4f0
