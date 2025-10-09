@@ -72,4 +72,37 @@ This project is a mono-repo that uses [Lerna](https://lerna.js.org/) to manage d
 To get started run:
 
 ```bash
-git clone https://github.com/react-financial
+git clone https://github.com/react-financial/react-financial-charts.git
+cd react-financial-charts
+npm ci
+npm run build
+```
+
+To start up a development server run:
+
+```bash
+npm start
+```
+
+## Roadmap
+
+- [x] Convert to typescript
+- [x] Bump dependencies to latest
+- [x] Remove React 16 warnings
+- [x] Add CI
+- [x] Fix passive scrolling issues
+- [x] Implement PRs from react-stockcharts
+- [x] Add all typings
+- [x] Move examples to storybook
+- [x] Add all series' to storybook
+- [x] Split project into multiple packages
+- [x] Fix issues with empty datasets
+- [x] Correct all class props
+- [x] Migrate to new React Context API
+- [x] Remove all UNSAFE methods
+- [ ] Add documentation to storybook
+- [ ] Add full test suite
+
+## LICENSE
+
+[![FOSSA Status](https://app.fossa.com/api/projects/custom%2B13613%2Fgit%40github.com%3Areactivemarkets%2Freact-financial-charts.git.svg?type=large)](https://app.fossa.com/projects/custom%2B13613%2Fgit%40github.com%3Areactivemarkets%2Freact-financial-charts.git?ref=badge_large)
